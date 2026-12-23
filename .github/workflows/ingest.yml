@@ -89,6 +89,14 @@ jobs:
           NOTION_GAME_LOG_ID: ${{ secrets.NOTION_GAME_LOG_ID }}
           DAYS: ${{ inputs.days || '3' }}
         run: python -m lab.notion_sync --db lab.db --units units.json --days "$DAYS" --write
+      - name: Write comp stats (climbers vs Tobsss) to Notion (never fails the ingest)
+        id: comp_stats
+        continue-on-error: true
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_COMPS_ID: ${{ secrets.NOTION_COMPS_ID }}
+          NOTION_COMP_STATS_ID: ${{ secrets.NOTION_COMP_STATS_ID }}
+        run: python -m lab.comp_stats --db lab.db --units units.json --patches patches.toml
       - name: Publish the database (xz-packed) to the private data repo
         # A single commit replaced on every run, so no older copy stays in git history.
         run: |
@@ -108,6 +116,7 @@ jobs:
           OUTCOMES: >-
             climber_list=${{ steps.climber_list.outcome }} climbers=${{ steps.climbers.outcome }}
             match_comps=${{ steps.match_comps.outcome }} notion_sync=${{ steps.notion_sync.outcome }}
+            comp_stats=${{ steps.comp_stats.outcome }}
         run: |
           echo "Optional steps: $OUTCOMES" | tee -a "$GITHUB_STEP_SUMMARY"
           for o in $OUTCOMES; do
