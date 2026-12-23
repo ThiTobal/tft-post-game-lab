@@ -1,0 +1,7 @@
+.env
+__pycache__/
+.pytest_cache/
+lab.db
+lab.db.xz
+climbers.json
+data/

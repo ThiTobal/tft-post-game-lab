@@ -1,0 +1,1726 @@
+[
+ {
+  "match_id": "BR1_62",
+  "game": 62,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Galio",
+   "Ahri",
+   "Leona",
+   "Garen",
+   "Mel",
+   "K'Sante",
+   "Swain",
+   "Bard"
+  ],
+  "itemized": [
+   "Galio",
+   "Ahri",
+   "Leona",
+   "Mel",
+   "Swain"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Choreographer19",
+   "DA_Heartsteel19",
+   "DA_KDA19",
+   "DA_Jazz19",
+   "DA_Garen19_UniqueTrait",
+   "DA_RnB19"
+  ],
+  "level": 8,
+  "placement": 6,
+  "expected": "Ahri Mel"
+ },
+ {
+  "match_id": "BR1_63",
+  "game": 63,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Kayn",
+   "Nasus",
+   "Mel",
+   "Nunu & Willump",
+   "Vladimir",
+   "Leona",
+   "Galio",
+   "Bard",
+   "Smeech"
+  ],
+  "itemized": [
+   "Nunu & Willump",
+   "Vladimir",
+   "Galio",
+   "Smeech"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Heartsteel19",
+   "DA_Mosher19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_Nunu19_UniqueTrait",
+   "DA_RnB19",
+   "DA_Collab19"
+  ],
+  "level": 9,
+  "placement": 7,
+  "expected": "Flex"
+ },
+ {
+  "match_id": "BR1_64",
+  "game": 64,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Taric",
+   "Renekton",
+   "Lucian",
+   "Galio",
+   "Zac",
+   "Pyke",
+   "Taliyah",
+   "Graves",
+   "Rell"
+  ],
+  "itemized": [
+   "Lucian",
+   "Zac",
+   "Pyke",
+   "Taliyah",
+   "Graves"
+  ],
+  "traits": [
+   "DA_Renegade19",
+   "DA_Frontman19",
+   "DA_Encore19",
+   "DA_Juggernaut19",
+   "DA_Heartsteel19",
+   "DA_OceanSong19",
+   "DA_Jazz19",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19"
+  ],
+  "level": 9,
+  "placement": 3,
+  "expected": "Graves Jazz"
+ },
+ {
+  "match_id": "BR1_65",
+  "game": 65,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Galio",
+   "Nasus",
+   "Rell",
+   "Vladimir",
+   "Zeri",
+   "Swain",
+   "K'Sante",
+   "Smeech",
+   "Locke",
+   "Smeech"
+  ],
+  "itemized": [
+   "Rell",
+   "Vladimir",
+   "Zeri",
+   "Swain",
+   "Smeech",
+   "Locke",
+   "Smeech"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_DemonVision19",
+   "DA_Heartsteel19",
+   "DA_Swiftstriker19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19",
+   "DA_Zeri19_UniqueTrait"
+  ],
+  "level": 10,
+  "placement": 1,
+  "expected": "Zeri Vladimir"
+ },
+ {
+  "match_id": "BR1_66",
+  "game": 66,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Lucian",
+   "Renekton",
+   "Graves",
+   "Galio",
+   "Zac",
+   "Pyke",
+   "Taric",
+   "Taliyah",
+   "Rell",
+   "Evelynn"
+  ],
+  "itemized": [
+   "Graves",
+   "Zac",
+   "Pyke",
+   "Taliyah",
+   "Rell"
+  ],
+  "traits": [
+   "DA_Renegade19",
+   "DA_Frontman19",
+   "DA_Encore19",
+   "DA_Juggernaut19",
+   "DA_OceanSong19",
+   "DA_Jazz19",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19"
+  ],
+  "level": 10,
+  "placement": 2,
+  "expected": "Graves Jazz"
+ },
+ {
+  "match_id": "BR1_67",
+  "game": 67,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Bard",
+   "Jax",
+   "Gragas",
+   "Leona",
+   "Smeech",
+   "Dr. Mundo",
+   "Zeri",
+   "Nunu & Willump",
+   "Rakan",
+   "Vi"
+  ],
+  "itemized": [
+   "Bard",
+   "Leona",
+   "Smeech",
+   "Dr. Mundo",
+   "Zeri",
+   "Rakan"
+  ],
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_EDM19",
+   "DA_Juggernaut19",
+   "DA_KDA19",
+   "DA_Manager19",
+   "DA_Mosher19",
+   "DA_Swiftstriker19",
+   "DA_Jazz19",
+   "DA_Nunu19_UniqueTrait",
+   "DA_Zeri19_UniqueTrait",
+   "DA_DrMundo19_UniqueTrait",
+   "DA_Rakan19_UniqueTrait"
+  ],
+  "level": 10,
+  "placement": 1,
+  "expected": "Zeri EDM"
+ },
+ {
+  "match_id": "BR1_68",
+  "game": 68,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Elise",
+   "Jinx",
+   "Shyvana",
+   "Aurora",
+   "Gwen",
+   "Jax",
+   "Leona",
+   "Annie",
+   "Dr. Mundo"
+  ],
+  "itemized": [
+   "Jinx",
+   "Shyvana",
+   "Aurora",
+   "Gwen",
+   "Annie"
+  ],
+  "traits": [
+   "DA_Renegade19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Juggernaut19",
+   "DA_Heartsteel19",
+   "DA_IonicSpark19",
+   "DA_Manager19",
+   "DA_Gwen19_UniqueTrait",
+   "DA_DrMundo19_UniqueTrait"
+  ],
+  "level": 9,
+  "placement": 6,
+  "expected": "Ionic Spark Jinx"
+ },
+ {
+  "match_id": "BR1_70",
+  "game": 70,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Xayah",
+   "Smeech",
+   "Wukong",
+   "Galio",
+   "Rell",
+   "Mel",
+   "Janna",
+   "Sona",
+   "Camille",
+   "Lee Sin"
+  ],
+  "itemized": [
+   "Xayah",
+   "Smeech",
+   "Wukong",
+   "Rell",
+   "Sona",
+   "Lee Sin"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Hitmaker19",
+   "DA_Heartsteel19",
+   "DA_Heavenscale19",
+   "DA_Mosher19",
+   "DA_Jazz19",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19",
+   "DA_Sona19_UniqueTrait",
+   "DA_Collab19",
+   "DA_Janna19_UniqueTrait"
+  ],
+  "level": 10,
+  "placement": 1,
+  "expected": "Collab Sona"
+ },
+ {
+  "match_id": "BR1_69",
+  "game": 69,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Mel",
+   "Leona",
+   "Garen",
+   "Vladimir",
+   "Ahri",
+   "Thresh",
+   "Lillia",
+   "Galio",
+   "Smeech",
+   "Sona"
+  ],
+  "itemized": [
+   "Mel",
+   "Leona",
+   "Garen",
+   "Ahri",
+   "Sona"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Choreographer19",
+   "DA_KDA19",
+   "DA_Manager19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_Garen19_UniqueTrait",
+   "DA_RnB19",
+   "DA_Sona19_UniqueTrait",
+   "DA_Collab19"
+  ],
+  "level": 10,
+  "placement": 1,
+  "expected": "Collab Sona"
+ },
+ {
+  "match_id": "BR1_71",
+  "game": 71,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Kayn",
+   "Viego",
+   "Camille",
+   "Amumu",
+   "Yasuo",
+   "Briar",
+   "Yone",
+   "Garen"
+  ],
+  "itemized": [
+   "Viego",
+   "Amumu",
+   "Briar",
+   "Yone"
+  ],
+  "traits": [
+   "DA_Choreographer19",
+   "DA_Heartsteel19",
+   "DA_Mosher19",
+   "DA_Garen19_UniqueTrait",
+   "DA_Amumu19_UniqueTrait"
+  ],
+  "level": 8,
+  "placement": 1,
+  "expected": "Slayer reroll"
+ },
+ {
+  "match_id": "BR1_72",
+  "game": 72,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Olaf",
+   "Vayne",
+   "Pyke",
+   "Samira",
+   "Rell",
+   "Vladimir",
+   "Galio",
+   "Yone",
+   "Lucian",
+   "Swain"
+  ],
+  "itemized": [
+   "Vayne",
+   "Pyke",
+   "Rell",
+   "Vladimir",
+   "Yone"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Renegade19",
+   "DA_Frontman19",
+   "DA_DemonVision19",
+   "DA_Heartsteel19",
+   "DA_Trickshot19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19"
+  ],
+  "level": 10,
+  "placement": 2,
+  "expected": "Vayne Jazz"
+ },
+ {
+  "match_id": "BR1_73",
+  "game": 73,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Nasus",
+   "Lucian",
+   "Thresh",
+   "K'Sante",
+   "Galio",
+   "Jhin",
+   "Mel",
+   "Vladimir",
+   "Smeech"
+  ],
+  "itemized": [
+   "Nasus",
+   "Thresh",
+   "K'Sante",
+   "Jhin",
+   "Vladimir",
+   "Smeech"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Hitmaker19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Encore19",
+   "DA_Heartsteel19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_RnB19"
+  ],
+  "level": 9,
+  "placement": 1,
+  "expected": "Classical Jhin"
+ },
+ {
+  "match_id": "BR1_74",
+  "game": 74,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Gnar",
+   "Olaf",
+   "Karthus",
+   "Viego",
+   "Kayle",
+   "Swain",
+   "Mordekaiser",
+   "Yorick",
+   "Locke"
+  ],
+  "itemized": [
+   "Swain",
+   "Mordekaiser",
+   "Yorick",
+   "Locke"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_DemonVision19",
+   "DA_Juggernaut19",
+   "DA_Pentakill19",
+   "DA_Swiftstriker19"
+  ],
+  "level": 9,
+  "placement": 4,
+  "expected": "Pentakill Kayle"
+ },
+ {
+  "match_id": "BR1_75",
+  "game": 75,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Galio",
+   "Swain",
+   "K'Sante",
+   "Mel",
+   "Ahri",
+   "Leona",
+   "Garen",
+   "Smeech",
+   "Viego",
+   "Sona"
+  ],
+  "itemized": [
+   "Galio",
+   "K'Sante",
+   "Mel",
+   "Ahri",
+   "Leona",
+   "Smeech",
+   "Sona"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Choreographer19",
+   "DA_Heartsteel19",
+   "DA_KDA19",
+   "DA_Mosher19",
+   "DA_Jazz19",
+   "DA_Garen19_UniqueTrait",
+   "DA_RnB19",
+   "DA_Sona19_UniqueTrait",
+   "DA_Collab19"
+  ],
+  "level": 10,
+  "placement": 1,
+  "expected": "Ahri Mel"
+ },
+ {
+  "match_id": "BR1_76",
+  "game": 76,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Yone",
+   "Galio",
+   "Swain",
+   "Vayne",
+   "Pyke",
+   "Vladimir",
+   "Smeech",
+   "Twisted Fate",
+   "Rell",
+   "Samira"
+  ],
+  "itemized": [
+   "Swain",
+   "Vayne",
+   "Pyke",
+   "Vladimir",
+   "Smeech",
+   "Twisted Fate",
+   "Samira"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Renegade19",
+   "DA_Frontman19",
+   "DA_DemonVision19",
+   "DA_Heartsteel19",
+   "DA_Mosher19",
+   "DA_Trickshot19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_TwistedFate19_UniqueTrait",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19"
+  ],
+  "level": 9,
+  "placement": 1,
+  "expected": "Vayne Jazz"
+ },
+ {
+  "match_id": "BR1_77",
+  "game": 77,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Taric",
+   "Galio",
+   "Lucian",
+   "Renekton",
+   "Varus",
+   "Pyke",
+   "Graves",
+   "Twisted Fate"
+  ],
+  "itemized": [
+   "Taric",
+   "Lucian",
+   "Graves"
+  ],
+  "traits": [
+   "DA_Renegade19",
+   "DA_Frontman19",
+   "DA_Encore19",
+   "DA_OceanSong19",
+   "DA_Jazz19",
+   "DA_TwistedFate19_UniqueTrait"
+  ],
+  "level": 8,
+  "placement": 8,
+  "expected": "Graves Jazz"
+ },
+ {
+  "match_id": "BR1_78",
+  "game": 78,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Nasus",
+   "Galio",
+   "Lucian",
+   "Jhin",
+   "Vladimir",
+   "Thresh",
+   "Mel",
+   "K'Sante",
+   "Smeech"
+  ],
+  "itemized": [
+   "Jhin",
+   "Vladimir",
+   "Thresh",
+   "Mel",
+   "Smeech"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Encore19",
+   "DA_Heartsteel19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_RnB19"
+  ],
+  "level": 9,
+  "placement": 4,
+  "expected": "Classical Jhin"
+ },
+ {
+  "match_id": "BR1_79",
+  "game": 79,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Xayah",
+   "Wukong",
+   "Lee Sin",
+   "Jinx",
+   "Janna",
+   "K'Sante",
+   "Dr. Mundo",
+   "Leona",
+   "Rell"
+  ],
+  "itemized": [
+   "Xayah",
+   "Wukong",
+   "Lee Sin",
+   "Jinx",
+   "Rell"
+  ],
+  "traits": [
+   "DA_Hitmaker19",
+   "DA_Bodyguard19",
+   "DA_Heartsteel19",
+   "DA_Heavenscale19",
+   "DA_Manager19",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19",
+   "DA_DrMundo19_UniqueTrait",
+   "DA_Janna19_UniqueTrait"
+  ],
+  "level": 9,
+  "placement": 7,
+  "expected": "Xayah Legendaries"
+ },
+ {
+  "match_id": "BR1_80",
+  "game": 80,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "K'Sante",
+   "Garen",
+   "Vladimir",
+   "Thresh",
+   "Ahri",
+   "Leona",
+   "Swain",
+   "Renata Glasc",
+   "Dr. Mundo"
+  ],
+  "itemized": [
+   "Garen",
+   "Vladimir",
+   "Ahri",
+   "Leona"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Choreographer19",
+   "DA_Heartsteel19",
+   "DA_KDA19",
+   "DA_Manager19",
+   "DA_Virtuosos19",
+   "DA_Garen19_UniqueTrait",
+   "DA_DrMundo19_UniqueTrait"
+  ],
+  "level": 9,
+  "placement": 5,
+  "expected": "Ahri Classical"
+ },
+ {
+  "match_id": "BR1_81",
+  "game": 81,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "K'Sante",
+   "Alune",
+   "Viego",
+   "Yone",
+   "Leona",
+   "Malzahar",
+   "Garen",
+   "Ahri"
+  ],
+  "itemized": [
+   "K'Sante",
+   "Alune",
+   "Viego",
+   "Yone",
+   "Leona",
+   "Garen",
+   "Ahri"
+  ],
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_Choreographer19",
+   "DA_Heartsteel19",
+   "DA_Manager19",
+   "DA_Mosher19",
+   "DA_Prodigy19",
+   "DA_Garen19_UniqueTrait",
+   "DA_Malzahar19_UniqueTrait"
+  ],
+  "level": 8,
+  "placement": 6,
+  "expected": "Ahri Alune"
+ },
+ {
+  "match_id": "BR1_82",
+  "game": 82,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Lillia",
+   "Gragas",
+   "Neeko",
+   "Seraphine",
+   "Akali (K/DA)",
+   "Leona",
+   "Ekko",
+   "Mel"
+  ],
+  "itemized": [
+   "Gragas",
+   "Neeko",
+   "Seraphine",
+   "Akali (K/DA)",
+   "Leona",
+   "Mel"
+  ],
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_Juggernaut19",
+   "DA_KDA19",
+   "DA_Prodigy19",
+   "DA_RnB19",
+   "DA_Seraphine19_SuperstarTrait"
+  ],
+  "level": 8,
+  "placement": 3,
+  "expected": "K/DA Seraphine reroll"
+ },
+ {
+  "match_id": "BR1_83",
+  "game": 83,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Taric",
+   "Graves",
+   "Zac",
+   "Pyke",
+   "Galio",
+   "Renekton",
+   "Taliyah",
+   "Lucian"
+  ],
+  "itemized": [
+   "Graves",
+   "Zac",
+   "Pyke",
+   "Taliyah"
+  ],
+  "traits": [
+   "DA_Renegade19",
+   "DA_Frontman19",
+   "DA_Encore19",
+   "DA_Juggernaut19",
+   "DA_OceanSong19",
+   "DA_Jazz19"
+  ],
+  "level": 8,
+  "placement": 3,
+  "expected": "Graves Jazz"
+ },
+ {
+  "match_id": "BR1_84",
+  "game": 84,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Kai'Sa",
+   "Viego",
+   "Gnar",
+   "Draven",
+   "Illaoi",
+   "Braum",
+   "Yorick"
+  ],
+  "itemized": [
+   "Kai'Sa",
+   "Viego",
+   "Gnar",
+   "Draven",
+   "Yorick"
+  ],
+  "traits": [
+   "DA_Frontman19",
+   "DA_Choreographer19",
+   "DA_Juggernaut19",
+   "DA_Illbeats19",
+   "DA_KDA19",
+   "DA_Pentakill19",
+   "DA_Trickshot19"
+  ],
+  "level": 7,
+  "placement": 6,
+  "expected": "Draven Viego reroll"
+ },
+ {
+  "match_id": "BR1_90",
+  "game": 90,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Ziggs",
+   "Annie",
+   "Syndra",
+   "Ashe",
+   "Taric",
+   "Lulu"
+  ],
+  "itemized": [
+   "Annie",
+   "Ashe",
+   "Taric",
+   "Lulu"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Choreographer19",
+   "DA_Juggernaut19",
+   "DA_GlitterBomb19",
+   "DA_OceanSong19",
+   "DA_Swiftstriker19"
+  ],
+  "level": 6,
+  "placement": 7,
+  "expected": "Ashe Lulu reroll"
+ },
+ {
+  "match_id": "BR1_86",
+  "game": 86,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Nasus",
+   "K'Sante",
+   "Lucian",
+   "Thresh",
+   "Mel",
+   "Vladimir",
+   "Jhin",
+   "Galio",
+   "Smeech"
+  ],
+  "itemized": [
+   "K'Sante",
+   "Thresh",
+   "Vladimir",
+   "Jhin",
+   "Smeech"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Encore19",
+   "DA_Heartsteel19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_RnB19"
+  ],
+  "level": 9,
+  "placement": 7,
+  "expected": "Classical Jhin"
+ },
+ {
+  "match_id": "BR1_87",
+  "game": 87,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Briar",
+   "Amumu",
+   "Viego",
+   "Camille",
+   "Kayn",
+   "Yasuo",
+   "Yone",
+   "Ahri"
+  ],
+  "itemized": [
+   "Briar",
+   "Amumu",
+   "Viego",
+   "Yasuo"
+  ],
+  "traits": [
+   "DA_Choreographer19",
+   "DA_Heartsteel19",
+   "DA_Mosher19",
+   "DA_Amumu19_UniqueTrait"
+  ],
+  "level": 8,
+  "placement": 1,
+  "expected": "Slayer reroll"
+ },
+ {
+  "match_id": "BR1_88",
+  "game": 88,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Vladimir",
+   "Bard",
+   "Smeech",
+   "Nasus",
+   "Zeri",
+   "Swain",
+   "K'Sante",
+   "Galio",
+   "Rell"
+  ],
+  "itemized": [
+   "Vladimir",
+   "Smeech",
+   "Nasus",
+   "Zeri",
+   "Swain",
+   "K'Sante",
+   "Rell"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Heartsteel19",
+   "DA_Swiftstriker19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19",
+   "DA_Zeri19_UniqueTrait"
+  ],
+  "level": 9,
+  "placement": 4,
+  "expected": "Zeri Vladimir"
+ },
+ {
+  "match_id": "BR1_89",
+  "game": 89,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Mel",
+   "Nasus",
+   "Jhin",
+   "Galio",
+   "Lucian",
+   "Vladimir",
+   "Thresh",
+   "Smeech",
+   "Rell",
+   "Viego"
+  ],
+  "itemized": [
+   "Mel",
+   "Jhin",
+   "Lucian",
+   "Vladimir",
+   "Thresh",
+   "Smeech",
+   "Rell"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Encore19",
+   "DA_Mosher19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19"
+  ],
+  "level": 10,
+  "placement": 2,
+  "expected": "Classical Jhin"
+ },
+ {
+  "match_id": "BR1_85",
+  "game": 85,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Qiyana",
+   "Gragas",
+   "Ekko",
+   "Evelynn",
+   "K'Sante",
+   "Kennen",
+   "Aurora"
+  ],
+  "itemized": [
+   "Qiyana",
+   "Ekko",
+   "Evelynn",
+   "Aurora"
+  ],
+  "traits": [
+   "DA_Renegade19",
+   "DA_Bodyguard19",
+   "DA_Juggernaut19",
+   "DA_Heartsteel19",
+   "DA_KDA19",
+   "DA_TrueDamage19"
+  ],
+  "level": 7,
+  "placement": 7,
+  "expected": "Qiyana Evelynn reroll"
+ },
+ {
+  "match_id": "BR1_91",
+  "game": 91,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Shyvana",
+   "Braum",
+   "Jinx",
+   "Annie",
+   "Lucian",
+   "Mel",
+   "Yuumi",
+   "Kayn",
+   "Smeech"
+  ],
+  "itemized": [
+   "Shyvana",
+   "Jinx",
+   "Lucian",
+   "Mel",
+   "Smeech"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Hitmaker19",
+   "DA_Frontman19",
+   "DA_Encore19",
+   "DA_Juggernaut19",
+   "DA_Heartsteel19",
+   "DA_Illbeats19",
+   "DA_IonicSpark19",
+   "DA_Mosher19",
+   "DA_Jazz19",
+   "DA_RnB19"
+  ],
+  "level": 9,
+  "placement": 3,
+  "expected": "Jazz Jinx"
+ },
+ {
+  "match_id": "BR1_92",
+  "game": 92,
+  "source": "label",
+  "busted": true,
+  "units": [
+   "Lillia",
+   "Leona",
+   "Swain",
+   "Galio",
+   "Garen",
+   "Nidalee",
+   "Smeech",
+   "Bard",
+   "Nunu & Willump"
+  ],
+  "itemized": [
+   "Garen",
+   "Nidalee",
+   "Smeech"
+  ],
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Choreographer19",
+   "DA_KDA19",
+   "DA_Manager19",
+   "DA_Jazz19",
+   "DA_Garen19_UniqueTrait",
+   "DA_Nunu19_UniqueTrait",
+   "DA_Nidalee19_UniqueTrait"
+  ],
+  "level": 9,
+  "placement": 8,
+  "expected": "Zeri EDM"
+ },
+ {
+  "match_id": "BR1_93",
+  "game": 93,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Gnar",
+   "Varus",
+   "Olaf",
+   "Camille",
+   "Yorick",
+   "Swain",
+   "Vayne",
+   "Pyke",
+   "Locke"
+  ],
+  "itemized": [
+   "Yorick",
+   "Vayne",
+   "Pyke",
+   "Locke"
+  ],
+  "traits": [
+   "DA_DemonVision19",
+   "DA_Juggernaut19",
+   "DA_Pentakill19",
+   "DA_Trickshot19"
+  ],
+  "level": 9,
+  "placement": 4,
+  "expected": "Rock Vayne"
+ },
+ {
+  "match_id": "BR1_94",
+  "game": 94,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Draven",
+   "Gnar",
+   "Yorick",
+   "Vayne",
+   "Zac",
+   "Twisted Fate",
+   "Braum",
+   "Rell",
+   "Vi"
+  ],
+  "itemized": [
+   "Vayne",
+   "Zac",
+   "Twisted Fate",
+   "Rell",
+   "Vi"
+  ],
+  "traits": [
+   "DA_DemonVision19",
+   "DA_Juggernaut19",
+   "DA_Illbeats19",
+   "DA_Trickshot19",
+   "DA_TwistedFate19_UniqueTrait",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19"
+  ],
+  "level": 9,
+  "placement": 2,
+  "expected": "Vayne Trickshot"
+ },
+ {
+  "match_id": "BR1_95",
+  "game": 95,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Olaf",
+   "Gnar",
+   "Yorick",
+   "Graves",
+   "Vayne",
+   "Taric",
+   "Pyke",
+   "Zac"
+  ],
+  "itemized": [
+   "Yorick",
+   "Graves",
+   "Vayne",
+   "Zac"
+  ],
+  "traits": [
+   "DA_Renegade19",
+   "DA_DemonVision19",
+   "DA_Juggernaut19",
+   "DA_OceanSong19",
+   "DA_Pentakill19",
+   "DA_Trickshot19"
+  ],
+  "level": 8,
+  "placement": 7,
+  "expected": "Vayne Graves"
+ },
+ {
+  "match_id": "BR1_96",
+  "game": 96,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Olaf",
+   "Gnar",
+   "Draven",
+   "Zac",
+   "Vayne",
+   "Braum",
+   "Yorick",
+   "Pyke",
+   "Graves"
+  ],
+  "itemized": [
+   "Draven",
+   "Zac",
+   "Vayne",
+   "Pyke",
+   "Graves"
+  ],
+  "traits": [
+   "DA_Renegade19",
+   "DA_DemonVision19",
+   "DA_Juggernaut19",
+   "DA_Illbeats19",
+   "DA_Pentakill19",
+   "DA_Trickshot19"
+  ],
+  "level": 8,
+  "placement": 6,
+  "expected": "Vayne Graves"
+ },
+ {
+  "match_id": "BR1_97",
+  "game": 97,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Nasus",
+   "Thresh",
+   "Jhin",
+   "Vladimir",
+   "Galio",
+   "K'Sante",
+   "Mel",
+   "Smeech",
+   "Lucian"
+  ],
+  "itemized": [
+   "Nasus",
+   "Thresh",
+   "Jhin",
+   "Vladimir",
+   "Galio",
+   "Mel",
+   "Smeech"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Encore19",
+   "DA_Heartsteel19",
+   "DA_Mosher19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_RnB19"
+  ],
+  "level": 9,
+  "placement": 3,
+  "expected": "Classical Jhin"
+ },
+ {
+  "match_id": "BR1_98",
+  "game": 98,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Lillia",
+   "Renata Glasc",
+   "Ahri",
+   "Gragas",
+   "Garen",
+   "Mel",
+   "Leona",
+   "Evelynn"
+  ],
+  "itemized": [
+   "Ahri",
+   "Garen",
+   "Mel",
+   "Leona"
+  ],
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_Choreographer19",
+   "DA_KDA19",
+   "DA_Garen19_UniqueTrait",
+   "DA_RnB19"
+  ],
+  "level": 8,
+  "placement": 6,
+  "expected": "Ahri Mel"
+ },
+ {
+  "match_id": "BR1_99",
+  "game": 99,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Yone",
+   "Galio",
+   "Pyke",
+   "Swain",
+   "Rell",
+   "Vladimir",
+   "Vayne",
+   "Bard",
+   "Katarina"
+  ],
+  "itemized": [
+   "Yone",
+   "Galio",
+   "Pyke",
+   "Rell",
+   "Vladimir",
+   "Vayne"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Frontman19",
+   "DA_DemonVision19",
+   "DA_Heartsteel19",
+   "DA_Mosher19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19"
+  ],
+  "level": 9,
+  "placement": 6,
+  "expected": "Vayne Jazz"
+ },
+ {
+  "match_id": "BR1_100",
+  "game": 100,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Swain",
+   "Vayne",
+   "Galio",
+   "Pyke",
+   "Samira",
+   "Yone",
+   "Vladimir",
+   "Smeech",
+   "Rell",
+   "Rakan"
+  ],
+  "itemized": [
+   "Vayne",
+   "Samira",
+   "Vladimir",
+   "Smeech",
+   "Rakan"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Renegade19",
+   "DA_Frontman19",
+   "DA_DemonVision19",
+   "DA_Heartsteel19",
+   "DA_Mosher19",
+   "DA_Trickshot19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19",
+   "DA_Rakan19_UniqueTrait"
+  ],
+  "level": 10,
+  "placement": 2,
+  "expected": "Vayne Jazz"
+ },
+ {
+  "match_id": "BR1_101",
+  "game": 101,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Braum",
+   "Ekko",
+   "Malzahar",
+   "Alune",
+   "Amumu",
+   "Neeko",
+   "Baron Nashor"
+  ],
+  "itemized": [
+   "Braum",
+   "Malzahar",
+   "Alune",
+   "Amumu",
+   "Baron Nashor"
+  ],
+  "traits": [
+   "DA_Juggernaut19",
+   "DA_Heartsteel19",
+   "DA_Manager19",
+   "DA_Prodigy19",
+   "DA_Amumu19_UniqueTrait",
+   "DA_Malzahar19_UniqueTrait",
+   "DA_BaronNashor19_UniqueTrait"
+  ],
+  "level": 8,
+  "placement": 2,
+  "expected": "Prodigy Malzahar reroll"
+ },
+ {
+  "match_id": "BR1_102",
+  "game": 102,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Samira",
+   "Swain",
+   "Galio",
+   "Vayne",
+   "Pyke",
+   "Vladimir",
+   "Smeech",
+   "Rell",
+   "Yone"
+  ],
+  "itemized": [
+   "Swain",
+   "Vayne",
+   "Vladimir",
+   "Smeech",
+   "Rell"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Renegade19",
+   "DA_Frontman19",
+   "DA_DemonVision19",
+   "DA_Heartsteel19",
+   "DA_Mosher19",
+   "DA_Trickshot19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19"
+  ],
+  "level": 9,
+  "placement": 6,
+  "expected": "Vayne Jazz"
+ },
+ {
+  "match_id": "BR1_103",
+  "game": 103,
+  "source": "label",
+  "busted": true,
+  "units": [
+   "Illaoi",
+   "Renekton",
+   "Yuumi",
+   "Zac",
+   "Graves",
+   "Taliyah",
+   "Braum"
+  ],
+  "itemized": [
+   "Renekton",
+   "Yuumi",
+   "Zac",
+   "Graves"
+  ],
+  "traits": [
+   "DA_Renegade19",
+   "DA_Frontman19",
+   "DA_Encore19",
+   "DA_Juggernaut19",
+   "DA_Illbeats19",
+   "DA_OceanSong19"
+  ],
+  "level": 8,
+  "placement": 7,
+  "expected": "Graves Jazz"
+ },
+ {
+  "match_id": "BR1_104",
+  "game": 104,
+  "source": "label",
+  "busted": false,
+  "units": [
+   "Galio",
+   "Alistar",
+   "Locke",
+   "Pyke",
+   "Bard",
+   "Swain",
+   "Aurora",
+   "Mel"
+  ],
+  "itemized": [
+   "Alistar",
+   "Locke",
+   "Pyke",
+   "Aurora",
+   "Mel"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Renegade19",
+   "DA_Frontman19",
+   "DA_DemonVision19",
+   "DA_Swiftstriker19",
+   "DA_Jazz19",
+   "DA_RnB19",
+   "DA_Alistar19_UniqueTrait"
+  ],
+  "level": 8,
+  "placement": 2,
+  "expected": "Aurora Locke / Alistar"
+ },
+ {
+  "match_id": "BR1_115",
+  "game": 115,
+  "source": "said",
+  "busted": false,
+  "units": [
+   "Braum",
+   "Illaoi",
+   "Malzahar",
+   "Ahri",
+   "Garen",
+   "Swain",
+   "Ekko",
+   "Rell",
+   "Sona",
+   "Mel"
+  ],
+  "itemized": [
+   "Illaoi",
+   "Ahri",
+   "Garen",
+   "Sona",
+   "Mel"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Frontman19",
+   "DA_Choreographer19",
+   "DA_Juggernaut19",
+   "DA_Illbeats19",
+   "DA_KDA19",
+   "DA_Prodigy19",
+   "DA_Garen19_UniqueTrait",
+   "DA_Rell19_UniqueTrait",
+   "DA_RnB19",
+   "DA_Malzahar19_UniqueTrait",
+   "DA_Sona19_UniqueTrait",
+   "DA_Collab19"
+  ],
+  "level": 10,
+  "placement": 1,
+  "expected": "Ahri Mel"
+ },
+ {
+  "match_id": "BR1_122",
+  "game": 122,
+  "source": "said",
+  "busted": false,
+  "units": [
+   "Illaoi",
+   "Braum",
+   "K'Sante",
+   "Leona",
+   "Bard",
+   "Smeech",
+   "Dr. Mundo",
+   "Sona",
+   "Zeri",
+   "Galio"
+  ],
+  "itemized": [
+   "K'Sante",
+   "Bard",
+   "Smeech",
+   "Dr. Mundo",
+   "Sona",
+   "Zeri"
+  ],
+  "traits": [
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Heartsteel19",
+   "DA_Illbeats19",
+   "DA_KDA19",
+   "DA_Manager19",
+   "DA_Mosher19",
+   "DA_Swiftstriker19",
+   "DA_Jazz19",
+   "DA_Zeri19_UniqueTrait",
+   "DA_DrMundo19_UniqueTrait",
+   "DA_Sona19_UniqueTrait",
+   "DA_Collab19"
+  ],
+  "level": 10,
+  "placement": 1,
+  "expected": "Collab Sona"
+ },
+ {
+  "match_id": "BR1_126",
+  "game": 126,
+  "source": "said",
+  "busted": false,
+  "units": [
+   "Nasus",
+   "Lucian",
+   "K'Sante",
+   "Thresh",
+   "Galio",
+   "Vladimir",
+   "Mel",
+   "Jhin",
+   "Smeech"
+  ],
+  "itemized": [
+   "K'Sante",
+   "Thresh",
+   "Galio",
+   "Vladimir",
+   "Mel",
+   "Jhin",
+   "Smeech"
+  ],
+  "traits": [
+   "DA_Arcanist19",
+   "DA_Hitmaker19",
+   "DA_Bodyguard19",
+   "DA_Frontman19",
+   "DA_Encore19",
+   "DA_Heartsteel19",
+   "DA_Virtuosos19",
+   "DA_Jazz19",
+   "DA_RnB19"
+  ],
+  "level": 9,
+  "placement": 2,
+  "expected": "Classical Jhin"
+ }
+]

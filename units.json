@@ -1,0 +1,1719 @@
+{
+ "_source": "Tobsss's Set 19 cheat sheet data (champions.json + builds.json, MetaTFT PBE, fetched 2026-11-18T18:07:30.039Z). BiS = most-played and best 3-item builds. Hero Augments from MetaTFT lookups TFTSet19_pbe_en_us.json (2026-11-20).",
+ "units": {
+  "elise": {
+   "name": "Elise",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "Ionic Spark",
+    "Frontman"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_HandOfJustice",
+    "DA_HextechGunblade",
+    "DA_JeweledGauntlet"
+   ],
+   "hero_augment": "Bite Marks (magic assassin)"
+  },
+  "gnar": {
+   "name": "Gnar",
+   "cost": 1,
+   "role": "Carry",
+   "traits": [
+    "Pentakill",
+    "Trickshot"
+   ],
+   "bis": [
+    "DA_GuinsoosRageblade",
+    "DA_InfinityEdge",
+    "DA_KrakensFury",
+    "DA_StrikersFlail"
+   ]
+  },
+  "katarina": {
+   "name": "Katarina",
+   "cost": 1,
+   "role": "Carry",
+   "traits": [
+    "Classical",
+    "Slayer"
+   ],
+   "bis": [
+    "DA_EdgeOfNight",
+    "DA_HandOfJustice",
+    "DA_JeweledGauntlet"
+   ]
+  },
+  "kayn": {
+   "name": "Kayn",
+   "cost": 1,
+   "role": "Carry",
+   "traits": [
+    "Heartsteel",
+    "Slayer"
+   ],
+   "bis": [
+    "DA_EdgeOfNight",
+    "DA_HandOfJustice",
+    "DA_InfinityEdge",
+    "DA_SteraksGage",
+    "DA_TitansResolve"
+   ]
+  },
+  "kennen": {
+   "name": "Kennen",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "True Damage",
+    "Bodyguard"
+   ],
+   "bis": [
+    "DA_EdgeOfNight",
+    "DA_HandOfJustice",
+    "DA_JeweledGauntlet"
+   ],
+   "hero_augment": "He's Electric (magic assassin)"
+  },
+  "kobuko": {
+   "name": "Kobuko",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "Hyperpop",
+    "Frontman"
+   ],
+   "bis": [
+    "DA_GargoyleStoneplate",
+    "DA_SpiritVisage",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "lillia": {
+   "name": "Lillia",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "K/DA",
+    "Bodyguard"
+   ],
+   "bis": [
+    "DA_ArchangelsStaff",
+    "DA_Bloodthirster",
+    "DA_EdgeOfNight",
+    "DA_HandOfJustice",
+    "DA_JeweledGauntlet",
+    "DA_TitansResolve"
+   ],
+   "hero_augment": "Dancin' n' Prancin' (magic fighter)"
+  },
+  "neeko": {
+   "name": "Neeko",
+   "cost": 1,
+   "role": "Carry",
+   "traits": [
+    "K/DA",
+    "Encore",
+    "Prodigy"
+   ],
+   "bis": [
+    "DA_JeweledGauntlet",
+    "DA_NashorsTooth",
+    "DA_SpearOfShojin",
+    "DA_StrikersFlail"
+   ]
+  },
+  "olaf": {
+   "name": "Olaf",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "Pentakill",
+    "Rock",
+    "Juggernaut"
+   ],
+   "bis": [
+    "DA_Deathblade",
+    "DA_GuinsoosRageblade",
+    "DA_InfinityEdge",
+    "DA_KrakensFury"
+   ],
+   "hero_augment": "Axe Crescendo (ranged attack marksman)"
+  },
+  "sett": {
+   "name": "Sett",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "Heartsteel",
+    "Frontman"
+   ],
+   "bis": [
+    "DA_GargoyleStoneplate",
+    "DA_SpiritVisage",
+    "DA_SunfireCape",
+    "DA_WarmogsArmor"
+   ],
+   "hero_augment": "Punch Line (attack fighter)"
+  },
+  "taric": {
+   "name": "Taric",
+   "cost": 1,
+   "role": "Tank",
+   "traits": [
+    "Beach Pop",
+    "Juggernaut"
+   ],
+   "bis": [
+    "DA_GargoyleStoneplate",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "varus": {
+   "name": "Varus",
+   "cost": 1,
+   "role": "Carry",
+   "traits": [
+    "Rock",
+    "Encore"
+   ],
+   "bis": [
+    "DA_BlueBuff",
+    "DA_InfinityEdge",
+    "DA_LastWhisper",
+    "DA_SpearOfShojin"
+   ]
+  },
+  "yunara": {
+   "name": "Yunara",
+   "cost": 1,
+   "role": "Carry",
+   "traits": [
+    "Ionic Spark",
+    "Swiftstriker"
+   ],
+   "bis": [
+    "DA_Deathblade",
+    "DA_GuinsoosRageblade",
+    "DA_InfinityEdge",
+    "DA_KrakensFury"
+   ]
+  },
+  "ziggs": {
+   "name": "Ziggs",
+   "cost": 1,
+   "role": "Carry",
+   "traits": [
+    "Hyperpop",
+    "Arcanist",
+    "Swiftstriker"
+   ],
+   "bis": [
+    "DA_GuinsoosRageblade",
+    "DA_HextechGunblade",
+    "DA_JeweledGauntlet",
+    "DA_StrikersFlail"
+   ]
+  },
+  "zoe": {
+   "name": "Zoe",
+   "cost": 1,
+   "role": "Carry",
+   "traits": [
+    "Beach Pop",
+    "Arcanist"
+   ],
+   "bis": [
+    "DA_BlueBuff",
+    "DA_JeweledGauntlet",
+    "DA_RabadonsDeathcap",
+    "DA_SpearOfShojin",
+    "DA_VoidStaff"
+   ]
+  },
+  "annie": {
+   "name": "Annie",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "Ionic Spark",
+    "Arcanist",
+    "Juggernaut"
+   ],
+   "bis": [
+    "DA_GargoyleStoneplate",
+    "DA_SpiritVisage",
+    "DA_SunfireCape",
+    "DA_WarmogsArmor"
+   ],
+   "hero_augment": "Tibbers! I Can't See the Stage (magic caster)"
+  },
+  "ashe": {
+   "name": "Ashe",
+   "cost": 2,
+   "role": "Carry",
+   "traits": [
+    "Beach Pop",
+    "Swiftstriker"
+   ],
+   "bis": [
+    "DA_GuinsoosRageblade",
+    "DA_KrakensFury",
+    "DA_LastWhisper"
+   ]
+  },
+  "camille": {
+   "name": "Camille",
+   "cost": 2,
+   "role": "Carry",
+   "traits": [
+    "Rock",
+    "Slayer"
+   ],
+   "bis": [
+    "DA_HandOfJustice",
+    "DA_InfinityEdge",
+    "DA_Quicksilver",
+    "DA_SteraksGage",
+    "DA_TitansResolve"
+   ]
+  },
+  "ezreal": {
+   "name": "Ezreal",
+   "cost": 2,
+   "role": "Carry",
+   "traits": [
+    "Heartsteel",
+    "Encore"
+   ],
+   "bis": [
+    "DA_InfinityEdge",
+    "DA_LastWhisper",
+    "DA_SpearOfShojin",
+    "DA_StrikersFlail"
+   ]
+  },
+  "gragas": {
+   "name": "Gragas",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "K/DA",
+    "Juggernaut"
+   ],
+   "bis": [
+    "DA_GargoyleStoneplate",
+    "DA_IonicSpark",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "illaoi": {
+   "name": "Illaoi",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "Illbeats",
+    "Frontman"
+   ],
+   "bis": [
+    "DA_DragonsClaw",
+    "DA_GargoyleStoneplate",
+    "DA_IonicSpark",
+    "DA_SpiritVisage"
+   ]
+  },
+  "jax": {
+   "name": "Jax",
+   "cost": 2,
+   "role": "Bruiser",
+   "traits": [
+    "EDM",
+    "Bodyguard",
+    "Swiftstriker"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_JeweledGauntlet",
+    "DA_SpearOfShojin",
+    "DA_TitansResolve"
+   ]
+  },
+  "karthus": {
+   "name": "Karthus",
+   "cost": 2,
+   "role": "Carry",
+   "traits": [
+    "Pentakill",
+    "Arcanist"
+   ],
+   "bis": [
+    "DA_BlueBuff",
+    "DA_HextechGunblade",
+    "DA_JeweledGauntlet",
+    "DA_RabadonsDeathcap"
+   ]
+  },
+  "lucian": {
+   "name": "Lucian",
+   "cost": 2,
+   "role": "Carry",
+   "traits": [
+    "Jazz",
+    "Hitmaker",
+    "Encore"
+   ],
+   "bis": [
+    "DA_BlueBuff",
+    "DA_GiantSlayer",
+    "DA_InfinityEdge",
+    "DA_LastWhisper",
+    "DA_SpearOfShojin"
+   ]
+  },
+  "lulu": {
+   "name": "Lulu",
+   "cost": 2,
+   "role": "Utility",
+   "traits": [
+    "Hyperpop",
+    "Choreographer"
+   ],
+   "bis": [
+    "DA_AdaptiveHelm",
+    "DA_RabadonsDeathcap",
+    "DA_RedBuff",
+    "DA_SpearOfShojin",
+    "DA_VoidStaff"
+   ]
+  },
+  "lux": {
+   "name": "Lux",
+   "cost": 2,
+   "role": "Carry",
+   "traits": [
+    "Ionic Spark",
+    "Prodigy"
+   ],
+   "bis": [
+    "DA_JeweledGauntlet",
+    "DA_NashorsTooth",
+    "DA_RabadonsDeathcap",
+    "DA_SpearOfShojin",
+    "DA_StrikersFlail"
+   ]
+  },
+  "nasus": {
+   "name": "Nasus",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "Classical",
+    "Bodyguard"
+   ],
+   "bis": [
+    "DA_AdaptiveHelm",
+    "DA_ArchangelsStaff",
+    "DA_Crownguard",
+    "DA_GargoyleStoneplate",
+    "DA_TitansResolve",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "qiyana": {
+   "name": "Qiyana",
+   "cost": 2,
+   "role": "Carry",
+   "traits": [
+    "True Damage",
+    "Renegade"
+   ],
+   "bis": [
+    "DA_EdgeOfNight",
+    "DA_HandOfJustice",
+    "DA_Quicksilver",
+    "DA_StrikersFlail"
+   ]
+  },
+  "renataglasc": {
+   "name": "Renata Glasc",
+   "cost": 2,
+   "role": "Utility",
+   "traits": [
+    "Classical",
+    "Choreographer"
+   ],
+   "bis": [
+    "DA_ArchangelsStaff",
+    "DA_HextechGunblade",
+    "DA_SpearOfShojin"
+   ]
+  },
+  "renekton": {
+   "name": "Renekton",
+   "cost": 2,
+   "role": "Tank",
+   "traits": [
+    "Beach Pop",
+    "Frontman"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_SteraksGage",
+    "DA_TitansResolve"
+   ],
+   "hero_augment": "Lifeguard on Duty (attack fighter)"
+  },
+  "samira": {
+   "name": "Samira",
+   "cost": 2,
+   "role": "Carry",
+   "traits": [
+    "Classical",
+    "Renegade",
+    "Trickshot"
+   ],
+   "bis": [
+    "DA_GiantSlayer",
+    "DA_InfinityEdge",
+    "DA_LastWhisper",
+    "DA_RedBuff",
+    "DA_SpearOfShojin"
+   ]
+  },
+  "seraphine": {
+   "name": "Seraphine",
+   "cost": 2,
+   "role": "Utility",
+   "traits": [
+    "Indie"
+   ],
+   "bis": [
+    "DA_JeweledGauntlet",
+    "DA_Morellonomicon",
+    "DA_NashorsTooth",
+    "DA_SpearOfShojin",
+    "DA_StrikersFlail",
+    "DA_VoidStaff"
+   ]
+  },
+  "tristana": {
+   "name": "Tristana",
+   "cost": 2,
+   "role": "Carry",
+   "traits": [
+    "Hyperpop",
+    "Hitmaker"
+   ],
+   "bis": [
+    "DA_Deathblade",
+    "DA_GiantSlayer",
+    "DA_InfinityEdge",
+    "DA_LastWhisper",
+    "DA_SpearOfShojin"
+   ]
+  },
+  "amumu": {
+   "name": "Amumu",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "Emo"
+   ],
+   "bis": [
+    "DA_Crownguard",
+    "DA_GargoyleStoneplate",
+    "DA_SpiritVisage",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "bard": {
+   "name": "Bard",
+   "cost": 3,
+   "role": "Utility",
+   "traits": [
+    "Jazz",
+    "Swiftstriker"
+   ],
+   "bis": [
+    "DA_ArchangelsStaff",
+    "DA_GuinsoosRageblade",
+    "DA_JeweledGauntlet",
+    "DA_Morellonomicon",
+    "DA_RabadonsDeathcap",
+    "DA_SpearOfShojin"
+   ]
+  },
+  "braum": {
+   "name": "Braum",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "Illbeats",
+    "Juggernaut"
+   ],
+   "bis": [
+    "DA_Crownguard",
+    "DA_GargoyleStoneplate",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "briar": {
+   "name": "Briar",
+   "cost": 3,
+   "role": "Carry",
+   "traits": [
+    "Ionic Spark",
+    "Slayer"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_EdgeOfNight",
+    "DA_HandOfJustice",
+    "DA_InfinityEdge",
+    "DA_SteraksGage",
+    "DA_TitansResolve"
+   ]
+  },
+  "draven": {
+   "name": "Draven",
+   "cost": 3,
+   "role": "Carry",
+   "traits": [
+    "Illbeats",
+    "Trickshot"
+   ],
+   "bis": [
+    "DA_Deathblade",
+    "DA_InfinityEdge",
+    "DA_SpearOfShojin"
+   ]
+  },
+  "ekko": {
+   "name": "Ekko",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "True Damage",
+    "Juggernaut",
+    "Prodigy"
+   ],
+   "bis": [
+    "DA_Crownguard",
+    "DA_GargoyleStoneplate",
+    "DA_SpiritVisage",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "evelynn": {
+   "name": "Evelynn",
+   "cost": 3,
+   "role": "Carry",
+   "traits": [
+    "K/DA",
+    "Renegade"
+   ],
+   "bis": [
+    "DA_HandOfJustice",
+    "DA_JeweledGauntlet",
+    "DA_RabadonsDeathcap",
+    "DA_StrikersFlail"
+   ]
+  },
+  "galio": {
+   "name": "Galio",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "Jazz",
+    "Frontman"
+   ],
+   "bis": [
+    "DA_Crownguard",
+    "DA_GargoyleStoneplate",
+    "DA_ProtectorsVow",
+    "DA_SpiritVisage"
+   ]
+  },
+  "ksante": {
+   "name": "K'Sante",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "Heartsteel",
+    "Bodyguard"
+   ],
+   "bis": [
+    "DA_Crownguard",
+    "DA_Evenshroud",
+    "DA_GargoyleStoneplate",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "kaisa": {
+   "name": "Kai'Sa",
+   "cost": 3,
+   "role": "Carry",
+   "traits": [
+    "K/DA",
+    "Trickshot"
+   ],
+   "bis": [
+    "DA_GuinsoosRageblade",
+    "DA_InfinityEdge",
+    "DA_KrakensFury",
+    "DA_LastWhisper"
+   ]
+  },
+  "malzahar": {
+   "name": "Malzahar",
+   "cost": 3,
+   "role": "Carry",
+   "traits": [
+    "Composer",
+    "Prodigy"
+   ],
+   "bis": [
+    "DA_HextechGunblade",
+    "DA_JeweledGauntlet",
+    "DA_RabadonsDeathcap",
+    "DA_StrikersFlail"
+   ]
+  },
+  "senna": {
+   "name": "Senna",
+   "cost": 3,
+   "role": "Carry",
+   "traits": [
+    "True Damage",
+    "Hitmaker"
+   ],
+   "bis": [
+    "DA_GiantSlayer",
+    "DA_InfinityEdge",
+    "DA_LastWhisper",
+    "DA_SpearOfShojin"
+   ]
+  },
+  "swain": {
+   "name": "Swain",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "Rock",
+    "Arcanist",
+    "Frontman"
+   ],
+   "bis": [
+    "DA_Evenshroud",
+    "DA_GargoyleStoneplate",
+    "DA_IonicSpark",
+    "DA_ProtectorsVow",
+    "DA_SunfireCape"
+   ]
+  },
+  "syndra": {
+   "name": "Syndra",
+   "cost": 3,
+   "role": "Carry",
+   "traits": [
+    "Beach Pop",
+    "Choreographer"
+   ],
+   "bis": [
+    "DA_BlueBuff",
+    "DA_JeweledGauntlet",
+    "DA_NashorsTooth",
+    "DA_RabadonsDeathcap",
+    "DA_RedBuff"
+   ]
+  },
+  "tibbers": {
+   "name": "Tibbers",
+   "cost": 3,
+   "role": "Tank",
+   "traits": [
+    "Ionic Spark",
+    "Bodyguard"
+   ],
+   "bis": [
+    "DA_GargoyleStoneplate",
+    "DA_IonicSpark",
+    "DA_SpiritVisage",
+    "DA_SunfireCape"
+   ]
+  },
+  "viego": {
+   "name": "Viego",
+   "cost": 3,
+   "role": "Carry",
+   "traits": [
+    "Pentakill",
+    "Choreographer",
+    "Slayer"
+   ],
+   "bis": [
+    "DA_EdgeOfNight",
+    "DA_HandOfJustice",
+    "DA_InfinityEdge"
+   ]
+  },
+  "ahri": {
+   "name": "Ahri",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "K/DA",
+    "Choreographer"
+   ],
+   "bis": [
+    "DA_JeweledGauntlet",
+    "DA_SpearOfShojin",
+    "DA_VoidStaff"
+   ]
+  },
+  "alistar": {
+   "name": "Alistar",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "Country"
+   ],
+   "bis": [
+    "DA_Crownguard",
+    "DA_SpiritVisage",
+    "DA_SteadfastHeart",
+    "DA_SunfireCape",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "alune": {
+   "name": "Alune",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "Heartsteel",
+    "Manager",
+    "Prodigy"
+   ],
+   "bis": [
+    "DA_BlueBuff",
+    "DA_Morellonomicon",
+    "DA_SpearOfShojin",
+    "DA_VoidStaff"
+   ]
+  },
+  "aurora": {
+   "name": "Aurora",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "Ionic Spark",
+    "Renegade"
+   ],
+   "bis": [
+    "DA_Morellonomicon",
+    "DA_SpearOfShojin",
+    "DA_VoidStaff"
+   ]
+  },
+  "garen": {
+   "name": "Garen",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "Synthwave",
+    "Choreographer"
+   ],
+   "bis": [
+    "DA_BrambleVest",
+    "DA_DragonsClaw",
+    "DA_IonicSpark",
+    "DA_SpiritVisage",
+    "DA_SunfireCape",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "graves": {
+   "name": "Graves",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "Beach Pop",
+    "Renegade"
+   ],
+   "bis": [
+    "DA_Deathblade",
+    "DA_HandOfJustice",
+    "DA_SteraksGage",
+    "DA_TitansResolve"
+   ]
+  },
+  "jhin": {
+   "name": "Jhin",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "Classical",
+    "Encore"
+   ],
+   "bis": [
+    "DA_Deathblade",
+    "DA_InfinityEdge",
+    "DA_LastWhisper"
+   ]
+  },
+  "jinx": {
+   "name": "Jinx",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "Ionic Spark",
+    "Hitmaker"
+   ],
+   "bis": [
+    "DA_Deathblade",
+    "DA_GuinsoosRageblade",
+    "DA_InfinityEdge",
+    "DA_KrakensFury"
+   ]
+  },
+  "kayle": {
+   "name": "Kayle",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "Pentakill",
+    "Swiftstriker"
+   ],
+   "bis": [
+    "DA_GuinsoosRageblade",
+    "DA_JeweledGauntlet",
+    "DA_StrikersFlail"
+   ]
+  },
+  "leona": {
+   "name": "Leona",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "K/DA",
+    "Bodyguard",
+    "Manager"
+   ],
+   "bis": [
+    "DA_GargoyleStoneplate",
+    "DA_SpiritVisage",
+    "DA_SunfireCape",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "locke": {
+   "name": "Locke",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "Rock",
+    "Swiftstriker"
+   ],
+   "bis": [
+    "DA_EdgeOfNight",
+    "DA_HandOfJustice",
+    "DA_HextechGunblade",
+    "DA_JeweledGauntlet",
+    "DA_Quicksilver"
+   ]
+  },
+  "mel": {
+   "name": "Mel",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "R&B",
+    "Arcanist"
+   ],
+   "bis": [
+    "DA_BlueBuff",
+    "DA_Morellonomicon",
+    "DA_SpearOfShojin",
+    "DA_VoidStaff"
+   ]
+  },
+  "shyvana": {
+   "name": "Shyvana",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "Ionic Spark",
+    "Frontman"
+   ],
+   "bis": [
+    "DA_GargoyleStoneplate",
+    "DA_ProtectorsVow",
+    "DA_SpiritVisage",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "thresh": {
+   "name": "Thresh",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "Classical",
+    "Frontman"
+   ],
+   "bis": [
+    "DA_GargoyleStoneplate",
+    "DA_ProtectorsVow",
+    "DA_SpiritVisage",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "vayne": {
+   "name": "Vayne",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "Rock",
+    "Trickshot"
+   ],
+   "bis": [
+    "DA_GuinsoosRageblade",
+    "DA_InfinityEdge",
+    "DA_KrakensFury",
+    "DA_LastWhisper"
+   ]
+  },
+  "wukong": {
+   "name": "Wukong",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "Gu Feng"
+   ],
+   "bis": [
+    "DA_Crownguard",
+    "DA_GargoyleStoneplate",
+    "DA_SpiritVisage",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "xayah": {
+   "name": "Xayah",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "Gu Feng",
+    "Hitmaker"
+   ],
+   "bis": [
+    "DA_InfinityEdge",
+    "DA_SpearOfShojin",
+    "DA_StrikersFlail"
+   ]
+  },
+  "yasuo": {
+   "name": "Yasuo",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "True Damage",
+    "Slayer"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_EdgeOfNight",
+    "DA_SteraksGage",
+    "DA_TitansResolve"
+   ]
+  },
+  "yone": {
+   "name": "Yone",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "Heartsteel",
+    "Slayer"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_EdgeOfNight",
+    "DA_SteraksGage",
+    "DA_TitansResolve"
+   ]
+  },
+  "yorick": {
+   "name": "Yorick",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "Pentakill",
+    "Juggernaut"
+   ],
+   "bis": [
+    "DA_GargoyleStoneplate",
+    "DA_IonicSpark",
+    "DA_SunfireCape",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "yuumi": {
+   "name": "Yuumi",
+   "cost": 4,
+   "role": "Carry",
+   "traits": [
+    "Illbeats",
+    "Encore"
+   ],
+   "bis": [
+    "DA_ArchangelsStaff",
+    "DA_Morellonomicon",
+    "DA_SpearOfShojin",
+    "DA_VoidStaff"
+   ]
+  },
+  "zac": {
+   "name": "Zac",
+   "cost": 4,
+   "role": "Tank",
+   "traits": [
+    "Beach Pop",
+    "Juggernaut"
+   ],
+   "bis": [
+    "DA_GargoyleStoneplate",
+    "DA_SteadfastHeart",
+    "DA_SunfireCape",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "akalikda": {
+   "name": "Akali (K/DA)",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "K/DA"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_EdgeOfNight",
+    "DA_HandOfJustice",
+    "DA_InfinityEdge",
+    "DA_RedBuff"
+   ]
+  },
+  "akalitd": {
+   "name": "Akali (TD)",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "True Damage",
+    "Freestyle"
+   ],
+   "bis": [
+    "DA_EdgeOfNight",
+    "DA_HextechGunblade",
+    "DA_JeweledGauntlet",
+    "DA_RabadonsDeathcap"
+   ]
+  },
+  "aphelios": {
+   "name": "Aphelios",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "Heartsteel"
+   ],
+   "bis": [
+    "DA_GiantSlayer",
+    "DA_GuinsoosRageblade",
+    "DA_InfinityEdge",
+    "DA_KrakensFury"
+   ]
+  },
+  "drmundo": {
+   "name": "Dr. Mundo",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "Record Mogul",
+    "Manager"
+   ],
+   "bis": [
+    "DA_Crownguard",
+    "DA_GargoyleStoneplate",
+    "DA_SpiritVisage",
+    "DA_SteadfastHeart",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "gwen": {
+   "name": "Gwen",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "Ionic Spark",
+    "Melodic Heart"
+   ],
+   "bis": [
+    "DA_EdgeOfNight",
+    "DA_HandOfJustice",
+    "DA_JeweledGauntlet",
+    "DA_StrikersFlail"
+   ]
+  },
+  "janna": {
+   "name": "Janna",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "Gu Feng",
+    "Windblessed",
+    "Prodigy"
+   ],
+   "bis": [
+    "DA_AdaptiveHelm",
+    "DA_HextechGunblade",
+    "DA_Morellonomicon",
+    "DA_SpearOfShojin",
+    "DA_VoidStaff"
+   ]
+  },
+  "leesin": {
+   "name": "Lee Sin",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "Gu Feng"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_EdgeOfNight",
+    "DA_HandOfJustice",
+    "DA_SteraksGage"
+   ]
+  },
+  "missfortune": {
+   "name": "Miss Fortune",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "8-Bit",
+    "Hitmaker"
+   ],
+   "bis": [
+    "DA_Deathblade",
+    "DA_InfinityEdge",
+    "DA_LastWhisper",
+    "DA_SpearOfShojin",
+    "DA_StrikersFlail"
+   ]
+  },
+  "mordekaiser": {
+   "name": "Mordekaiser",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "Pentakill"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_EdgeOfNight",
+    "DA_GuinsoosRageblade"
+   ]
+  },
+  "nidalee": {
+   "name": "Nidalee",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "Mariachi",
+    "Choreographer"
+   ],
+   "bis": [
+    "DA_GiantSlayer",
+    "DA_HandOfJustice",
+    "DA_HextechGunblade",
+    "DA_JeweledGauntlet",
+    "DA_StrikersFlail"
+   ]
+  },
+  "nunuwillump": {
+   "name": "Nunu & Willump",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "Disco",
+    "Frontman"
+   ],
+   "bis": [
+    "DA_AdaptiveHelm",
+    "DA_IonicSpark",
+    "DA_Morellonomicon",
+    "DA_SunfireCape",
+    "DA_VoidStaff"
+   ]
+  },
+  "pyke": {
+   "name": "Pyke",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "Rock",
+    "Renegade"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_Deathblade",
+    "DA_EdgeOfNight",
+    "DA_HandOfJustice"
+   ]
+  },
+  "rell": {
+   "name": "Rell",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "R&B",
+    "Beat Master"
+   ],
+   "bis": [
+    "DA_Crownguard",
+    "DA_GargoyleStoneplate",
+    "DA_ProtectorsVow",
+    "DA_SpiritVisage"
+   ]
+  },
+  "taliyah": {
+   "name": "Taliyah",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "Beach Pop",
+    "Encore"
+   ],
+   "bis": [
+    "DA_BlueBuff",
+    "DA_JeweledGauntlet",
+    "DA_RabadonsDeathcap"
+   ]
+  },
+  "teemo": {
+   "name": "Teemo",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "Hyperpop",
+    "Hype Man"
+   ],
+   "bis": [
+    "DA_Morellonomicon",
+    "DA_RedBuff",
+    "DA_SpearOfShojin",
+    "DA_VoidStaff"
+   ]
+  },
+  "twistedfate": {
+   "name": "Twisted Fate",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "Tango",
+    "Trickshot"
+   ],
+   "bis": [
+    "DA_GuinsoosRageblade",
+    "DA_HextechGunblade",
+    "DA_JeweledGauntlet",
+    "DA_StrikersFlail",
+    "DA_VoidStaff"
+   ]
+  },
+  "vi": {
+   "name": "Vi",
+   "cost": 5,
+   "role": "Tank",
+   "traits": [
+    "EDM",
+    "Juggernaut"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_EdgeOfNight",
+    "DA_SteraksGage",
+    "DA_TitansResolve"
+   ]
+  },
+  "vladimir": {
+   "name": "Vladimir",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "Classical",
+    "Arcanist"
+   ],
+   "bis": [
+    "DA_ArchangelsStaff",
+    "DA_Morellonomicon",
+    "DA_VoidStaff"
+   ]
+  },
+  "zeri": {
+   "name": "Zeri",
+   "cost": 5,
+   "role": "Carry",
+   "traits": [
+    "Goth",
+    "Swiftstriker"
+   ],
+   "bis": [
+    "DA_InfinityEdge",
+    "DA_LastWhisper",
+    "DA_SpearOfShojin",
+    "DA_StrikersFlail"
+   ]
+  },
+  "baronnashor": {
+   "name": "Baron Nashor",
+   "cost": 7,
+   "role": "Carry",
+   "traits": [
+    "One Monster Band"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_GiantSlayer",
+    "DA_HandOfJustice",
+    "DA_InfinityEdge",
+    "DA_RedBuff",
+    "DA_StrikersFlail"
+   ]
+  },
+  "rakan": {
+   "name": "Rakan",
+   "cost": 7,
+   "role": "Utility",
+   "traits": [
+    "Boy Band",
+    "Choreographer"
+   ],
+   "bis": [
+    "DA_GargoyleStoneplate",
+    "DA_HandOfJustice",
+    "DA_JeweledGauntlet",
+    "DA_StrikersFlail",
+    "DA_SunfireCape",
+    "DA_WarmogsArmor"
+   ]
+  },
+  "smeech": {
+   "name": "Smeech",
+   "cost": 7,
+   "role": "Carry",
+   "traits": [
+    "Jazz",
+    "Slayer"
+   ],
+   "bis": [
+    "DA_Bloodthirster",
+    "DA_SteraksGage",
+    "DA_TitansResolve"
+   ]
+  },
+  "sona": {
+   "name": "Sona",
+   "cost": 7,
+   "role": "Carry",
+   "traits": [
+    "Producer",
+    "Collab"
+   ],
+   "bis": [
+    "DA_AdaptiveHelm",
+    "DA_ArchangelsStaff",
+    "DA_BlueBuff",
+    "DA_JeweledGauntlet",
+    "DA_VoidStaff"
+   ]
+  }
+ },
+ "traits": {
+  "Superstar": {
+   "api": "DA_Seraphine19_SuperstarTrait",
+   "breakpoints": [
+    1
+   ]
+  },
+  "Arcanist": {
+   "api": "DA_Arcanist19",
+   "breakpoints": [
+    2,
+    4,
+    6
+   ]
+  },
+  "Bodyguard": {
+   "api": "DA_Bodyguard19",
+   "breakpoints": [
+    2,
+    4,
+    6
+   ]
+  },
+  "Choreographer": {
+   "api": "DA_Choreographer19",
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Collab": {
+   "api": "DA_Collab19",
+   "breakpoints": [
+    3,
+    5
+   ]
+  },
+  "Rock": {
+   "api": "DA_DemonVision19",
+   "breakpoints": [
+    3,
+    4,
+    5,
+    7
+   ]
+  },
+  "EDM": {
+   "api": "DA_EDM19",
+   "breakpoints": [
+    2
+   ]
+  },
+  "Encore": {
+   "api": "DA_Encore19",
+   "breakpoints": [
+    2,
+    4
+   ]
+  },
+  "Frontman": {
+   "api": "DA_Frontman19",
+   "breakpoints": [
+    2,
+    4,
+    6
+   ]
+  },
+  "Hyperpop": {
+   "api": "DA_GlitterBomb19",
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Heartsteel": {
+   "api": "DA_Heartsteel19",
+   "breakpoints": [
+    1,
+    3,
+    5,
+    7
+   ]
+  },
+  "Gu Feng": {
+   "api": "DA_Heavenscale19",
+   "breakpoints": [
+    2,
+    3,
+    4
+   ]
+  },
+  "Hitmaker": {
+   "api": "DA_Hitmaker19",
+   "breakpoints": [
+    2,
+    4
+   ]
+  },
+  "Illbeats": {
+   "api": "DA_Illbeats19",
+   "breakpoints": [
+    2,
+    3,
+    4
+   ]
+  },
+  "Ionic Spark": {
+   "api": "DA_IonicSpark19",
+   "breakpoints": [
+    3,
+    5,
+    7,
+    10
+   ]
+  },
+  "Jazz": {
+   "api": "DA_Jazz19",
+   "breakpoints": [
+    2,
+    3,
+    4
+   ]
+  },
+  "Juggernaut": {
+   "api": "DA_Juggernaut19",
+   "breakpoints": [
+    2,
+    4,
+    6
+   ]
+  },
+  "K/DA": {
+   "api": "DA_KDA19",
+   "breakpoints": [
+    3,
+    5,
+    7,
+    10,
+    13,
+    15,
+    21
+   ]
+  },
+  "Manager": {
+   "api": "DA_Manager19",
+   "breakpoints": [
+    2,
+    3,
+    4
+   ]
+  },
+  "Slayer": {
+   "api": "DA_Mosher19",
+   "breakpoints": [
+    2,
+    4,
+    6
+   ]
+  },
+  "Mystical Instrument": {
+   "api": "DA_MysticInstrument19",
+   "breakpoints": [
+    0
+   ]
+  },
+  "Beach Pop": {
+   "api": "DA_OceanSong19",
+   "breakpoints": [
+    0
+   ]
+  },
+  "Pentakill": {
+   "api": "DA_Pentakill19",
+   "breakpoints": [
+    3,
+    5,
+    7
+   ]
+  },
+  "Prodigy": {
+   "api": "DA_Prodigy19",
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Renegade": {
+   "api": "DA_Renegade19",
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "R&B": {
+   "api": "DA_RnB19",
+   "breakpoints": [
+    1,
+    2
+   ]
+  },
+  "Swiftstriker": {
+   "api": "DA_Swiftstriker19",
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "Trickshot": {
+   "api": "DA_Trickshot19",
+   "breakpoints": [
+    2,
+    3,
+    4
+   ]
+  },
+  "True Damage": {
+   "api": "DA_TrueDamage19",
+   "breakpoints": [
+    3,
+    5
+   ]
+  },
+  "Classical": {
+   "api": "DA_Virtuosos19",
+   "breakpoints": [
+    2,
+    4,
+    6
+   ]
+  }
+ },
+ "items": {
+  "DA_AdaptiveHelm": "Adaptive Helm",
+  "DA_ArchangelsStaff": "Archangel's Staff",
+  "DA_Bloodthirster": "Bloodthirster",
+  "DA_BlueBuff": "Blue Buff",
+  "DA_BrambleVest": "Bramble Vest",
+  "DA_Crownguard": "Crownguard",
+  "DA_Deathblade": "Deathblade",
+  "DA_DragonsClaw": "Dragon's Claw",
+  "DA_EdgeOfNight": "Edge of Night",
+  "DA_Evenshroud": "Evenshroud",
+  "DA_GargoyleStoneplate": "Gargoyle Stoneplate",
+  "DA_GiantSlayer": "Giant Slayer",
+  "DA_GuinsoosRageblade": "Guinsoo's Rageblade",
+  "DA_HandOfJustice": "Hand Of Justice",
+  "DA_HextechGunblade": "Hextech Gunblade",
+  "DA_InfinityEdge": "Infinity Edge",
+  "DA_IonicSpark": "Ionic Spark",
+  "DA_JeweledGauntlet": "Jeweled Gauntlet",
+  "DA_KrakensFury": "Kraken's Fury",
+  "DA_LastWhisper": "Last Whisper",
+  "DA_Morellonomicon": "Morellonomicon",
+  "DA_NashorsTooth": "Nashor's Tooth",
+  "DA_ProtectorsVow": "Protector's Vow",
+  "DA_Quicksilver": "Quicksilver",
+  "DA_RabadonsDeathcap": "Rabadon's Deathcap",
+  "DA_RedBuff": "Red Buff",
+  "DA_SpearOfShojin": "Spear of Shojin",
+  "DA_SpiritVisage": "Spirit Visage",
+  "DA_SteadfastHeart": "Steadfast Heart",
+  "DA_SteraksGage": "Sterak's Gage",
+  "DA_StrikersFlail": "Striker's Flail",
+  "DA_SunfireCape": "Sunfire Cape",
+  "DA_TitansResolve": "Titan's Resolve",
+  "DA_VoidStaff": "Void Staff",
+  "DA_WarmogsArmor": "Warmog's Armor"
+ }
+}

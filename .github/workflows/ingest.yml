@@ -1,0 +1,110 @@
+name: Ingest TFT matches
+
+# This public repo holds code only. The database lives in a private data repo.
+# Run logs and summaries are public too: steps print counts, never Riot IDs, match IDs or Notion page IDs.
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Days to look back (3 normally; more to backfill after an outage)'
+        required: false
+        default: '3'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the private data repo
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.DATA_REPO }}
+          token: ${{ secrets.DATA_REPO_TOKEN }}   # fine-grained: Contents read/write on the data repo only
+          path: data
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Restore the database
+        # No fallback to an empty database: publishing one would replace every stored match.
+        run: |
+          xz -dc data/lab.db.xz > lab.db
+          python -m lab.db lab.db
+      - name: Ingest (also deletes Riot data from before the previous major patch)
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY_REVIEW }}
+          DAYS: ${{ inputs.days || '3' }}
+        run: python -m lab.ingest --db lab.db --players players.toml --units units.json --days "$DAYS"
+      - name: Download the climber list (never fails the ingest)
+        id: climber_list
+        continue-on-error: true
+        env:
+          TOKEN: ${{ secrets.CLIMBERS_DATA_TOKEN }}   # fine-grained, read-only Contents on the climber list's repo
+          REPO: ${{ secrets.CLIMBERS_DATA_REPO }}     # owner/name of that repo
+        run: |
+          rm -f climbers.json
+          if [ -z "$TOKEN" ] || [ -z "$REPO" ]; then echo "Climber list not configured; no climbers this run"; exit 0; fi
+          code=$(curl -sS -o climbers.json -w '%{http_code}' \
+            -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github.raw" \
+            "https://api.github.com/repos/$REPO/contents/climbers.json")
+          if [ "$code" != "200" ]; then
+            rm -f climbers.json
+            echo "climbers.json not available (HTTP $code); no climbers this run" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          python -c "import json; d=json.load(open('climbers.json')); print('climbers.json from', d['generated_at'], {r: len(p) for r, p in d['regions'].items()})"
+      - name: Follow top climbers (their own ranked boards; after Tobsss's games; never fails the ingest)
+        id: climbers
+        continue-on-error: true
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY_REVIEW }}
+        run: python -m lab.climbers --db lab.db --climbers climbers.json --players players.toml --units units.json --patches patches.toml
+      - name: Match comps against the accepted Notion catalog (never fails the ingest)
+        id: match_comps
+        continue-on-error: true
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_COMPS_ID: ${{ secrets.NOTION_COMPS_ID }}
+        run: python -m lab.comp_match --db lab.db --units units.json
+      - name: Sync Tobsss's games to the Notion Game Log (never fails the ingest)
+        id: notion_sync
+        continue-on-error: true
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_GAME_LOG_ID: ${{ secrets.NOTION_GAME_LOG_ID }}
+          DAYS: ${{ inputs.days || '3' }}
+        run: python -m lab.notion_sync --db lab.db --units units.json --days "$DAYS" --write
+      - name: Publish the database (xz-packed) to the private data repo
+        # A single commit replaced on every run, so no older copy stays in git history.
+        run: |
+          python -m lab.db lab.db | tee -a "$GITHUB_STEP_SUMMARY"
+          xz -T0 -6 -c lab.db > data/lab.db.xz
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan snapshot
+          git read-tree --empty
+          git add lab.db.xz
+          git commit -q -m "Match data snapshot $(date -u +%FT%TZ) [skip ci]"
+          git push -q --force origin snapshot:main
+      - name: Report the steps that can't fail the run
+        # continue-on-error shows a failed step as green; this makes it visible.
+        env:
+          OUTCOMES: >-
+            climber_list=${{ steps.climber_list.outcome }} climbers=${{ steps.climbers.outcome }}
+            match_comps=${{ steps.match_comps.outcome }} notion_sync=${{ steps.notion_sync.outcome }}
+        run: |
+          echo "Optional steps: $OUTCOMES" | tee -a "$GITHUB_STEP_SUMMARY"
+          for o in $OUTCOMES; do
+            case "$o" in *=success) ;; *) echo "::warning::Optional step did not succeed: $o" ;; esac
+          done

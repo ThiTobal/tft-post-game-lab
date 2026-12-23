@@ -1,0 +1,54 @@
+# PBE patch start times (UTC). Riot's API reports every PBE game as "TFT Unreal Version ?.?.?.?",
+# so the dashboard splits games into patches with this list. Add one [[patch]] per patch or hotfix.
+# PROJECT PBE stops for maintenance before each patch and returns once it is deployed, so the gap in
+# PROJECT PBE lobbies marks the change. Earlier games are grouped as "Before Nov 20".
+# List only fixes that change gameplay. A fix for a crash or a bug that doesn't affect play isn't a new patch.
+#
+# Retention: mark live major patches with name and major = true (b patches and PBE stay unmarked).
+# The ingest keeps the current and previous major patch and deletes older games, so PBE goes when
+# 19.2 lands and 19.1 stays through 19.2b. Backstop: nothing older than 10 weeks is kept.
+#   [[patch]]
+#   start = "2026-12-01T..Z"
+#   name = "19.1"
+#   major = true
+
+[[patch]]
+start = "2026-11-20T20:00Z"
+note = "Friday patch, ~8-9 PM UTC. Graves bugged and dominant. 8-player premades crashed, so PROJECT PBE paused (lobbies stop 18:57 UTC)"
+
+[[patch]]
+start = "2026-11-21T22:00Z"
+note = "Saturday Graves fix, ~7 PM Sao Paulo. The Sunday premade-crash fix changed no gameplay, so it isn't a patch. PROJECT PBE fully back Sun 03:06 UTC"
+
+[[patch]]
+start = "2026-11-23T20:00Z"
+note = "Monday patch, ~8-9 PM UTC. No games 19:06-20:59 UTC"
+
+[[patch]]
+start = "2026-11-24T20:00Z"
+note = "Tuesday patch, usual time. PROJECT PBE lobbies stop 19:09-21:45 UTC"
+
+[[patch]]
+start = "2026-11-25T20:00Z"
+note = "Wednesday patch, usual time. PROJECT PBE lobbies stop 19:07-21:50 UTC"
+
+[[patch]]
+start = "2026-12-01T04:00Z"
+note = "Final PBE patch, Tuesday ~1 AM Sao Paulo (Tobsss). PROJECT PBE lobbies stop 02:52-04:53 UTC. Last PBE build before 19.1 goes live Dec 2"
+
+[[patch]]
+start = "2026-12-02T08:00Z"
+name = "19.1"
+major = true
+note = "19.1 live on BR ~5-6 AM Sao Paulo (Tobsss). First live game in the lab: 09:28 UTC. PBE stayed up the same day, so PBE games after this time show under 19.1 in the dashboard"
+
+[[patch]]
+start = "2026-12-16T08:00Z"
+name = "19.2"
+major = true
+note = "19.2 live on BR ~5-6 AM Sao Paulo (Tobsss). Smeech didn't count R&B for his unlock on the first day (fixed shortly after)"
+
+[[patch]]
+start = "2026-12-18T19:25Z"
+name = "19.2b"
+note = "Small balance patch ~4:25 PM Sao Paulo (Tobsss): Annie shield 325/375/525 -> 300/350/475 AP, Jax empowered attack 200/300/480 -> 190/285/450 AP. Riot: next patch Jan 6"

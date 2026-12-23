@@ -1,0 +1,36 @@
+{
+  "metadata": {"match_id": "PBE1_1234567890", "participants": ["puuid-me", "puuid-other"]},
+  "info": {
+    "game_datetime": 1795400000000,
+    "tft_set_number": 19,
+    "participants": [
+      {
+        "puuid": "puuid-me",
+        "riotIdGameName": "Tobsss",
+        "riotIdTagline": "PBE",
+        "placement": 2,
+        "level": 8,
+        "gold_left": 3,
+        "traits": [
+          {"name": "TFT19_TrueDamage", "num_units": 4, "tier_current": 2},
+          {"name": "TFT19_Bruiser", "num_units": 1, "tier_current": 0}
+        ],
+        "units": [
+          {"character_id": "TFT19_Ekko", "tier": 2, "itemNames": ["TFT_Item_JeweledGauntlet", "TFT_Item_SpearOfShojin"]},
+          {"character_id": "TFT19_Senna", "tier": 2, "itemNames": []},
+          {"character_id": "TFT19_Yasuo", "tier": 1, "itemNames": ["TFT_Item_WarmogsArmor"]}
+        ]
+      },
+      {
+        "puuid": "puuid-other",
+        "riotIdGameName": "Someone",
+        "riotIdTagline": "PBE",
+        "placement": 1,
+        "level": 9,
+        "gold_left": 0,
+        "traits": [],
+        "units": []
+      }
+    ]
+  }
+}

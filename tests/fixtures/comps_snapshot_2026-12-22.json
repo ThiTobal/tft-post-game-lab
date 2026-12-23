@@ -1,0 +1,1622 @@
+[
+ {
+  "id": "00000000000040008000000000000001",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Graves Jazz"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Graves*, Taliyah, Zac, Pyke, Taric, Renekton, Galio, Lucian"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000002",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Qiyana Samira reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Samira*, Qiyana, Nasus, Seraphine, Evelynn, K'Sante, Aurora, Graves"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "2-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000003",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "K/DA Akali"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Akali (K/DA)*, Ahri, Kai'Sa, Evelynn, Gragas, Lillia, Neeko, Leona"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000004",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Vayne Trickshot"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Vayne*, Draven, Braum, Twisted Fate, Gnar, Olaf, Yorick, Zac"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Vayne*, Draven, Braum, Kai'Sa, Gnar, Olaf, Yorick, Zac"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000005",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Kayle Graves"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Kayle*, Graves, Zac, Yorick, Taric, Pyke, Locke, Olaf"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000006",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Jazz Reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Bard*, Lucian, Galio, Swain, Ezreal, Tristana, Ziggs"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Bard*, Amumu, Mel, Galio, Swain, K'Sante, Jax"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "3-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000007",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Ahri Yuumi"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Ahri*, Yuumi, Garen, Leona, Smeech, K'Sante, Galio, Illaoi, Lucian"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000008",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "XX. Choreographer Aphelios (merged into Heartsteel Aphelios)"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Aphelios*, Garen, Dr. Mundo, Leona, Nidalee, Alune, Rell, K'Sante"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "rejected"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000009",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Draven Kai'Sa reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Draven*, Kai'Sa, Braum, Vayne, Olaf, Gnar"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Draven*, Kai'Sa, Braum, Vayne, Olaf, Illaoi, Swain\nDraven*, Kai'Sa, Braum, Vayne, Gnar, Gragas, Twisted Fate\nKai'Sa*, Draven, Braum, Vayne, Olaf, Gnar"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "3-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000010",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "XX. Trickshot Draven (merged into Draven Kai'Sa)"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Draven*, Kai'Sa, Braum, Gragas, Vayne, Twisted Fate, Gnar"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "rejected"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "3-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000011",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Xayah Jazz"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Xayah*, Wukong, Yuumi, Lucian, Galio, Illaoi, Rell, Smeech, Yone"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Xayah*, Wukong, Lee Sin, Janna, Galio, Illaoi, Lucian, Rell, Yuumi"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000012",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Choreo Mordekaiser"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Mordekaiser*, Yorick, Garen, Nidalee, Karthus, Mel, Olaf, Viego"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 9"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000013",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Jax Seraphine reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Jax*, Seraphine, Nasus, Vi, Leona, K'Sante, Lillia, Kennen"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Seraphine*, Jax, Nasus, Vi, Leona, K'Sante, Lillia, Kennen"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "2-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000014",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Jazz Kayle"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Kayle*, Yorick, Mel, Locke, Bard, Smeech, Swain, Galio, Olaf"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000015",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Collab Sona"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Sona*"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 9"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000016",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Ahri Mel"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Ahri*, Mel, Garen, Leona, K'Sante, Galio, Smeech, Swain"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Ahri*, Mel, Garen, Leona, K'Sante, Galio, Swain, Lucian"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000017",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Jazz Jinx"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Jinx*, Shyvana, Yuumi, Mel, Smeech, Lucian, Galio, Braum"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000018",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Zeri Vladimir"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Zeri*, Vladimir, Rell, Smeech, Bard, Nasus, K'Sante, Galio, Swain"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 9"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000019",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Senna reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Senna*, Amumu, Yasuo, Ekko, Akali (TD), Xayah, Kennen, Yone"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "3-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000020",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "True Damage Yasuo"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Yasuo*, Akali (TD), Yone, Yorick, Pyke, Ekko, Kennen, Qiyana"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000021",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Draven Viego reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Draven*, Viego, Braum, Yone, Yorick, Kai'Sa, Twisted Fate, Gnar"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "3-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000022",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Vayne Jazz"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Vayne*, Rell, Vladimir, Smeech, Samira, Pyke, Swain, Galio"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 9"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000023",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Qiyana Evelynn reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Qiyana*, Evelynn, Kennen, Gragas, Ekko, K'Sante, Aurora, Graves"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "2-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000024",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Ahri Alune"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Ahri*, Alune, Garen, K'Sante, Leona, Malzahar, Viego, Yone"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Ahri*, Alune, Garen, K'Sante, Leona, Nidalee, Dr. Mundo, Yone"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000025",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "K/DA Kai'Sa Evellyn reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Kai'Sa*, Evelynn, Gragas, Akali (K/DA), Lillia, Leona, Ekko, Neeko"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "3-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000026",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Aurora Locke / Alistar"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Aurora*, Alistar, Locke, Mel, Bard, Pyke, Swain, Galio"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000027",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Juggernaut Karthus reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Karthus*, Annie, Seraphine, Olaf, Braum, Zac, Yorick, Taric"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "2-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000028",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Vayne Graves"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Vayne*, Graves, Taric, Pyke, Gnar, Olaf, Yorick, Zac"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000029",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Ashe Lulu reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Ashe*, Annie, Lulu, Syndra, Taric, Ziggs, Zac, Yorick"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "2-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000030",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Kayn Katarina reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Kayn*, Katarina, Sett, Nasus, K'Sante, Elise, Briar, Camille"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Katarina*, Kayn, Sett, Camille, Yone, Briar, Yasuo, Thresh"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "1-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000031",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "XX. Bard Amumu reroll (merged into Jazz Reroll)"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Bard*, Amumu, Mel, Galio, Swain, K'Sante, Jax"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "rejected"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "3-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000032",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Ezreal Lucian reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Ezreal*, Lucian, Nasus, Galio, Sett, K'Sante, Jhin, Yuumi"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "2-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000033",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Prodigy Malzahar reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Malzahar*, Amumu, Alune, Ekko, Braum, Lux, Neeko"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Malzahar*, Baron Nashor, Alune, Ekko, Dr. Mundo, Leona, Lux, Neeko"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "3-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000034",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Renegade Graves"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Graves*, Zac, Aurora, Pyke, Taric, Yorick, Samira, Evelynn"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 9"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000035",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Ahri Classical"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Ahri*, Vladimir, Thresh, Garen, Leona, Nasus, Swain, Renata Glasc"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 9"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000036",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Slayer reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Viego*, Amumu, Briar, Yasuo, Yone, Kayn, Camille, Garen"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "3-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000037",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Jax Renata reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Jax*, Renata Glasc, Nasus, Lillia, K'Sante, Leona, Kennen, Vi"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "2-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000038",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Rock Vayne"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Vayne*, Yorick, Pyke, Locke, Swain, Olaf, Camille, Varus"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000039",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Zeri EDM"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Zeri*, Dr. Mundo, Vi, Nunu & Willump, Leona, Smeech, Jax, Bard"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 9"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000040",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Hyperpop Seraphine reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Seraphine*, Teemo, Kobuko, Ziggs, Lulu, Tristana, Swain, Garen"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Teemo*, Seraphine, Kobuko, Ziggs, Lulu, Tristana, Swain, Garen\nZiggs*, Kobuko, Seraphine, Teemo, Lulu, Tristana, Swain, Garen"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "1-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000041",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Graves Yuumi"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Graves*, Taliyah, Zac, Pyke, Taric, Renekton, Illaoi, Yuumi"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000042",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Xayah Legendaries"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Xayah*, Wukong, Lee Sin, Janna, Miss Fortune, Dr. Mundo, Leona, K'Sante, Alune"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000043",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "K/DA Seraphine reroll"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Seraphine*, Gragas, Evelynn, Neeko, Lillia, Ekko, Leona, Kai'Sa"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Seraphine*, Gragas, Evelynn, Neeko, Lillia, Ekko, Leona, Akali (K/DA)"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "1-cost reroll"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000044",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "XX. Jazz rainbow → Smeech"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Smeech*, Lucian, Bard"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "rejected"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Flex"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000045",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "XX. Illbeats Encore Yuumi"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Yuumi*, Illaoi, Braum"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "rejected"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000046",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Pentakill Kayle"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Kayle*, Mordekaiser, Yorick, Karthus, Olaf, Locke, Viego, Swain"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000047",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Classical Jhin"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Jhin*, Thresh, Vladimir, Galio, Nasus, K'Sante, Mel, Lucian"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Jhin*, Thresh, Vladimir, Galio, Nasus, K'Sante, Mel, Lucian, Smeech"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000048",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Heartsteel Aphelios"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Aphelios*, Yone, Alune, K'Sante, Leona, Sett, Kayn, Ezreal"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": [
+     {
+      "plain_text": "Aphelios*, Yone, Alune, K'Sante, Leona, Dr. Mundo, Nunu & Willump, Rell\nAphelios*, Garen, Dr. Mundo, Leona, Nidalee, Alune, Rell, K'Sante"
+     }
+    ]
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ },
+ {
+  "id": "00000000000040008000000000000049",
+  "properties": {
+   "Name": {
+    "title": [
+     {
+      "plain_text": "Ionic Spark Jinx"
+     }
+    ]
+   },
+   "Board signature": {
+    "rich_text": [
+     {
+      "plain_text": "Jinx*, Shyvana, Gwen, Annie, Aurora, Elise, Tibbers, Miss Fortune"
+     }
+    ]
+   },
+   "Variant signatures": {
+    "rich_text": []
+   },
+   "Catalog status": {
+    "select": {
+     "name": "accepted"
+    }
+   },
+   "Type": {
+    "select": {
+     "name": "Fast 8"
+    }
+   }
+  }
+ }
+]
