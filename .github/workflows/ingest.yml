@@ -4,6 +4,11 @@ name: Ingest TFT matches
 # Run logs and summaries are public too: steps print counts, never Riot IDs, match IDs or Notion page IDs.
 
 on:
+  schedule:
+    # Off the hour (GitHub delays top-of-hour schedules a lot). UTC; BRT = UTC-3.
+    # 05:23 BRT is before Tobsss's morning brief; then every 3 hours.
+    # GitHub pauses schedules in public repos after 60 days without a commit; each patch's patches.toml edit resets that.
+    - cron: '23 2,8,11,14,17,20,23 * * *'
   workflow_dispatch:
     inputs:
       days:
