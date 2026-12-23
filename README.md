@@ -6,7 +6,7 @@ Private post-game study tool for one Teamfight Tactics player, Tobsss (Tobsss#BO
 
 ## What it does
 
-Every 3 hours a GitHub Actions job (`.github/workflows/ingest.yml`):
+Every 6 hours a GitHub Actions job (`.github/workflows/ingest.yml`):
 
 1. **Pulls Tobsss's completed matches** and stores all 8 final boards of each lobby (`lab/ingest.py`). A board = placement, level, traits, units, items.
 2. **Pulls the ranked games of the top 25 climbers per region** and keeps only each climber's own board (`lab/climbers.py`). Climbers = most LP gained in Master+ over the last 3 days, from public ladder LP changes; the list is read from a private repository. Regions: BR and NA, plus KR and EUW for 72 hours after a major patch.
