@@ -6,15 +6,14 @@ Private post-game study tool for one Teamfight Tactics player, Tobsss (Tobsss#BO
 
 ## What it does
 
-Every 6 hours a GitHub Actions job (`.github/workflows/ingest.yml`):
+Every 6 hours (every 3 hours on January 6–10, around a major patch) a GitHub Actions job (`.github/workflows/ingest.yml`):
 
 1. **Pulls Tobsss's completed matches** and stores all 8 final boards of each lobby (`lab/ingest.py`). A board = placement, level, traits, units, items.
 2. **Pulls the ranked games of the top 25 climbers per region** and keeps only each climber's own board (`lab/climbers.py`). Climbers = most LP gained in Master+ over the last 3 days, from public ladder LP changes; the list is read from a private repository. Regions: BR and NA, plus KR and EUW for 72 hours after a major patch.
 3. **Matches each board to a comp** from a list Tobsss curates from public tier lists (`lab/catalog.py`, `lab/comp_match.py`).
 4. **Writes Tobsss's own ranked and normal games** to his private Notion game log (`lab/notion_sync.py`). Climbers' boards and names never go to Notion.
-5. **Deletes old match data** and saves the database.
-
-Planned, not built yet: per-comp aggregates in Notion for the climbers' games (games, average placement, top-4 rate, sample size per comp and patch).
+5. **Writes aggregates per comp and patch** to a private Notion table: games, players, average placement, top-4 rate and win rate for the climbers, next to Tobsss's own numbers (`lab/comp_stats.py`).
+6. **Saves the database** to the private data repository. Match data past the retention limit is deleted at the start of each run.
 
 The only viewer is Tobsss, through a private page that reads his Notion tables and never calls the Riot API.
 
@@ -45,7 +44,7 @@ A comp's signature lists its standard board; units marked `*` are the itemized c
 |---|---|---|
 | `RIOT_API_KEY_REVIEW` | secret | Riot API key |
 | `NOTION_TOKEN` | secret | Notion integration token |
-| `NOTION_GAME_LOG_ID`, `NOTION_COMPS_ID` | secret | Data source IDs of the two Notion databases |
+| `NOTION_GAME_LOG_ID`, `NOTION_COMPS_ID`, `NOTION_COMP_STATS_ID` | secret | Data source IDs of the three Notion databases |
 | `DATA_REPO_TOKEN` | secret | Fine-grained token: Contents read/write on the data repository only |
 | `CLIMBERS_DATA_TOKEN`, `CLIMBERS_DATA_REPO` | secret | Read-only token for the climber list's repository, and its `owner/name` |
 | `DATA_REPO` | variable | `owner/name` of the private data repository |

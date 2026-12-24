@@ -9,6 +9,9 @@ on:
     # 05:23 BRT is before Tobsss's morning brief; then every 6 hours (23:23, 05:23, 11:23, 17:23 BRT).
     # GitHub pauses schedules in public repos after 60 days without a commit; each patch's patches.toml edit resets that.
     - cron: '23 2,8,14,20 * * *'
+    # Extra runs Jan 6-10 (every 3 hours in total): major patch on Jan 6, tournament on Jan 9-10.
+    # Remove after Jan 10, 2027: cron has no year, so these would come back every January.
+    - cron: '23 5,11,17,23 6-10 1 *'
   workflow_dispatch:
     inputs:
       days:
