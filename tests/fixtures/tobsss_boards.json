@@ -34,7 +34,27 @@
   ],
   "level": 8,
   "placement": 6,
-  "expected": "Ahri Mel"
+  "expected": "Ahri Mel",
+  "stars": {
+   "Galio": 2,
+   "Ahri": 2,
+   "Leona": 2,
+   "Garen": 1,
+   "Mel": 1,
+   "K'Sante": 1,
+   "Swain": 2,
+   "Bard": 1
+  },
+  "items": {
+   "Galio": 3,
+   "Ahri": 3,
+   "Leona": 3,
+   "Garen": 0,
+   "Mel": 3,
+   "K'Sante": 0,
+   "Swain": 1,
+   "Bard": 0
+  }
  },
  {
   "match_id": "BR1_63",
@@ -72,7 +92,29 @@
   ],
   "level": 9,
   "placement": 7,
-  "expected": "Flex"
+  "expected": "Flex",
+  "stars": {
+   "Kayn": 2,
+   "Nasus": 2,
+   "Mel": 1,
+   "Nunu & Willump": 1,
+   "Vladimir": 1,
+   "Leona": 1,
+   "Galio": 2,
+   "Bard": 1,
+   "Smeech": 1
+  },
+  "items": {
+   "Kayn": 0,
+   "Nasus": 0,
+   "Mel": 0,
+   "Nunu & Willump": 3,
+   "Vladimir": 3,
+   "Leona": 0,
+   "Galio": 3,
+   "Bard": 0,
+   "Smeech": 2
+  }
  },
  {
   "match_id": "BR1_64",
@@ -110,7 +152,29 @@
   ],
   "level": 9,
   "placement": 3,
-  "expected": "Graves Jazz"
+  "expected": "Graves Jazz",
+  "stars": {
+   "Taric": 2,
+   "Renekton": 2,
+   "Lucian": 2,
+   "Galio": 2,
+   "Zac": 2,
+   "Pyke": 1,
+   "Taliyah": 1,
+   "Graves": 2,
+   "Rell": 1
+  },
+  "items": {
+   "Taric": 0,
+   "Renekton": 0,
+   "Lucian": 2,
+   "Galio": 0,
+   "Zac": 3,
+   "Pyke": 3,
+   "Taliyah": 3,
+   "Graves": 3,
+   "Rell": 0
+  }
  },
  {
   "match_id": "BR1_65",
@@ -153,7 +217,29 @@
   ],
   "level": 10,
   "placement": 1,
-  "expected": "Zeri Vladimir"
+  "expected": "Zeri Vladimir",
+  "stars": {
+   "Galio": 1,
+   "Nasus": 1,
+   "Rell": 2,
+   "Vladimir": 2,
+   "Zeri": 2,
+   "Swain": 2,
+   "K'Sante": 1,
+   "Smeech": 2,
+   "Locke": 2
+  },
+  "items": {
+   "Galio": 0,
+   "Nasus": 0,
+   "Rell": 3,
+   "Vladimir": 3,
+   "Zeri": 3,
+   "Swain": 1,
+   "K'Sante": 0,
+   "Smeech": 3,
+   "Locke": 2
+  }
  },
  {
   "match_id": "BR1_66",
@@ -191,7 +277,31 @@
   ],
   "level": 10,
   "placement": 2,
-  "expected": "Graves Jazz"
+  "expected": "Graves Jazz",
+  "stars": {
+   "Lucian": 2,
+   "Renekton": 2,
+   "Graves": 2,
+   "Galio": 2,
+   "Zac": 2,
+   "Pyke": 2,
+   "Taric": 2,
+   "Taliyah": 2,
+   "Rell": 2,
+   "Evelynn": 1
+  },
+  "items": {
+   "Lucian": 0,
+   "Renekton": 0,
+   "Graves": 3,
+   "Galio": 0,
+   "Zac": 3,
+   "Pyke": 3,
+   "Taric": 0,
+   "Taliyah": 2,
+   "Rell": 2,
+   "Evelynn": 0
+  }
  },
  {
   "match_id": "BR1_67",
@@ -235,7 +345,31 @@
   ],
   "level": 10,
   "placement": 1,
-  "expected": "Zeri EDM"
+  "expected": "Zeri EDM",
+  "stars": {
+   "Bard": 2,
+   "Jax": 2,
+   "Gragas": 2,
+   "Leona": 2,
+   "Smeech": 2,
+   "Dr. Mundo": 1,
+   "Zeri": 2,
+   "Nunu & Willump": 1,
+   "Rakan": 2,
+   "Vi": 1
+  },
+  "items": {
+   "Bard": 1,
+   "Jax": 0,
+   "Gragas": 0,
+   "Leona": 3,
+   "Smeech": 3,
+   "Dr. Mundo": 3,
+   "Zeri": 3,
+   "Nunu & Willump": 0,
+   "Rakan": 3,
+   "Vi": 0
+  }
  },
  {
   "match_id": "BR1_68",
@@ -273,7 +407,29 @@
   ],
   "level": 9,
   "placement": 6,
-  "expected": "Ionic Spark Jinx"
+  "expected": "Ionic Spark Jinx",
+  "stars": {
+   "Elise": 2,
+   "Jinx": 2,
+   "Shyvana": 2,
+   "Aurora": 2,
+   "Gwen": 1,
+   "Jax": 1,
+   "Leona": 1,
+   "Annie": 1,
+   "Dr. Mundo": 1
+  },
+  "items": {
+   "Elise": 0,
+   "Jinx": 3,
+   "Shyvana": 3,
+   "Aurora": 2,
+   "Gwen": 3,
+   "Jax": 0,
+   "Leona": 0,
+   "Annie": 2,
+   "Dr. Mundo": 0
+  }
  },
  {
   "match_id": "BR1_70",
@@ -315,7 +471,31 @@
   ],
   "level": 10,
   "placement": 1,
-  "expected": "Collab Sona"
+  "expected": "Collab Sona",
+  "stars": {
+   "Xayah": 2,
+   "Smeech": 2,
+   "Wukong": 2,
+   "Galio": 2,
+   "Rell": 2,
+   "Mel": 1,
+   "Janna": 2,
+   "Sona": 2,
+   "Camille": 1,
+   "Lee Sin": 2
+  },
+  "items": {
+   "Xayah": 3,
+   "Smeech": 3,
+   "Wukong": 2,
+   "Galio": 0,
+   "Rell": 3,
+   "Mel": 0,
+   "Janna": 0,
+   "Sona": 3,
+   "Camille": 0,
+   "Lee Sin": 3
+  }
  },
  {
   "match_id": "BR1_69",
@@ -357,7 +537,31 @@
   ],
   "level": 10,
   "placement": 1,
-  "expected": "Collab Sona"
+  "expected": "Collab Sona",
+  "stars": {
+   "Mel": 2,
+   "Leona": 2,
+   "Garen": 2,
+   "Vladimir": 1,
+   "Ahri": 2,
+   "Thresh": 1,
+   "Lillia": 1,
+   "Galio": 1,
+   "Smeech": 2,
+   "Sona": 2
+  },
+  "items": {
+   "Mel": 3,
+   "Leona": 3,
+   "Garen": 2,
+   "Vladimir": 0,
+   "Ahri": 3,
+   "Thresh": 0,
+   "Lillia": 0,
+   "Galio": 0,
+   "Smeech": 0,
+   "Sona": 3
+  }
  },
  {
   "match_id": "BR1_71",
@@ -389,7 +593,27 @@
   ],
   "level": 8,
   "placement": 1,
-  "expected": "Slayer reroll"
+  "expected": "Slayer reroll",
+  "stars": {
+   "Kayn": 2,
+   "Viego": 3,
+   "Camille": 2,
+   "Amumu": 3,
+   "Yasuo": 2,
+   "Briar": 3,
+   "Yone": 2,
+   "Garen": 1
+  },
+  "items": {
+   "Kayn": 0,
+   "Viego": 3,
+   "Camille": 0,
+   "Amumu": 3,
+   "Yasuo": 0,
+   "Briar": 3,
+   "Yone": 1,
+   "Garen": 0
+  }
  },
  {
   "match_id": "BR1_72",
@@ -429,7 +653,31 @@
   ],
   "level": 10,
   "placement": 2,
-  "expected": "Vayne Jazz"
+  "expected": "Vayne Jazz",
+  "stars": {
+   "Olaf": 2,
+   "Vayne": 2,
+   "Pyke": 2,
+   "Samira": 1,
+   "Rell": 2,
+   "Vladimir": 2,
+   "Galio": 1,
+   "Yone": 2,
+   "Lucian": 1,
+   "Swain": 1
+  },
+  "items": {
+   "Olaf": 0,
+   "Vayne": 3,
+   "Pyke": 3,
+   "Samira": 0,
+   "Rell": 3,
+   "Vladimir": 2,
+   "Galio": 0,
+   "Yone": 1,
+   "Lucian": 0,
+   "Swain": 0
+  }
  },
  {
   "match_id": "BR1_73",
@@ -468,7 +716,29 @@
   ],
   "level": 9,
   "placement": 1,
-  "expected": "Classical Jhin"
+  "expected": "Classical Jhin",
+  "stars": {
+   "Nasus": 2,
+   "Lucian": 2,
+   "Thresh": 2,
+   "K'Sante": 2,
+   "Galio": 1,
+   "Jhin": 2,
+   "Mel": 2,
+   "Vladimir": 2,
+   "Smeech": 2
+  },
+  "items": {
+   "Nasus": 3,
+   "Lucian": 0,
+   "Thresh": 3,
+   "K'Sante": 2,
+   "Galio": 0,
+   "Jhin": 3,
+   "Mel": 0,
+   "Vladimir": 3,
+   "Smeech": 3
+  }
  },
  {
   "match_id": "BR1_74",
@@ -501,7 +771,29 @@
   ],
   "level": 9,
   "placement": 4,
-  "expected": "Pentakill Kayle"
+  "expected": "Pentakill Kayle",
+  "stars": {
+   "Gnar": 2,
+   "Olaf": 2,
+   "Karthus": 1,
+   "Viego": 2,
+   "Kayle": 2,
+   "Swain": 2,
+   "Mordekaiser": 2,
+   "Yorick": 1,
+   "Locke": 2
+  },
+  "items": {
+   "Gnar": 0,
+   "Olaf": 0,
+   "Karthus": 0,
+   "Viego": 0,
+   "Kayle": 0,
+   "Swain": 2,
+   "Mordekaiser": 3,
+   "Yorick": 3,
+   "Locke": 3
+  }
  },
  {
   "match_id": "BR1_75",
@@ -545,7 +837,31 @@
   ],
   "level": 10,
   "placement": 1,
-  "expected": "Ahri Mel"
+  "expected": "Ahri Mel",
+  "stars": {
+   "Galio": 2,
+   "Swain": 2,
+   "K'Sante": 2,
+   "Mel": 2,
+   "Ahri": 2,
+   "Leona": 2,
+   "Garen": 1,
+   "Smeech": 1,
+   "Viego": 1,
+   "Sona": 1
+  },
+  "items": {
+   "Galio": 1,
+   "Swain": 0,
+   "K'Sante": 3,
+   "Mel": 3,
+   "Ahri": 3,
+   "Leona": 3,
+   "Garen": 0,
+   "Smeech": 3,
+   "Viego": 0,
+   "Sona": 3
+  }
  },
  {
   "match_id": "BR1_76",
@@ -589,7 +905,31 @@
   ],
   "level": 9,
   "placement": 1,
-  "expected": "Vayne Jazz"
+  "expected": "Vayne Jazz",
+  "stars": {
+   "Yone": 2,
+   "Galio": 2,
+   "Swain": 2,
+   "Vayne": 2,
+   "Pyke": 1,
+   "Vladimir": 2,
+   "Smeech": 2,
+   "Twisted Fate": 2,
+   "Rell": 1,
+   "Samira": 1
+  },
+  "items": {
+   "Yone": 0,
+   "Galio": 0,
+   "Swain": 3,
+   "Vayne": 3,
+   "Pyke": 2,
+   "Vladimir": 3,
+   "Smeech": 3,
+   "Twisted Fate": 3,
+   "Rell": 0,
+   "Samira": 1
+  }
  },
  {
   "match_id": "BR1_77",
@@ -621,7 +961,27 @@
   ],
   "level": 8,
   "placement": 8,
-  "expected": "Graves Jazz"
+  "expected": "Graves Jazz",
+  "stars": {
+   "Taric": 2,
+   "Galio": 2,
+   "Lucian": 1,
+   "Renekton": 1,
+   "Varus": 1,
+   "Pyke": 1,
+   "Graves": 1,
+   "Twisted Fate": 1
+  },
+  "items": {
+   "Taric": 3,
+   "Galio": 0,
+   "Lucian": 2,
+   "Renekton": 0,
+   "Varus": 0,
+   "Pyke": 0,
+   "Graves": 3,
+   "Twisted Fate": 0
+  }
  },
  {
   "match_id": "BR1_78",
@@ -658,7 +1018,29 @@
   ],
   "level": 9,
   "placement": 4,
-  "expected": "Classical Jhin"
+  "expected": "Classical Jhin",
+  "stars": {
+   "Nasus": 2,
+   "Galio": 2,
+   "Lucian": 2,
+   "Jhin": 2,
+   "Vladimir": 2,
+   "Thresh": 2,
+   "Mel": 1,
+   "K'Sante": 1,
+   "Smeech": 2
+  },
+  "items": {
+   "Nasus": 0,
+   "Galio": 0,
+   "Lucian": 0,
+   "Jhin": 3,
+   "Vladimir": 3,
+   "Thresh": 3,
+   "Mel": 1,
+   "K'Sante": 0,
+   "Smeech": 1
+  }
  },
  {
   "match_id": "BR1_79",
@@ -696,7 +1078,29 @@
   ],
   "level": 9,
   "placement": 7,
-  "expected": "Xayah Legendaries"
+  "expected": "Xayah Legendaries",
+  "stars": {
+   "Xayah": 2,
+   "Wukong": 2,
+   "Lee Sin": 1,
+   "Jinx": 1,
+   "Janna": 1,
+   "K'Sante": 1,
+   "Dr. Mundo": 1,
+   "Leona": 1,
+   "Rell": 1
+  },
+  "items": {
+   "Xayah": 3,
+   "Wukong": 3,
+   "Lee Sin": 3,
+   "Jinx": 3,
+   "Janna": 0,
+   "K'Sante": 0,
+   "Dr. Mundo": 0,
+   "Leona": 0,
+   "Rell": 1
+  }
  },
  {
   "match_id": "BR1_80",
@@ -734,7 +1138,29 @@
   ],
   "level": 9,
   "placement": 5,
-  "expected": "Ahri Classical"
+  "expected": "Ahri Classical",
+  "stars": {
+   "K'Sante": 2,
+   "Garen": 1,
+   "Vladimir": 1,
+   "Thresh": 2,
+   "Ahri": 2,
+   "Leona": 2,
+   "Swain": 1,
+   "Renata Glasc": 1,
+   "Dr. Mundo": 1
+  },
+  "items": {
+   "K'Sante": 0,
+   "Garen": 2,
+   "Vladimir": 3,
+   "Thresh": 0,
+   "Ahri": 3,
+   "Leona": 3,
+   "Swain": 0,
+   "Renata Glasc": 0,
+   "Dr. Mundo": 0
+  }
  },
  {
   "match_id": "BR1_81",
@@ -772,7 +1198,27 @@
   ],
   "level": 8,
   "placement": 6,
-  "expected": "Ahri Alune"
+  "expected": "Ahri Alune",
+  "stars": {
+   "K'Sante": 2,
+   "Alune": 2,
+   "Viego": 2,
+   "Yone": 2,
+   "Leona": 1,
+   "Malzahar": 1,
+   "Garen": 2,
+   "Ahri": 1
+  },
+  "items": {
+   "K'Sante": 1,
+   "Alune": 3,
+   "Viego": 1,
+   "Yone": 3,
+   "Leona": 3,
+   "Malzahar": 0,
+   "Garen": 3,
+   "Ahri": 3
+  }
  },
  {
   "match_id": "BR1_82",
@@ -807,7 +1253,27 @@
   ],
   "level": 8,
   "placement": 3,
-  "expected": "K/DA Seraphine reroll"
+  "expected": "K/DA Seraphine reroll",
+  "stars": {
+   "Lillia": 3,
+   "Gragas": 3,
+   "Neeko": 3,
+   "Seraphine": 3,
+   "Akali (K/DA)": 1,
+   "Leona": 2,
+   "Ekko": 2,
+   "Mel": 2
+  },
+  "items": {
+   "Lillia": 0,
+   "Gragas": 3,
+   "Neeko": 2,
+   "Seraphine": 3,
+   "Akali (K/DA)": 3,
+   "Leona": 1,
+   "Ekko": 0,
+   "Mel": 3
+  }
  },
  {
   "match_id": "BR1_83",
@@ -840,7 +1306,27 @@
   ],
   "level": 8,
   "placement": 3,
-  "expected": "Graves Jazz"
+  "expected": "Graves Jazz",
+  "stars": {
+   "Taric": 1,
+   "Graves": 2,
+   "Zac": 2,
+   "Pyke": 1,
+   "Galio": 2,
+   "Renekton": 1,
+   "Taliyah": 1,
+   "Lucian": 2
+  },
+  "items": {
+   "Taric": 0,
+   "Graves": 3,
+   "Zac": 3,
+   "Pyke": 3,
+   "Galio": 0,
+   "Renekton": 0,
+   "Taliyah": 3,
+   "Lucian": 0
+  }
  },
  {
   "match_id": "BR1_84",
@@ -874,7 +1360,25 @@
   ],
   "level": 7,
   "placement": 6,
-  "expected": "Draven Viego reroll"
+  "expected": "Draven Viego reroll",
+  "stars": {
+   "Kai'Sa": 3,
+   "Viego": 2,
+   "Gnar": 2,
+   "Draven": 3,
+   "Illaoi": 2,
+   "Braum": 2,
+   "Yorick": 2
+  },
+  "items": {
+   "Kai'Sa": 3,
+   "Viego": 3,
+   "Gnar": 1,
+   "Draven": 3,
+   "Illaoi": 0,
+   "Braum": 0,
+   "Yorick": 3
+  }
  },
  {
   "match_id": "BR1_90",
@@ -905,7 +1409,23 @@
   ],
   "level": 6,
   "placement": 7,
-  "expected": "Ashe Lulu reroll"
+  "expected": "Ashe Lulu reroll",
+  "stars": {
+   "Ziggs": 3,
+   "Annie": 2,
+   "Syndra": 2,
+   "Ashe": 3,
+   "Taric": 2,
+   "Lulu": 2
+  },
+  "items": {
+   "Ziggs": 0,
+   "Annie": 3,
+   "Syndra": 0,
+   "Ashe": 3,
+   "Taric": 1,
+   "Lulu": 2
+  }
  },
  {
   "match_id": "BR1_86",
@@ -942,7 +1462,29 @@
   ],
   "level": 9,
   "placement": 7,
-  "expected": "Classical Jhin"
+  "expected": "Classical Jhin",
+  "stars": {
+   "Nasus": 2,
+   "K'Sante": 2,
+   "Lucian": 1,
+   "Thresh": 2,
+   "Mel": 1,
+   "Vladimir": 1,
+   "Jhin": 2,
+   "Galio": 1,
+   "Smeech": 1
+  },
+  "items": {
+   "Nasus": 0,
+   "K'Sante": 2,
+   "Lucian": 0,
+   "Thresh": 3,
+   "Mel": 0,
+   "Vladimir": 3,
+   "Jhin": 3,
+   "Galio": 0,
+   "Smeech": 3
+  }
  },
  {
   "match_id": "BR1_87",
@@ -973,7 +1515,27 @@
   ],
   "level": 8,
   "placement": 1,
-  "expected": "Slayer reroll"
+  "expected": "Slayer reroll",
+  "stars": {
+   "Briar": 3,
+   "Amumu": 3,
+   "Viego": 3,
+   "Camille": 2,
+   "Kayn": 2,
+   "Yasuo": 2,
+   "Yone": 1,
+   "Ahri": 1
+  },
+  "items": {
+   "Briar": 3,
+   "Amumu": 3,
+   "Viego": 3,
+   "Camille": 0,
+   "Kayn": 0,
+   "Yasuo": 2,
+   "Yone": 0,
+   "Ahri": 0
+  }
  },
  {
   "match_id": "BR1_88",
@@ -1014,7 +1576,29 @@
   ],
   "level": 9,
   "placement": 4,
-  "expected": "Zeri Vladimir"
+  "expected": "Zeri Vladimir",
+  "stars": {
+   "Vladimir": 2,
+   "Bard": 1,
+   "Smeech": 1,
+   "Nasus": 2,
+   "Zeri": 1,
+   "Swain": 1,
+   "K'Sante": 2,
+   "Galio": 1,
+   "Rell": 1
+  },
+  "items": {
+   "Vladimir": 3,
+   "Bard": 0,
+   "Smeech": 3,
+   "Nasus": 1,
+   "Zeri": 3,
+   "Swain": 1,
+   "K'Sante": 3,
+   "Galio": 0,
+   "Rell": 3
+  }
  },
  {
   "match_id": "BR1_89",
@@ -1055,7 +1639,31 @@
   ],
   "level": 10,
   "placement": 2,
-  "expected": "Classical Jhin"
+  "expected": "Classical Jhin",
+  "stars": {
+   "Mel": 2,
+   "Nasus": 1,
+   "Jhin": 2,
+   "Galio": 1,
+   "Lucian": 1,
+   "Vladimir": 2,
+   "Thresh": 2,
+   "Smeech": 1,
+   "Rell": 2,
+   "Viego": 1
+  },
+  "items": {
+   "Mel": 3,
+   "Nasus": 0,
+   "Jhin": 3,
+   "Galio": 0,
+   "Lucian": 1,
+   "Vladimir": 3,
+   "Thresh": 3,
+   "Smeech": 2,
+   "Rell": 3,
+   "Viego": 0
+  }
  },
  {
   "match_id": "BR1_85",
@@ -1087,7 +1695,25 @@
   ],
   "level": 7,
   "placement": 7,
-  "expected": "Qiyana Evelynn reroll"
+  "expected": "Qiyana Evelynn reroll",
+  "stars": {
+   "Qiyana": 3,
+   "Gragas": 2,
+   "Ekko": 2,
+   "Evelynn": 2,
+   "K'Sante": 2,
+   "Kennen": 1,
+   "Aurora": 1
+  },
+  "items": {
+   "Qiyana": 3,
+   "Gragas": 0,
+   "Ekko": 3,
+   "Evelynn": 3,
+   "K'Sante": 0,
+   "Kennen": 0,
+   "Aurora": 1
+  }
  },
  {
   "match_id": "BR1_91",
@@ -1127,7 +1753,29 @@
   ],
   "level": 9,
   "placement": 3,
-  "expected": "Jazz Jinx"
+  "expected": "Jazz Jinx",
+  "stars": {
+   "Shyvana": 2,
+   "Braum": 2,
+   "Jinx": 2,
+   "Annie": 2,
+   "Lucian": 1,
+   "Mel": 2,
+   "Yuumi": 2,
+   "Kayn": 1,
+   "Smeech": 1
+  },
+  "items": {
+   "Shyvana": 3,
+   "Braum": 0,
+   "Jinx": 3,
+   "Annie": 0,
+   "Lucian": 1,
+   "Mel": 2,
+   "Yuumi": 0,
+   "Kayn": 0,
+   "Smeech": 3
+  }
  },
  {
   "match_id": "BR1_92",
@@ -1163,7 +1811,29 @@
   ],
   "level": 9,
   "placement": 8,
-  "expected": "Zeri EDM"
+  "expected": "Zeri EDM",
+  "stars": {
+   "Lillia": 2,
+   "Leona": 1,
+   "Swain": 2,
+   "Galio": 1,
+   "Garen": 2,
+   "Nidalee": 2,
+   "Smeech": 1,
+   "Bard": 1,
+   "Nunu & Willump": 2
+  },
+  "items": {
+   "Lillia": 0,
+   "Leona": 0,
+   "Swain": 0,
+   "Galio": 0,
+   "Garen": 3,
+   "Nidalee": 3,
+   "Smeech": 2,
+   "Bard": 0,
+   "Nunu & Willump": 0
+  }
  },
  {
   "match_id": "BR1_93",
@@ -1195,7 +1865,29 @@
   ],
   "level": 9,
   "placement": 4,
-  "expected": "Rock Vayne"
+  "expected": "Rock Vayne",
+  "stars": {
+   "Gnar": 2,
+   "Varus": 2,
+   "Olaf": 2,
+   "Camille": 1,
+   "Yorick": 2,
+   "Swain": 2,
+   "Vayne": 2,
+   "Pyke": 2,
+   "Locke": 2
+  },
+  "items": {
+   "Gnar": 0,
+   "Varus": 0,
+   "Olaf": 0,
+   "Camille": 0,
+   "Yorick": 3,
+   "Swain": 0,
+   "Vayne": 3,
+   "Pyke": 3,
+   "Locke": 1
+  }
  },
  {
   "match_id": "BR1_94",
@@ -1231,7 +1923,29 @@
   ],
   "level": 9,
   "placement": 2,
-  "expected": "Vayne Trickshot"
+  "expected": "Vayne Trickshot",
+  "stars": {
+   "Draven": 2,
+   "Gnar": 2,
+   "Yorick": 2,
+   "Vayne": 2,
+   "Zac": 2,
+   "Twisted Fate": 2,
+   "Braum": 1,
+   "Rell": 2,
+   "Vi": 2
+  },
+  "items": {
+   "Draven": 0,
+   "Gnar": 0,
+   "Yorick": 0,
+   "Vayne": 3,
+   "Zac": 3,
+   "Twisted Fate": 3,
+   "Braum": 0,
+   "Rell": 3,
+   "Vi": 3
+  }
  },
  {
   "match_id": "BR1_95",
@@ -1264,7 +1978,27 @@
   ],
   "level": 8,
   "placement": 7,
-  "expected": "Vayne Graves"
+  "expected": "Vayne Graves",
+  "stars": {
+   "Olaf": 2,
+   "Gnar": 2,
+   "Yorick": 2,
+   "Graves": 2,
+   "Vayne": 2,
+   "Taric": 1,
+   "Pyke": 1,
+   "Zac": 2
+  },
+  "items": {
+   "Olaf": 0,
+   "Gnar": 0,
+   "Yorick": 2,
+   "Graves": 3,
+   "Vayne": 3,
+   "Taric": 0,
+   "Pyke": 0,
+   "Zac": 3
+  }
  },
  {
   "match_id": "BR1_96",
@@ -1299,7 +2033,29 @@
   ],
   "level": 8,
   "placement": 6,
-  "expected": "Vayne Graves"
+  "expected": "Vayne Graves",
+  "stars": {
+   "Olaf": 2,
+   "Gnar": 2,
+   "Draven": 2,
+   "Zac": 2,
+   "Vayne": 2,
+   "Braum": 2,
+   "Yorick": 1,
+   "Pyke": 1,
+   "Graves": 2
+  },
+  "items": {
+   "Olaf": 0,
+   "Gnar": 0,
+   "Draven": 1,
+   "Zac": 3,
+   "Vayne": 3,
+   "Braum": 0,
+   "Yorick": 0,
+   "Pyke": 2,
+   "Graves": 2
+  }
  },
  {
   "match_id": "BR1_97",
@@ -1339,7 +2095,29 @@
   ],
   "level": 9,
   "placement": 3,
-  "expected": "Classical Jhin"
+  "expected": "Classical Jhin",
+  "stars": {
+   "Nasus": 2,
+   "Thresh": 2,
+   "Jhin": 2,
+   "Vladimir": 1,
+   "Galio": 2,
+   "K'Sante": 1,
+   "Mel": 2,
+   "Smeech": 1,
+   "Lucian": 1
+  },
+  "items": {
+   "Nasus": 1,
+   "Thresh": 3,
+   "Jhin": 3,
+   "Vladimir": 3,
+   "Galio": 3,
+   "K'Sante": 0,
+   "Mel": 3,
+   "Smeech": 2,
+   "Lucian": 0
+  }
  },
  {
   "match_id": "BR1_98",
@@ -1371,7 +2149,27 @@
   ],
   "level": 8,
   "placement": 6,
-  "expected": "Ahri Mel"
+  "expected": "Ahri Mel",
+  "stars": {
+   "Lillia": 2,
+   "Renata Glasc": 2,
+   "Ahri": 2,
+   "Gragas": 2,
+   "Garen": 2,
+   "Mel": 2,
+   "Leona": 2,
+   "Evelynn": 2
+  },
+  "items": {
+   "Lillia": 0,
+   "Renata Glasc": 0,
+   "Ahri": 3,
+   "Gragas": 0,
+   "Garen": 3,
+   "Mel": 3,
+   "Leona": 3,
+   "Evelynn": 0
+  }
  },
  {
   "match_id": "BR1_99",
@@ -1410,7 +2208,29 @@
   ],
   "level": 9,
   "placement": 6,
-  "expected": "Vayne Jazz"
+  "expected": "Vayne Jazz",
+  "stars": {
+   "Yone": 2,
+   "Galio": 2,
+   "Pyke": 2,
+   "Swain": 2,
+   "Rell": 2,
+   "Vladimir": 1,
+   "Vayne": 2,
+   "Bard": 1,
+   "Katarina": 1
+  },
+  "items": {
+   "Yone": 1,
+   "Galio": 1,
+   "Pyke": 3,
+   "Swain": 0,
+   "Rell": 3,
+   "Vladimir": 3,
+   "Vayne": 3,
+   "Bard": 0,
+   "Katarina": 0
+  }
  },
  {
   "match_id": "BR1_100",
@@ -1452,7 +2272,31 @@
   ],
   "level": 10,
   "placement": 2,
-  "expected": "Vayne Jazz"
+  "expected": "Vayne Jazz",
+  "stars": {
+   "Swain": 2,
+   "Vayne": 2,
+   "Galio": 2,
+   "Pyke": 2,
+   "Samira": 2,
+   "Yone": 2,
+   "Vladimir": 2,
+   "Smeech": 2,
+   "Rell": 1,
+   "Rakan": 2
+  },
+  "items": {
+   "Swain": 0,
+   "Vayne": 3,
+   "Galio": 0,
+   "Pyke": 0,
+   "Samira": 1,
+   "Yone": 0,
+   "Vladimir": 3,
+   "Smeech": 3,
+   "Rell": 0,
+   "Rakan": 3
+  }
  },
  {
   "match_id": "BR1_101",
@@ -1486,7 +2330,25 @@
   ],
   "level": 8,
   "placement": 2,
-  "expected": "Prodigy Malzahar reroll"
+  "expected": "Prodigy Malzahar reroll",
+  "stars": {
+   "Braum": 3,
+   "Ekko": 2,
+   "Malzahar": 3,
+   "Alune": 2,
+   "Amumu": 3,
+   "Neeko": 2,
+   "Baron Nashor": 1
+  },
+  "items": {
+   "Braum": 3,
+   "Ekko": 0,
+   "Malzahar": 3,
+   "Alune": 3,
+   "Amumu": 3,
+   "Neeko": 0,
+   "Baron Nashor": 3
+  }
  },
  {
   "match_id": "BR1_102",
@@ -1526,7 +2388,29 @@
   ],
   "level": 9,
   "placement": 6,
-  "expected": "Vayne Jazz"
+  "expected": "Vayne Jazz",
+  "stars": {
+   "Samira": 1,
+   "Swain": 2,
+   "Galio": 2,
+   "Vayne": 2,
+   "Pyke": 1,
+   "Vladimir": 1,
+   "Smeech": 1,
+   "Rell": 1,
+   "Yone": 1
+  },
+  "items": {
+   "Samira": 0,
+   "Swain": 1,
+   "Galio": 0,
+   "Vayne": 3,
+   "Pyke": 0,
+   "Vladimir": 3,
+   "Smeech": 3,
+   "Rell": 3,
+   "Yone": 0
+  }
  },
  {
   "match_id": "BR1_103",
@@ -1558,7 +2442,25 @@
   ],
   "level": 8,
   "placement": 7,
-  "expected": "Graves Jazz"
+  "expected": "Graves Jazz",
+  "stars": {
+   "Illaoi": 2,
+   "Renekton": 2,
+   "Yuumi": 2,
+   "Zac": 2,
+   "Graves": 2,
+   "Taliyah": 1,
+   "Braum": 2
+  },
+  "items": {
+   "Illaoi": 0,
+   "Renekton": 3,
+   "Yuumi": 3,
+   "Zac": 3,
+   "Graves": 3,
+   "Taliyah": 0,
+   "Braum": 0
+  }
  },
  {
   "match_id": "BR1_104",
@@ -1594,7 +2496,27 @@
   ],
   "level": 8,
   "placement": 2,
-  "expected": "Aurora Locke / Alistar"
+  "expected": "Aurora Locke / Alistar",
+  "stars": {
+   "Galio": 2,
+   "Alistar": 2,
+   "Locke": 2,
+   "Pyke": 1,
+   "Bard": 2,
+   "Swain": 2,
+   "Aurora": 2,
+   "Mel": 2
+  },
+  "items": {
+   "Galio": 0,
+   "Alistar": 3,
+   "Locke": 3,
+   "Pyke": 3,
+   "Bard": 0,
+   "Swain": 0,
+   "Aurora": 3,
+   "Mel": 1
+  }
  },
  {
   "match_id": "BR1_115",
@@ -1637,7 +2559,31 @@
   ],
   "level": 10,
   "placement": 1,
-  "expected": "Ahri Mel"
+  "expected": "Ahri Mel",
+  "stars": {
+   "Braum": 2,
+   "Illaoi": 3,
+   "Malzahar": 2,
+   "Ahri": 2,
+   "Garen": 2,
+   "Swain": 2,
+   "Ekko": 2,
+   "Rell": 2,
+   "Sona": 2,
+   "Mel": 1
+  },
+  "items": {
+   "Braum": 0,
+   "Illaoi": 3,
+   "Malzahar": 0,
+   "Ahri": 3,
+   "Garen": 1,
+   "Swain": 0,
+   "Ekko": 0,
+   "Rell": 0,
+   "Sona": 3,
+   "Mel": 3
+  }
  },
  {
   "match_id": "BR1_122",
@@ -1681,7 +2627,31 @@
   ],
   "level": 10,
   "placement": 1,
-  "expected": "Collab Sona"
+  "expected": "Collab Sona",
+  "stars": {
+   "Illaoi": 2,
+   "Braum": 2,
+   "K'Sante": 2,
+   "Leona": 1,
+   "Bard": 1,
+   "Smeech": 2,
+   "Dr. Mundo": 1,
+   "Sona": 2,
+   "Zeri": 2,
+   "Galio": 1
+  },
+  "items": {
+   "Illaoi": 0,
+   "Braum": 0,
+   "K'Sante": 1,
+   "Leona": 0,
+   "Bard": 2,
+   "Smeech": 3,
+   "Dr. Mundo": 3,
+   "Sona": 3,
+   "Zeri": 3,
+   "Galio": 0
+  }
  },
  {
   "match_id": "BR1_126",
@@ -1721,6 +2691,28 @@
   ],
   "level": 9,
   "placement": 2,
-  "expected": "Classical Jhin"
+  "expected": "Classical Jhin",
+  "stars": {
+   "Nasus": 2,
+   "Lucian": 2,
+   "K'Sante": 2,
+   "Thresh": 2,
+   "Galio": 2,
+   "Vladimir": 2,
+   "Mel": 2,
+   "Jhin": 2,
+   "Smeech": 1
+  },
+  "items": {
+   "Nasus": 0,
+   "Lucian": 0,
+   "K'Sante": 3,
+   "Thresh": 3,
+   "Galio": 1,
+   "Vladimir": 3,
+   "Mel": 2,
+   "Jhin": 3,
+   "Smeech": 3
+  }
  }
 ]

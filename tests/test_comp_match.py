@@ -103,7 +103,8 @@ def test_sona_alone_never_beats_an_exact_match():  # Game 115: Ahri-type board f
 
 def test_sona_with_collab_beats_a_likely_match():  # Game 122: Zeri 5/8 likely, Sona + Collab = Collab Sona
     board = ["Zeri", "Vladimir", "Rell", "Bard", "Nasus", "Sona", "Mel"]
-    assert match(board, 10, 2, CATALOG + [SONA], traits=[COLLAB, "DA_Classical19"]) == ("p-sona", "exact")
+    assert match(board, 10, 2, CATALOG + [SONA], traits=[COLLAB, "DA_Classical19"], item_counts={"Sona": 3}) \
+        == ("p-sona", "exact")
 
 
 def test_sona_without_collab_does_not_beat_a_likely_match():
@@ -112,7 +113,7 @@ def test_sona_without_collab_does_not_beat_a_likely_match():
 
 
 def test_sona_is_collab_sona_when_nothing_else_matches():
-    assert match(["Sona", "Leona", "Garen"], 9, 5, CATALOG + [SONA]) == ("p-sona", "likely")
+    assert match(["Sona", "Leona", "Garen"], 9, 5, CATALOG + [SONA], item_counts={"Sona": 3}) == ("p-sona", "likely")
 
 
 def test_no_sona_on_board_never_collab_sona():
@@ -154,7 +155,7 @@ GAMES = json.loads((FIX / "tobsss_boards.json").read_text())
 def test_tobsss_named_games(g):
     comps = _snapshot()
     names = {c.page_id: c.name for c in comps}
-    page, _ = match(g["units"], g["level"], g["placement"], comps, g["traits"], g["itemized"])
+    page, _ = match(g["units"], g["level"], g["placement"], comps, g["traits"], g["itemized"], g["items"], g["stars"])
     got = names.get(page)
     if g["match_id"] in DISAGREE:
         assert got == DISAGREE[g["match_id"]]
@@ -165,14 +166,14 @@ def test_tobsss_named_games(g):
 def test_game_122_is_collab_sona():
     g = next(g for g in GAMES if g["match_id"] == "BR1_122")
     comps = _snapshot()
-    r = match_with_ties(g["units"], g["level"], g["placement"], comps, g["traits"], g["itemized"])
+    r = match_with_ties(g["units"], g["level"], g["placement"], comps, g["traits"], g["itemized"], g["items"], g["stars"])
     assert ({c.page_id: c.name for c in comps}[r.page_id], r.ctype) == ("Collab Sona", "Fast 9")
 
 
 def test_game_98_is_ahri_mel():  # the acceptance case for the itemized tie-break
     g = next(g for g in GAMES if g["game"] == 98)
     comps = _snapshot()
-    r = match_with_ties(g["units"], g["level"], g["placement"], comps, g["traits"], g["itemized"])
+    r = match_with_ties(g["units"], g["level"], g["placement"], comps, g["traits"], g["itemized"], g["items"], g["stars"])
     assert {c.page_id: c.name for c in comps}[r.page_id] == "Ahri Mel"
 
 
@@ -210,7 +211,9 @@ def test_relabel_recomputes_when_catalog_grows(tmp_path):
 
 def test_relabel_uses_the_boards_traits(tmp_path):
     conn = _db(tmp_path, units=("TFT19_Zeri", "TFT19_Vladimir", "TFT19_Rell", "TFT19_Bard", "TFT19_Nasus", "TFT19_Sona"))
-    conn.execute("UPDATE matches SET traits_json = ?", (json.dumps([COLLAB]),))
+    conn.execute("UPDATE matches SET traits_json = ?, units_json = ?", (json.dumps([COLLAB]), json.dumps(
+        [{"name": u, "star": 2, "items": (["A", "B", "C"] if u == "TFT19_Sona" else [])}
+         for u in ("TFT19_Zeri", "TFT19_Vladimir", "TFT19_Rell", "TFT19_Bard", "TFT19_Nasus", "TFT19_Sona")]),))
     comp_match.relabel_all(conn, [ZERI_VLAD, SONA], TABLE)
     assert conn.execute("SELECT comp_page_id, comp_match FROM matches").fetchone() == ("p-sona", "exact")
 
@@ -301,3 +304,62 @@ def test_pbe_boards_are_left_unlabelled(tmp_path):
     comp_match.relabel_all(conn, [JHIN], TABLE)
     assert conn.execute("SELECT comp_page_id, comp_match, comp_variant, comp_type FROM matches").fetchone() \
         == (None, None, None, None)
+
+
+# ---------- Dec 24 (Tobsss): Collab Sona needs Sona on 3 items; 3-star bonus in reroll comps ----------
+QIYANA = comp("p-qe", "Qiyana Evelynn reroll", "Qiyana*, Gragas*, Evelynn*, Kennen, Ekko, K'Sante", ctype="2-cost reroll")
+RENEGADE = comp("p-rg", "Renegade Graves", "Graves*, Aurora*, Zac, Pyke, Taric, Yorick, Samira, Evelynn", ctype="Fast 9")
+
+
+def test_bench_sona_without_items_is_not_collab_sona():  # Game 113: Sona 1-star, no items, Collab active
+    board = ["Qiyana", "Gragas", "Kennen", "K'Sante", "Vladimir", "Pyke", "Sona", "Zeri"]
+    r = match_with_ties(board, 10, 2, [QIYANA, ZERI_VLAD, SONA], traits=[COLLAB],
+                        item_counts={"Qiyana": 3, "Gragas": 3, "Pyke": 3, "Sona": 0})
+    assert r.page_id == "p-qe"
+
+
+def test_sona_under_3_items_with_nothing_else_is_unmatched():
+    board = ["Sona", "Leona", "Garen"]
+    assert match(board, 9, 5, CATALOG + [SONA], traits=[COLLAB], item_counts={"Sona": 2}) == (None, "unmatched")
+
+
+def test_sona_on_3_items_still_loses_to_an_exact_match():
+    board = ["Jhin", "Vladimir", "Thresh", "Mel", "Galio", "Sona"]
+    assert match(board, 10, 1, CATALOG + [SONA], traits=[COLLAB], item_counts={"Sona": 3}) == ("p-jhin", "exact")
+
+
+def test_three_star_itemized_key_pulls_a_reroll_board_home():  # another player's board in Game 90's lobby
+    board = ["Qiyana", "Evelynn", "K'Sante", "Aurora", "Pyke", "Leona", "Rell", "Dr. Mundo", "Graves"]
+    stars = {"Qiyana": 3, "Evelynn": 2, "K'Sante": 2, "Aurora": 2, "Graves": 2}
+    items = {"Qiyana": 3, "Aurora": 3, "Dr. Mundo": 3, "Graves": 2}
+    assert match(board, 9, 5, [QIYANA, RENEGADE], item_counts=items) == ("p-rg", "likely")  # no stars: as before
+    assert match(board, 9, 5, [QIYANA, RENEGADE], item_counts=items, stars=stars) == ("p-qe", "likely")
+
+
+def test_three_star_bonus_needs_items():
+    board = ["Qiyana", "Evelynn", "K'Sante", "Aurora", "Pyke", "Leona", "Rell", "Dr. Mundo", "Graves"]
+    stars = {"Qiyana": 3, "Evelynn": 2}
+    items = {"Aurora": 3, "Dr. Mundo": 3, "Graves": 2}
+    assert match(board, 9, 5, [QIYANA, RENEGADE], item_counts=items, stars=stars) == ("p-rg", "likely")
+
+
+def test_three_star_bonus_only_for_starred_units_of_reroll_comps():
+    # Evelynn is filler in Renegade Graves (a Fast 9 comp): a 3-star itemized Evelynn adds nothing there
+    board = ["Graves", "Aurora", "Pyke", "Evelynn", "Zac"]
+    on_plain = match_with_ties(board, 9, 3, [RENEGADE], item_counts={"Graves": 3}).label
+    with_star = match_with_ties(board, 9, 3, [RENEGADE], item_counts={"Graves": 3, "Evelynn": 2},
+                                stars={"Evelynn": 3}).label
+    assert on_plain == with_star
+
+
+def test_reroll_with_a_2_star_carry_still_matches():
+    board = ["Qiyana", "Gragas", "Evelynn", "Kennen", "Ekko"]
+    assert match(board, 8, 3, [QIYANA, RENEGADE], item_counts={"Qiyana": 3},
+                 stars={"Qiyana": 2, "Gragas": 2, "Evelynn": 2}) == ("p-qe", "exact")
+
+
+def test_score_never_goes_above_1():
+    board = ["Qiyana", "Gragas", "Evelynn", "Kennen", "Ekko", "K'Sante"]
+    items = {"Qiyana": 3, "Gragas": 3, "Evelynn": 3}
+    r = match_with_ties(board, 8, 1, [QIYANA], item_counts=items, stars={"Qiyana": 3, "Gragas": 3, "Evelynn": 3})
+    assert (r.page_id, r.label) == ("p-qe", "exact")

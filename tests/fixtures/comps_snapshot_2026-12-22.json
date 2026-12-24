@@ -108,14 +108,14 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Vayne*, Draven, Braum, Twisted Fate, Gnar, Olaf, Yorick, Zac"
+      "plain_text": "Vayne*, Zac*, Draven, Braum, Twisted Fate, Gnar, Olaf, Yorick"
      }
     ]
    },
    "Variant signatures": {
     "rich_text": [
      {
-      "plain_text": "Vayne*, Draven, Braum, Kai'Sa, Gnar, Olaf, Yorick, Zac"
+      "plain_text": "alt: Vayne*, Zac*, Draven, Braum, Kai'Sa, Gnar, Olaf, Yorick"
      }
     ]
    },
@@ -176,14 +176,14 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Bard*, Lucian, Galio, Swain, Ezreal, Tristana, Ziggs"
+      "plain_text": "Bard*, Lucian*, Galio*, Swain, Ezreal, Tristana, Ziggs"
      }
     ]
    },
    "Variant signatures": {
     "rich_text": [
      {
-      "plain_text": "Bard*, Amumu, Mel, Galio, Swain, K'Sante, Jax"
+      "plain_text": "alt: Bard*, Amumu*, Mel, Galio, Swain, K'Sante, Jax"
      }
     ]
    },
@@ -212,7 +212,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Ahri*, Yuumi, Garen, Leona, Smeech, K'Sante, Galio, Illaoi, Lucian"
+      "plain_text": "Ahri*, Yuumi*, Garen*, Leona, Smeech, K'Sante, Galio, Illaoi, Lucian"
      }
     ]
    },
@@ -276,14 +276,14 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Draven*, Kai'Sa, Braum, Vayne, Olaf, Gnar"
+      "plain_text": "Draven*, Kai'Sa*, Braum*, Vayne, Olaf, Gnar"
      }
     ]
    },
    "Variant signatures": {
     "rich_text": [
      {
-      "plain_text": "Draven*, Kai'Sa, Braum, Vayne, Olaf, Illaoi, Swain\nDraven*, Kai'Sa, Braum, Vayne, Gnar, Gragas, Twisted Fate\nKai'Sa*, Draven, Braum, Vayne, Olaf, Gnar"
+      "plain_text": "alt: Draven*, Kai'Sa*, Braum*, Vayne, Olaf, Illaoi, Swain\nalt: Draven*, Kai'Sa*, Braum*, Vayne, Gnar, Gragas, Twisted Fate"
      }
     ]
    },
@@ -344,14 +344,14 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Xayah*, Wukong, Yuumi, Lucian, Galio, Illaoi, Rell, Smeech, Yone"
+      "plain_text": "Xayah*, Wukong*, Yuumi, Lucian, Galio, Illaoi, Rell, Smeech, Yone"
      }
     ]
    },
    "Variant signatures": {
     "rich_text": [
      {
-      "plain_text": "Xayah*, Wukong, Lee Sin, Janna, Galio, Illaoi, Lucian, Rell, Yuumi"
+      "plain_text": "alt: Xayah*, Wukong*, Lee Sin, Janna, Galio, Illaoi, Lucian, Rell, Yuumi"
      }
     ]
    },
@@ -412,16 +412,12 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Jax*, Seraphine, Nasus, Vi, Leona, K'Sante, Lillia, Kennen"
+      "plain_text": "Jax*, Seraphine*, Nasus*, Vi, Leona, K'Sante, Lillia, Kennen"
      }
     ]
    },
    "Variant signatures": {
-    "rich_text": [
-     {
-      "plain_text": "Seraphine*, Jax, Nasus, Vi, Leona, K'Sante, Lillia, Kennen"
-     }
-    ]
+    "rich_text": []
    },
    "Catalog status": {
     "select": {
@@ -448,7 +444,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Kayle*, Yorick, Mel, Locke, Bard, Smeech, Swain, Galio, Olaf"
+      "plain_text": "Kayle*, Yorick*, Mel, Locke, Bard, Smeech, Swain, Galio, Olaf"
      }
     ]
    },
@@ -512,14 +508,14 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Ahri*, Mel, Garen, Leona, K'Sante, Galio, Smeech, Swain"
+      "plain_text": "Ahri*, Mel*, Garen*, Leona, K'Sante, Galio, Smeech, Swain"
      }
     ]
    },
    "Variant signatures": {
     "rich_text": [
      {
-      "plain_text": "Ahri*, Mel, Garen, Leona, K'Sante, Galio, Swain, Lucian"
+      "plain_text": "alt: Ahri*, Mel*, Garen*, Leona, K'Sante, Galio, Swain, Lucian"
      }
     ]
    },
@@ -548,7 +544,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Jinx*, Shyvana, Yuumi, Mel, Smeech, Lucian, Galio, Braum"
+      "plain_text": "Jinx*, Shyvana*, Yuumi*, Mel, Smeech, Lucian, Galio, Braum"
      }
     ]
    },
@@ -580,7 +576,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Zeri*, Vladimir, Rell, Smeech, Bard, Nasus, K'Sante, Galio, Swain"
+      "plain_text": "Zeri*, Vladimir*, Smeech, Rell, Bard, Nasus, K'Sante, Galio, Swain"
      }
     ]
    },
@@ -612,7 +608,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Senna*, Amumu, Yasuo, Ekko, Akali (TD), Xayah, Kennen, Yone"
+      "plain_text": "Senna*, Amumu*, Yasuo, Ekko, Akali (TD), Xayah, Kennen, Yone"
      }
     ]
    },
@@ -676,7 +672,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Draven*, Viego, Braum, Yone, Yorick, Kai'Sa, Twisted Fate, Gnar"
+      "plain_text": "Draven*, Viego*, Kai'Sa*, Braum, Yone, Yorick, Twisted Fate, Gnar"
      }
     ]
    },
@@ -740,7 +736,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Qiyana*, Evelynn, Kennen, Gragas, Ekko, K'Sante, Aurora, Graves"
+      "plain_text": "Qiyana*, Gragas*, Evelynn*, Kennen, Ekko, K'Sante"
      }
     ]
    },
@@ -772,14 +768,14 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Ahri*, Alune, Garen, K'Sante, Leona, Malzahar, Viego, Yone"
+      "plain_text": "Ahri*, Alune*, Garen*, K'Sante, Leona, Malzahar, Viego, Yone"
      }
     ]
    },
    "Variant signatures": {
     "rich_text": [
      {
-      "plain_text": "Ahri*, Alune, Garen, K'Sante, Leona, Nidalee, Dr. Mundo, Yone"
+      "plain_text": "high cap: Ahri*, Alune*, Garen*, K'Sante, Leona, Nidalee, Dr. Mundo, Yone"
      }
     ]
    },
@@ -840,7 +836,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Aurora*, Alistar, Locke, Mel, Bard, Pyke, Swain, Galio"
+      "plain_text": "Aurora*, Alistar*, Locke, Mel, Bard, Pyke, Swain, Galio"
      }
     ]
    },
@@ -872,7 +868,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Karthus*, Annie, Seraphine, Olaf, Braum, Zac, Yorick, Taric"
+      "plain_text": "Karthus*, Annie*, Seraphine*, Olaf, Braum, Zac, Yorick, Taric"
      }
     ]
    },
@@ -904,7 +900,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Vayne*, Graves, Taric, Pyke, Gnar, Olaf, Yorick, Zac"
+      "plain_text": "Vayne*, Zac*, Graves*, Taric, Pyke, Gnar, Olaf, Yorick"
      }
     ]
    },
@@ -936,12 +932,16 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Ashe*, Annie, Lulu, Syndra, Taric, Ziggs, Zac, Yorick"
+      "plain_text": "Ashe*, Annie*, Lulu*, Taric, Ziggs, Syndra"
      }
     ]
    },
    "Variant signatures": {
-    "rich_text": []
+    "rich_text": [
+     {
+      "plain_text": "alt: Ashe*, Lulu*, Renekton*, Kobuko, Ziggs, Syndra"
+     }
+    ]
    },
    "Catalog status": {
     "select": {
@@ -968,14 +968,14 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Kayn*, Katarina, Sett, Nasus, K'Sante, Elise, Briar, Camille"
+      "plain_text": "Kayn*, Katarina*, Sett, Nasus, K'Sante, Elise, Briar, Camille"
      }
     ]
    },
    "Variant signatures": {
     "rich_text": [
      {
-      "plain_text": "Katarina*, Kayn, Sett, Camille, Yone, Briar, Yasuo, Thresh"
+      "plain_text": "alt: Kayn*, Katarina*, Sett, Camille, Yone, Briar, Yasuo, Thresh"
      }
     ]
    },
@@ -1036,7 +1036,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Ezreal*, Lucian, Nasus, Galio, Sett, K'Sante, Jhin, Yuumi"
+      "plain_text": "Ezreal*, Lucian*, Nasus, Galio, Sett, K'Sante, Jhin, Yuumi"
      }
     ]
    },
@@ -1068,14 +1068,14 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Malzahar*, Amumu, Alune, Ekko, Braum, Lux, Neeko"
+      "plain_text": "Malzahar*, Amumu*, Alune*, Ekko, Braum, Lux, Neeko"
      }
     ]
    },
    "Variant signatures": {
     "rich_text": [
      {
-      "plain_text": "Malzahar*, Baron Nashor, Alune, Ekko, Dr. Mundo, Leona, Lux, Neeko"
+      "plain_text": "high cap: Malzahar*, Alune*, Baron Nashor*, Ekko, Dr. Mundo, Leona, Lux, Neeko"
      }
     ]
    },
@@ -1104,7 +1104,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Graves*, Zac, Aurora, Pyke, Taric, Yorick, Samira, Evelynn"
+      "plain_text": "Graves*, Aurora*, Zac, Pyke, Taric, Yorick, Samira, Evelynn"
      }
     ]
    },
@@ -1168,7 +1168,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Viego*, Amumu, Briar, Yasuo, Yone, Kayn, Camille, Garen"
+      "plain_text": "Viego*, Amumu*, Briar*, Yasuo, Yone, Kayn, Camille, Garen"
      }
     ]
    },
@@ -1200,7 +1200,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Jax*, Renata Glasc, Nasus, Lillia, K'Sante, Leona, Kennen, Vi"
+      "plain_text": "Jax*, Renata Glasc*, Nasus*, Lillia, K'Sante, Leona, Kennen, Vi"
      }
     ]
    },
@@ -1232,7 +1232,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Vayne*, Yorick, Pyke, Locke, Swain, Olaf, Camille, Varus"
+      "plain_text": "Vayne*, Yorick*, Pyke, Locke, Swain, Olaf, Camille, Varus"
      }
     ]
    },
@@ -1296,16 +1296,12 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Seraphine*, Teemo, Kobuko, Ziggs, Lulu, Tristana, Swain, Garen"
+      "plain_text": "Seraphine*, Teemo*, Kobuko*, Ziggs*, Lulu, Tristana, Swain, Garen"
      }
     ]
    },
    "Variant signatures": {
-    "rich_text": [
-     {
-      "plain_text": "Teemo*, Seraphine, Kobuko, Ziggs, Lulu, Tristana, Swain, Garen\nZiggs*, Kobuko, Seraphine, Teemo, Lulu, Tristana, Swain, Garen"
-     }
-    ]
+    "rich_text": []
    },
    "Catalog status": {
     "select": {
@@ -1332,7 +1328,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Graves*, Taliyah, Zac, Pyke, Taric, Renekton, Illaoi, Yuumi"
+      "plain_text": "Graves*, Taliyah*, Zac*, Yuumi*, Pyke, Taric, Renekton, Illaoi"
      }
     ]
    },
@@ -1364,7 +1360,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Xayah*, Wukong, Lee Sin, Janna, Miss Fortune, Dr. Mundo, Leona, K'Sante, Alune"
+      "plain_text": "Xayah*, Wukong*, Lee Sin, Janna, Miss Fortune, Dr. Mundo, Leona, K'Sante, Alune"
      }
     ]
    },
@@ -1396,14 +1392,14 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Seraphine*, Gragas, Evelynn, Neeko, Lillia, Ekko, Leona, Kai'Sa"
+      "plain_text": "Seraphine*, Gragas*, Neeko*, Evelynn, Lillia, Ekko, Leona, Kai'Sa"
      }
     ]
    },
    "Variant signatures": {
     "rich_text": [
      {
-      "plain_text": "Seraphine*, Gragas, Evelynn, Neeko, Lillia, Ekko, Leona, Akali (K/DA)"
+      "plain_text": "high cap: Seraphine*, Gragas*, Neeko*, Evelynn, Lillia, Ekko, Leona, Akali (K/DA)"
      }
     ]
    },
@@ -1496,7 +1492,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Kayle*, Mordekaiser, Yorick, Karthus, Olaf, Locke, Viego, Swain"
+      "plain_text": "Kayle*, Mordekaiser*, Yorick*, Karthus, Olaf, Locke, Viego, Swain"
      }
     ]
    },
@@ -1528,14 +1524,14 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Jhin*, Thresh, Vladimir, Galio, Nasus, K'Sante, Mel, Lucian"
+      "plain_text": "Jhin*, Thresh*, Vladimir*, Galio, Nasus, K'Sante, Mel, Lucian"
      }
     ]
    },
    "Variant signatures": {
     "rich_text": [
      {
-      "plain_text": "Jhin*, Thresh, Vladimir, Galio, Nasus, K'Sante, Mel, Lucian, Smeech"
+      "plain_text": "high cap: Jhin*, Thresh*, Vladimir*, Galio, Nasus, K'Sante, Mel, Lucian, Smeech"
      }
     ]
    },
@@ -1571,7 +1567,7 @@
    "Variant signatures": {
     "rich_text": [
      {
-      "plain_text": "Aphelios*, Yone, Alune, K'Sante, Leona, Dr. Mundo, Nunu & Willump, Rell\nAphelios*, Garen, Dr. Mundo, Leona, Nidalee, Alune, Rell, K'Sante"
+      "plain_text": "high cap: Aphelios*, Yone, Alune, K'Sante, Leona, Dr. Mundo, Nunu & Willump, Rell\nmax cap: Aphelios*, Garen*, Dr. Mundo, Leona, Nidalee, Alune, Rell, K'Sante"
      }
     ]
    },
@@ -1600,7 +1596,7 @@
    "Board signature": {
     "rich_text": [
      {
-      "plain_text": "Jinx*, Shyvana, Gwen, Annie, Aurora, Elise, Tibbers, Miss Fortune"
+      "plain_text": "Jinx*, Shyvana*, Gwen*, Annie, Aurora, Elise, Tibbers, Miss Fortune"
      }
     ]
    },

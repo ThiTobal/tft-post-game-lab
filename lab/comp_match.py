@@ -7,7 +7,11 @@ Placement 7-8 at level <= 7 = early death, matched on the starred units only.
 Best candidate: exact over likely, then more weight on the board, then higher score, then more of the board's
 itemized units (units holding items) in the signature, then the larger signature.
 A tie still left is capped at `likely`, the comp is picked by name, and the tied names are returned for the run
-summary. Collab Sona (Tobsss, Dec 21 23:19) is decided apart: see _collab_sona.
+summary. Reroll comps (Type 1/2/3-cost reroll): a starred unit on the board at 3-star holding items adds
+REROLL_3STAR_BONUS to the weight on board (a bonus only; the score is capped at 1.0).
+Collab Sona is decided apart (Tobsss, Dec 21 + Dec 24), and only when Sona holds SONA_ITEMS items: another comp's
+`exact` wins (Sona is its cap); else Sona with Collab active = Collab Sona `exact`, over a `likely`; else Sona with
+nothing else matching = Collab Sona `likely`. With Sona under 3 items the board is matched as if she weren't special.
 """
 import argparse
 import json
@@ -15,7 +19,7 @@ import logging
 import os
 import sqlite3
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from typing import Literal, NamedTuple
 
 from lab import carry as carry_mod, catalog, db
@@ -30,6 +34,9 @@ EARLY_PLACEMENTS = {7, 8}
 MAX_TIE_LINES = 20  # run log / summary; every stored board is matched, so ties can run into the thousands
 COLLAB_TRAIT = "DA_Collab19"
 SONA = "Sona"
+SONA_ITEMS = 3            # Collab Sona only when Sona holds 3 items (Tobsss, Dec 24: Game 113 had a bare bench Sona)
+REROLL_3STAR_BONUS = 2    # reroll comps: a starred unit that is 3-star and holds items adds this to the weight on board
+REROLL_TYPES = {"1-cost reroll", "2-cost reroll", "3-cost reroll"}
 
 Label = Literal["exact", "likely", "unmatched", "early death"]
 
@@ -46,10 +53,11 @@ def _is_collab_sona(comp: Comp) -> bool:
     return "collab sona" in comp.name.lower()
 
 
-def _score(sig, board: set[str]) -> tuple[int, int]:
-    """(weight on board, total weight)."""
+def _score(sig, board: set[str], bonus_units: set[str] = frozenset()) -> tuple[int, int]:
+    """(weight on board, total weight). bonus_units: starred units that earn the reroll 3-star bonus here."""
     w = lambda u: KEY_WEIGHT if u in sig.keys else FILLER_WEIGHT
-    return sum(w(u) for u in sig.units if u in board), sum(w(u) for u in sig.units)
+    on = sum(w(u) for u in sig.units if u in board) + REROLL_3STAR_BONUS * len(sig.keys & bonus_units)
+    return on, sum(w(u) for u in sig.units)
 
 
 def _result(comp: Comp | None, label: Label, variant: str | None = None, ties=None) -> Match:
@@ -59,9 +67,12 @@ def _result(comp: Comp | None, label: Label, variant: str | None = None, ties=No
 
 
 def match_with_ties(board_units: Iterable[str], level: int | None, placement: int, catalog: list[Comp],
-                    traits: Iterable[str] = (), itemized: Iterable[str] = ()) -> Match:
+                    traits: Iterable[str] = (), itemized: Iterable[str] = (),
+                    item_counts: Mapping[str, int] | None = None, stars: Mapping[str, int] | None = None) -> Match:
     board = set(board_units)
-    held = set(itemized) & board  # board units holding at least one item
+    item_counts = dict(item_counts or {})
+    held = (set(itemized) | {u for u, n in item_counts.items() if n}) & board  # units holding at least one item
+    three_star_held = {u for u in held if (stars or {}).get(u, 0) >= 3}
     if placement in EARLY_PLACEMENTS and level is not None and level <= EARLY_MAX_LEVEL:
         cands = []
         for comp in catalog:
@@ -81,11 +92,12 @@ def match_with_ties(board_units: Iterable[str], level: int | None, placement: in
         if comp is collab:
             continue
         best_key = None
+        bonus = three_star_held if comp.ctype in REROLL_TYPES else set()
         for sig in comp.signatures:
-            on, total = _score(sig, board)
+            on, total = _score(sig, board, bonus)
             if not total:
                 continue
-            share = on / total
+            share = min(on / total, 1.0)
             rank = 2 if share >= EXACT else 1 if share >= LIKELY else 0
             if not rank:
                 continue
@@ -105,7 +117,7 @@ def match_with_ties(board_units: Iterable[str], level: int | None, placement: in
         else:
             best = _result(winner, "exact" if top[0] == 2 else "likely", variant)
 
-    if collab is not None and SONA in board:
+    if collab is not None and SONA in board and item_counts.get(SONA, 0) >= SONA_ITEMS:
         if best is not None and best.label == "exact":
             return best                                   # another comp fits the whole board: Sona is its cap
         if COLLAB_TRAIT in set(traits):
@@ -116,8 +128,9 @@ def match_with_ties(board_units: Iterable[str], level: int | None, placement: in
 
 
 def match(board_units: Iterable[str], level: int | None, placement: int, catalog: list[Comp],
-          traits: Iterable[str] = (), itemized: Iterable[str] = ()) -> tuple[str | None, Label]:
-    r = match_with_ties(board_units, level, placement, catalog, traits, itemized)
+          traits: Iterable[str] = (), itemized: Iterable[str] = (), item_counts: Mapping[str, int] | None = None,
+          stars: Mapping[str, int] | None = None) -> tuple[str | None, Label]:
+    r = match_with_ties(board_units, level, placement, catalog, traits, itemized, item_counts, stars)
     return r.page_id, r.label
 
 
@@ -138,8 +151,13 @@ def relabel_all(conn: sqlite3.Connection, comps: list[Comp], table: dict, ties: 
                 updates.append((None, None, None, None, mid, puuid))
             continue
         units = json.loads(units_json)
-        r = match_with_ties(board_names(units, table), level, place, comps, json.loads(traits_json or "[]"),
-                            board_names([u for u in units if u.get("items")], table))
+        names = board_names(units, table)
+        counts, stars = {}, {}
+        for n, u in zip(names, units):  # duplicates: keep the best copy
+            counts[n] = max(counts.get(n, 0), len(u.get("items") or []))
+            stars[n] = max(stars.get(n, 0), u.get("star", u.get("tier", 0)) or 0)
+        r = match_with_ties(names, level, place, comps, json.loads(traits_json or "[]"), item_counts=counts,
+                            stars=stars)
         if r.ties and ties is not None:
             ties.append(' = '.join(r.ties))
         new = [r.page_id, r.label, r.variant, r.ctype]

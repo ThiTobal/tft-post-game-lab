@@ -36,7 +36,7 @@ The climbers step makes at most 600 requests per run; Tobsss's own games add a f
 
 ## Comp matching
 
-A comp's signature lists its standard board; units marked `*` are the itemized core. Core units weigh 3, the rest 1. Score = weight of the signature's units on the board ÷ its total weight: `exact` ≥ 0.80, `likely` ≥ 0.60, else `unmatched`. A 7th or 8th place at level 7 or lower is an `early death`, matched on core units only. Comps can have variants, and the best line counts. Labels are recomputed on every run, so a newly accepted comp reaches older games. A comp Tobsss set by hand in Notion is never changed.
+A comp's signature lists its standard board; units marked `*` are the itemized core. Core units weigh 3, the rest 1. Score = weight of the signature's units on the board ÷ its total weight: `exact` ≥ 0.80, `likely` ≥ 0.60, else `unmatched`. A 7th or 8th place at level 7 or lower is an `early death`, matched on core units only. Comps can have variants, and the best line counts. In reroll comps, a core unit that reached 3★ and holds items adds 2 to the weight on the board (a bonus only; the score never goes above 1). The Collab Sona comp only counts when Sona holds 3 items, and an `exact` match with another comp still wins. Labels are recomputed on every run, so a newly accepted comp reaches older games. A comp Tobsss set by hand in Notion is never changed.
 
 ## Configuration
 
