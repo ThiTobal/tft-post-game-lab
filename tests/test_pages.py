@@ -1,0 +1,93 @@
+"""Player pages (Stage 2): one private static page per player, served by Cloudflare Pages behind Cloudflare Access."""
+import json
+import re
+
+from lab import pages
+from lab.catalog import Comp
+
+H = 3_600_000
+START = 1_797_400_000_000
+NOW = START + 5 * 24 * H
+COMPS = {"p-jhin": Comp("p-jhin", "Classical Jhin", ()), "p-x": Comp("p-x", "Draven <Kai'Sa> & co", ())}
+PLAYERS = [pages.Player("tobsss", "Tobsss", ("Tobsss#BOIS",))]
+
+
+def board(group, hours, place, comp="p-jhin", puuid="c1", riot_id="Climber#NA1"):
+    return {"group": group, "ms": START + hours * H, "placement": place, "comp": comp, "match": "exact",
+            "variant": "main", "puuid": puuid, "riot_id": riot_id}
+
+
+def payload(html: str) -> dict:
+    m = re.search(r'<script type="application/json" id="data">(.*?)</script>', html, re.S)
+    return json.loads(m.group(1))
+
+
+def test_page_shows_the_player_next_to_climbers():
+    boards = [board("climber", 5, 1, puuid="c1"), board("climber", 6, 3, puuid="c2"),
+              board("me", 7, 2, puuid="me", riot_id="Tobsss#BOIS")]
+    html = pages.render_page(PLAYERS[0], pages.player_rows(boards, COMPS, "19.2", START, NOW), "19.2",
+                             "2026-12-26T10:00:00Z")
+    d = payload(html)
+    assert d["player"] == "Tobsss" and d["patch"] == "19.2" and d["updated"] == "2026-12-26T10:00:00Z"
+    row = next(r for r in d["rows"] if r["comp"] == "Classical Jhin" and r["window"] == "whole patch")
+    assert (row["cg"], row["cp"], row["cavg"], row["cwin"]) == (2, 2, 2.0, 50.0)
+    assert (row["mg"], row["mavg"], row["mtop4"]) == (1, 2.0, 100.0)
+
+
+def test_page_never_carries_boards_ids_or_other_players():
+    boards = [board("climber", 5, 1, puuid="secret-puuid", riot_id="Hidden#KR1"), board("me", 7, 2, puuid="me")]
+    html = pages.render_page(PLAYERS[0], pages.player_rows(boards, COMPS, "19.2", START, NOW), "19.2", "x")
+    for leak in ("secret-puuid", "Hidden#KR1", "p-jhin", "puuid", "units", "signature"):
+        assert leak not in html
+    assert "isn't endorsed by Riot Games" in html
+    assert '<meta name="robots" content="noindex' in html
+
+
+def test_comp_names_are_escaped_inside_the_page():
+    rows = pages.player_rows([board("climber", 5, 1, comp="p-x")], COMPS, "19.2", START, NOW)
+    html = pages.render_page(PLAYERS[0], rows, "19.2", "x")
+    assert "<Kai'Sa>" not in html.split('id="data">')[1].split("</script>")[0]  # no raw "<" inside the JSON
+    assert payload(html)["rows"][0]["comp"] == "Draven <Kai'Sa> & co"
+
+
+def test_player_label_is_escaped_in_the_html():
+    p = pages.Player("x", "<b>evil</b>", ("X#1",))
+    html = pages.render_page(p, [], "19.2", "x")
+    assert "<b>evil</b>" not in html
+
+
+def test_player_boards_come_from_their_own_riot_ids_only():
+    raw = [{"group": "me", "riot_id": "Tobsss#BOIS"}, {"group": "me", "riot_id": "Other#BR1"},
+           {"group": "climber", "riot_id": "Climber#NA1"}]
+    got = pages.split_for_player(raw, PLAYERS[0])
+    assert [(x["group"], x["riot_id"]) for x in got] == [("me", "Tobsss#BOIS"), ("climber", "Climber#NA1")]
+
+
+def test_build_site_writes_one_folder_per_player_and_an_empty_landing(tmp_path):
+    boards = [board("climber", 5, 1), board("me", 7, 2, puuid="me", riot_id="Tobsss#BOIS")]
+    n = pages.build_site(boards, PLAYERS, COMPS, "19.2", START, NOW, "2026-12-26T10:00:00Z", str(tmp_path),
+                         host="lab.example.com")
+    assert n == 1
+    page = (tmp_path / "p" / "tobsss" / "index.html").read_text(encoding="utf-8")
+    assert payload(page)["player"] == "Tobsss"
+    landing = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "Classical Jhin" not in landing and "Tobsss" not in landing
+    assert "Disallow: /" in (tmp_path / "robots.txt").read_text()
+
+
+def test_worker_redirects_every_other_host_to_the_protected_domain(tmp_path):
+    pages.build_site([], PLAYERS, COMPS, "19.2", START, NOW, "x", str(tmp_path), host="lab.example.com")
+    worker = (tmp_path / "_worker.js").read_text()
+    assert "lab.example.com" in worker and "Response.redirect" in worker and "env.ASSETS.fetch" in worker
+
+
+def test_players_from_env_add_testers_to_tobsss(monkeypatch):
+    monkeypatch.setenv("PAGES_TESTERS", json.dumps([{"slug": "amigo", "label": "Amigo", "riot_ids": ["Amigo#BR1"]}]))
+    got = pages.players_from_env()
+    assert [p.slug for p in got] == ["tobsss", "amigo"]
+    assert got[1].riot_ids == ("Amigo#BR1",)
+
+
+def test_bad_tester_slug_is_refused(monkeypatch):
+    monkeypatch.setenv("PAGES_TESTERS", json.dumps([{"slug": "../etc", "label": "x", "riot_ids": ["X#1"]}]))
+    assert [p.slug for p in pages.players_from_env()] == ["tobsss"]

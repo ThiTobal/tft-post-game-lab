@@ -100,6 +100,35 @@ jobs:
           NOTION_COMPS_ID: ${{ secrets.NOTION_COMPS_ID }}
           NOTION_COMP_STATS_ID: ${{ secrets.NOTION_COMP_STATS_ID }}
         run: python -m lab.comp_stats --db lab.db --units units.json --patches patches.toml
+      - name: Build the private player pages (never fails the ingest)
+        id: player_pages
+        continue-on-error: true
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_COMPS_ID: ${{ secrets.NOTION_COMPS_ID }}
+          PAGES_TESTERS: ${{ secrets.PAGES_TESTERS }}
+        run: python -m lab.pages --db lab.db --units units.json --patches patches.toml --out site
+      - name: Deploy the player pages to Cloudflare Pages (behind Cloudflare Access; never fails the ingest)
+        id: deploy_pages
+        if: steps.player_pages.outcome == 'success'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Cloudflare secrets not set; player pages not deployed"; exit 0
+          fi
+          # Creates the project the first time; afterwards it already exists and the error is ignored.
+          npx --yes wrangler@4 pages project create tobsss-lab --production-branch main > /dev/null 2>&1 || true
+          set +e
+          npx --yes wrangler@4 pages deploy site --project-name tobsss-lab --branch main --commit-dirty=true > deploy.log 2>&1
+          status=$?
+          set -e
+          # Public log: counts and status only, no addresses.
+          grep -E "Success|Uploaded|Compiled|rror" deploy.log | sed -E 's#https?://[^ ]+#<url>#g' || true
+          rm -f deploy.log
+          exit $status
       - name: Publish the database (xz-packed) to the private data repo
         # A single commit replaced on every run, so no older copy stays in git history.
         run: |
@@ -120,6 +149,7 @@ jobs:
             climber_list=${{ steps.climber_list.outcome }} climbers=${{ steps.climbers.outcome }}
             match_comps=${{ steps.match_comps.outcome }} notion_sync=${{ steps.notion_sync.outcome }}
             comp_stats=${{ steps.comp_stats.outcome }}
+            player_pages=${{ steps.player_pages.outcome }} deploy_pages=${{ steps.deploy_pages.outcome }}
         run: |
           echo "Optional steps: $OUTCOMES" | tee -a "$GITHUB_STEP_SUMMARY"
           for o in $OUTCOMES; do

@@ -1,0 +1,257 @@
+"""Player pages (Stage 2): one private static page per player, rebuilt each run and deployed to Cloudflare Pages.
+
+Each page shows, for the current major patch, how the followed top climbers do on every accepted comp next to
+that player's own games (the "Try more" view). Cloudflare Access protects each /p/<slug>/ path by email; a small
+_worker.js sends every other host (the *.pages.dev addresses) to the protected domain, so the login can't be skipped.
+
+Pages never carry boards, PUUIDs, Riot IDs, catalog signatures or Notion IDs: only comp names and aggregates.
+Testers are listed in the PAGES_TESTERS secret (JSON), never in this public repository. Logs print counts only.
+"""
+import argparse
+import datetime as dt
+import html
+import json
+import logging
+import os
+import re
+from dataclasses import dataclass
+
+from lab import catalog, db
+from lab.comp_stats import COUNTED, compute_rows, current_major
+
+DEFAULT_HOST = "lab.tobsss-lab.com"
+SLUG = re.compile(r"^[a-z0-9][a-z0-9-]{0,31}$")
+DISCLAIMER = ("This page isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone "
+              "officially involved in producing or managing Riot Games properties. Riot Games, and all associated "
+              "properties are trademarks or registered trademarks of Riot Games, Inc.")
+
+
+@dataclass(frozen=True)
+class Player:
+    slug: str
+    label: str
+    riot_ids: tuple
+
+
+def players_from_env() -> list[Player]:
+    """Tobsss first, then the testers from the PAGES_TESTERS secret (bad entries are skipped)."""
+    out = [Player("tobsss", "Tobsss", ("Tobsss#BOIS",))]
+    raw = os.environ.get("PAGES_TESTERS", "").strip()
+    if not raw:
+        return out
+    try:
+        items = json.loads(raw)
+    except json.JSONDecodeError:
+        logging.warning("PAGES_TESTERS is not valid JSON; testers skipped")
+        return out
+    skipped = 0
+    for it in items if isinstance(items, list) else []:
+        slug, label, ids = it.get("slug", ""), it.get("label", ""), it.get("riot_ids") or []
+        if not (isinstance(slug, str) and SLUG.match(slug) and label and ids) or slug in {p.slug for p in out}:
+            skipped += 1
+            continue
+        out.append(Player(slug, str(label), tuple(str(i) for i in ids)))
+    if skipped:
+        logging.warning("PAGES_TESTERS: %s entries skipped (slug: lowercase letters, digits, dashes)", skipped)
+    return out
+
+
+def load_boards(conn, players: list[Player]) -> list[dict]:
+    """Climbers' boards plus the boards of every listed player (by Riot ID); other lobby boards are left out."""
+    ids = {i.lower() for p in players for i in p.riot_ids}
+    out = []
+    for puuid, riot_id, ms, place, comp, match, variant, source in conn.execute(
+            "SELECT puuid, riot_id, game_datetime, placement, comp_page_id, comp_match, comp_variant, source FROM matches"):
+        if source == "climber":
+            group = "climber"
+        elif (riot_id or "").lower() in ids:
+            group = "me"
+        else:
+            continue
+        out.append({"group": group, "ms": ms, "placement": place, "comp": comp, "match": match, "variant": variant,
+                    "puuid": puuid, "riot_id": riot_id or ""})
+    return out
+
+
+def split_for_player(boards: list[dict], player: Player) -> list[dict]:
+    """All climber boards plus only this player's own boards."""
+    mine = {i.lower() for i in player.riot_ids}
+    return [b for b in boards if b["group"] == "climber" or (b.get("riot_id") or "").lower() in mine]
+
+
+def player_rows(boards: list[dict], comps: dict, patch: str, start_ms: int, now_ms: int) -> list[dict]:
+    """Compact rows for the page: comp name and aggregates only."""
+    out = []
+    for r in compute_rows(boards, comps, patch, start_ms, now_ms):
+        out.append({"comp": r["name"].split(" · ")[0], "window": r["window"], "cg": r["climber_games"],
+                    "cp": r["climber_players"], "cavg": r["climber_avg"], "ctop4": r["climber_top4"],
+                    "cwin": r["climber_win"], "lines": r["climber_variants"], "mg": r["my_games"],
+                    "mavg": r["my_avg"], "mtop4": r["my_top4"]})
+    return out
+
+
+def _json_for_script(obj) -> str:
+    """JSON that is safe inside a <script> element (no raw <, >, & or line separators)."""
+    s = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    return (s.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+            .replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+
+
+PAGE = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#14161a;--panel:#1c1f25;--line:#2c3038;--fg:#e8e9ec;--muted:#9aa0aa;--good:#5fc48a;--accent:#7aa7ff}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7f9;--panel:#fff;--line:#e2e4e8;--fg:#1d2026;--muted:#646b76;--good:#1e8a4c;--accent:#2f5fd0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 18px 40px}
+h1{font-size:26px;font-weight:600;margin:0}.sub{color:var(--muted);margin:6px 0 18px;max-width:62em}
+.controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:14px 0}
+label{color:var(--muted);font-size:14px}select{margin-left:6px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit}
+.wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:600}th.grp{text-align:center;border-bottom:none;padding-bottom:0}
+td:first-child,th:first-child{text-align:left}td.lines{color:var(--muted);font-size:13px;text-align:left}
+tr.thin td{color:var(--muted)}tr.try td:first-child{font-weight:600}
+.badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:9px;font-size:11px;color:var(--good);border:1px solid var(--good)}
+.note{color:var(--muted);font-size:13px;margin:12px 0 0}.empty{padding:18px;color:var(--muted)}
+footer{color:var(--muted);font-size:12px;margin-top:28px;max-width:62em}
+</style></head><body><main>
+<h1>__TITLE__</h1>
+<p class="sub">Patch <b id="patch"></b> · updated <span id="updated"></span>. How the top climbers (most LP gained in Master+, BR and NA) do on each meta comp, next to your own games. Climbers average better than 4.5 on almost everything, so compare comps with each other. Rows with fewer than 20 climber games are faded and listed last.</p>
+<div class="controls">
+<label>Window<select id="win"><option value="whole patch">Whole patch</option><option value="last 7 days">Last 7 days</option><option value="first 72h">First 72 h</option></select></label>
+<label>Rank by<select id="rank"><option value="win">Climber win rate</option><option value="avg">Climber average placement</option></select></label>
+<label>Show<select id="show"><option value="all">All comps</option><option value="few">Comps I've played 2 times or fewer</option></select></label>
+</div>
+<div class="wrap"><table><thead>
+<tr><th></th><th class="grp" colspan="5">Top climbers</th><th class="grp" colspan="3">You</th></tr>
+<tr><th>Comp</th><th>Games</th><th>Win %</th><th>Avg place</th><th>Top 4 %</th><th style="text-align:left">Lines played</th><th>Games</th><th>Avg place</th><th>Top 4 %</th></tr>
+</thead><tbody id="rows"></tbody></table></div>
+<p class="note"><span class="badge">try</span> = climbers win with it often and you've played it 2 times or fewer. Only finished games; nothing live.</p>
+<footer>__DISCLAIMER__</footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+document.getElementById('patch').textContent=D.patch;
+var up=new Date(D.updated);document.getElementById('updated').textContent=isNaN(up)?D.updated:up.toLocaleString();
+var f1=function(v){return v===null||v===undefined?'\\u2014':Number(v).toFixed(1)};
+var f2=function(v){return v===null||v===undefined?'\\u2014':Number(v).toFixed(2)};
+function draw(){
+  var w=document.getElementById('win').value,rk=document.getElementById('rank').value,sh=document.getElementById('show').value;
+  var rows=D.rows.filter(function(r){return r.window===w&&r.cg>0});
+  if(sh==='few')rows=rows.filter(function(r){return r.mg<=2});
+  var big=function(r){return r.cg>=20?1:0};
+  var wins=rows.filter(big).map(function(r){return r.cwin||0}).sort(function(a,b){return b-a});
+  var cut=wins.length?wins[Math.floor(wins.length/3)]:101;
+  rows.sort(function(a,b){
+    var d=big(b)-big(a);if(d)return d;
+    if(rk==='avg'){d=(a.cavg==null?9:a.cavg)-(b.cavg==null?9:b.cavg);if(d)return d;}
+    d=(b.cwin==null?-1:b.cwin)-(a.cwin==null?-1:a.cwin);if(d)return d;
+    return b.cg-a.cg;});
+  var tb=document.getElementById('rows');tb.textContent='';
+  if(!rows.length){var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=9;td.className='empty';
+    td.textContent=w==='first 72h'?'No climber games in the first 72 h of this patch yet.':'No games for this window yet.';tr.appendChild(td);tb.appendChild(tr);return;}
+  rows.forEach(function(r){
+    var tr=document.createElement('tr');var tryIt=big(r)&&r.mg<=2&&(r.cwin||0)>=cut;
+    tr.className=(big(r)?'':'thin')+(tryIt?' try':'');
+    var c=function(t,cls){var td=document.createElement('td');td.textContent=t;if(cls)td.className=cls;tr.appendChild(td);return td};
+    var first=c(r.comp);if(tryIt){var s=document.createElement('span');s.className='badge';s.textContent='try';first.appendChild(s);}
+    c(r.cg+' ('+r.cp+' players)');c(f1(r.cwin));c(f2(r.cavg));c(f1(r.ctop4));
+    c(r.lines==='main 100%'?'':r.lines,'lines');c(String(r.mg));c(r.mg?f1(r.mavg):'\\u2014');c(r.mg?f1(r.mtop4):'\\u2014');
+    tb.appendChild(tr);});
+}
+['win','rank','show'].forEach(function(id){document.getElementById(id).addEventListener('change',draw)});
+draw();
+})();
+</script>
+</body></html>
+"""
+
+LANDING = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Private</title>
+<style>body{font:15px system-ui,sans-serif;margin:15vh auto;max-width:32em;padding:0 18px;color:#555}</style></head>
+<body><p>These pages are private. If you were invited, open the link you were sent.</p></body></html>
+"""
+
+WORKER = """// Only the protected domain serves the pages; Cloudflare Access sits in front of it.
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.hostname !== "__HOST__") {
+      url.hostname = "__HOST__"; url.protocol = "https:"; url.port = "";
+      return Response.redirect(url.toString(), 301);
+    }
+    return env.ASSETS.fetch(request);
+  }
+};
+"""
+
+
+def render_page(player: Player, rows: list[dict], patch: str, updated: str) -> str:
+    title = html.escape(f"{player.label} · comps vs top climbers")
+    data = _json_for_script({"player": player.label, "patch": patch, "updated": updated, "rows": rows})
+    return (PAGE.replace("__TITLE__", title).replace("__DISCLAIMER__", html.escape(DISCLAIMER, quote=False))
+            .replace("__DATA__", data))
+
+
+def build_site(boards, players, comps, patch, start_ms, now_ms, updated, out_dir, host=DEFAULT_HOST) -> int:
+    """Write the whole site to out_dir. Returns the number of player pages written."""
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(LANDING)
+    with open(os.path.join(out_dir, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("User-agent: *\nDisallow: /\n")
+    with open(os.path.join(out_dir, "_worker.js"), "w", encoding="utf-8") as f:
+        f.write(WORKER.replace("__HOST__", host))
+    n = 0
+    for p in players:
+        rows = player_rows(split_for_player(boards, p), comps, patch, start_ms, now_ms)
+        folder = os.path.join(out_dir, "p", p.slug)
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
+            f.write(render_page(p, rows, patch, updated))
+        n += 1
+    return n
+
+
+def main(argv=None) -> int:
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    ap = argparse.ArgumentParser(description="Build the private player pages (static site) from lab.db")
+    ap.add_argument("--db", default="lab.db")
+    ap.add_argument("--units", default="units.json")
+    ap.add_argument("--patches", default="patches.toml")
+    ap.add_argument("--out", default="site")
+    ap.add_argument("--host", default=DEFAULT_HOST)
+    args = ap.parse_args(argv)
+    token = os.environ.get("NOTION_TOKEN")
+    if not token:
+        logging.warning("NOTION_TOKEN not set; player pages skipped (comp names come from the catalog)")
+        return 1
+    from lab.notion_sync import Notion
+    table = json.load(open(args.units, encoding="utf-8"))
+    known = {u["name"] for u in table["units"].values()}
+    try:
+        comps = {c.page_id: c for c in catalog.load_catalog(Notion(token), known)}
+    except catalog.CatalogUnavailable as exc:
+        logging.warning("Player pages skipped: comp catalog unavailable (%s)", type(exc).__name__)
+        return 1
+    now = int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)
+    patch, start = current_major(args.patches, now)
+    players = players_from_env()
+    boards = [b for b in load_boards(db.connect(args.db), players) if b["ms"] >= start]
+    updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    n = build_site(boards, players, comps, patch, start, now, updated, args.out, host=args.host)
+    counted = sum(1 for b in boards if b["match"] in COUNTED)
+    logging.info("Player pages (%s): %s pages built from %s counted boards", patch, n, counted)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
