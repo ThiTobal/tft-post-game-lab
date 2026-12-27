@@ -53,6 +53,14 @@ jobs:
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY_REVIEW }}
           DAYS: ${{ inputs.days || '3' }}
         run: python -m lab.ingest --db lab.db --players players.toml --units units.json --days "$DAYS"
+      - name: Follow the alpha testers (their own ranked boards; never sent to Notion; never fails the ingest)
+        id: testers
+        continue-on-error: true
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY_REVIEW }}
+          PAGES_TESTERS: ${{ secrets.PAGES_TESTERS }}
+          DAYS: ${{ inputs.days || '3' }}
+        run: python -m lab.testers --db lab.db --units units.json --days "$DAYS"
       - name: Download the climber list (never fails the ingest)
         id: climber_list
         continue-on-error: true
@@ -149,7 +157,7 @@ jobs:
             climber_list=${{ steps.climber_list.outcome }} climbers=${{ steps.climbers.outcome }}
             match_comps=${{ steps.match_comps.outcome }} notion_sync=${{ steps.notion_sync.outcome }}
             comp_stats=${{ steps.comp_stats.outcome }}
-            player_pages=${{ steps.player_pages.outcome }} deploy_pages=${{ steps.deploy_pages.outcome }}
+            testers=${{ steps.testers.outcome }} player_pages=${{ steps.player_pages.outcome }} deploy_pages=${{ steps.deploy_pages.outcome }}
         run: |
           echo "Optional steps: $OUTCOMES" | tee -a "$GITHUB_STEP_SUMMARY"
           for o in $OUTCOMES; do

@@ -26,16 +26,20 @@ DISCLAIMER = ("This page isn't endorsed by Riot Games and doesn't reflect the vi
               "properties are trademarks or registered trademarks of Riot Games, Inc.")
 
 
+PLATFORMS = {"br1", "na1", "la1", "la2", "euw1", "eun1", "tr1", "ru", "kr", "jp1", "oc1", "sg2", "tw2", "vn2", "me1"}
+
+
 @dataclass(frozen=True)
 class Player:
     slug: str
     label: str
     riot_ids: tuple
+    platform: str = "br1"
 
 
 def players_from_env() -> list[Player]:
     """Tobsss first, then the testers from the PAGES_TESTERS secret (bad entries are skipped)."""
-    out = [Player("tobsss", "Tobsss", ("Tobsss#BOIS",))]
+    out = [Player("tobsss", "Tobsss", ("Tobsss#BOIS",), "br1")]
     raw = os.environ.get("PAGES_TESTERS", "").strip()
     if not raw:
         return out
@@ -47,10 +51,12 @@ def players_from_env() -> list[Player]:
     skipped = 0
     for it in items if isinstance(items, list) else []:
         slug, label, ids = it.get("slug", ""), it.get("label", ""), it.get("riot_ids") or []
-        if not (isinstance(slug, str) and SLUG.match(slug) and label and ids) or slug in {p.slug for p in out}:
+        platform = str(it.get("platform", "br1")).lower()
+        if (not (isinstance(slug, str) and SLUG.match(slug) and label and ids) or slug in {p.slug for p in out}
+                or platform not in PLATFORMS or not all("#" in str(i) for i in ids)):
             skipped += 1
             continue
-        out.append(Player(slug, str(label), tuple(str(i) for i in ids)))
+        out.append(Player(slug, str(label), tuple(str(i) for i in ids), platform))
     if skipped:
         logging.warning("PAGES_TESTERS: %s entries skipped (slug: lowercase letters, digits, dashes)", skipped)
     return out
@@ -62,21 +68,24 @@ def load_boards(conn, players: list[Player]) -> list[dict]:
     out = []
     for puuid, riot_id, ms, place, comp, match, variant, source in conn.execute(
             "SELECT puuid, riot_id, game_datetime, placement, comp_page_id, comp_match, comp_variant, source FROM matches"):
-        if source == "climber":
-            group = "climber"
-        elif (riot_id or "").lower() in ids:
-            group = "me"
-        else:
+        if source != "climber" and (riot_id or "").lower() not in ids:
             continue
-        out.append({"group": group, "ms": ms, "placement": place, "comp": comp, "match": match, "variant": variant,
-                    "puuid": puuid, "riot_id": riot_id or ""})
+        out.append({"climber": source == "climber", "ms": ms, "placement": place, "comp": comp, "match": match,
+                    "variant": variant, "puuid": puuid, "riot_id": riot_id or ""})
     return out
 
 
 def split_for_player(boards: list[dict], player: Player) -> list[dict]:
-    """All climber boards plus only this player's own boards."""
+    """Every climber board (group 'climber') plus this player's own boards (group 'me'). A player who is also a top
+    climber has those boards in both groups: they belong to the baseline and to the player."""
     mine = {i.lower() for i in player.riot_ids}
-    return [b for b in boards if b["group"] == "climber" or (b.get("riot_id") or "").lower() in mine]
+    out = []
+    for b in boards:
+        if (b.get("riot_id") or "").lower() in mine:
+            out.append({**b, "group": "me"})
+        if b.get("climber"):
+            out.append({**b, "group": "climber"})
+    return out
 
 
 def player_rows(boards: list[dict], comps: dict, patch: str, start_ms: int, now_ms: int) -> list[dict]:

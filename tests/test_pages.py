@@ -13,8 +13,8 @@ PLAYERS = [pages.Player("tobsss", "Tobsss", ("Tobsss#BOIS",))]
 
 
 def board(group, hours, place, comp="p-jhin", puuid="c1", riot_id="Climber#NA1"):
-    return {"group": group, "ms": START + hours * H, "placement": place, "comp": comp, "match": "exact",
-            "variant": "main", "puuid": puuid, "riot_id": riot_id}
+    return {"group": group, "climber": group == "climber", "ms": START + hours * H, "placement": place, "comp": comp,
+            "match": "exact", "variant": "main", "puuid": puuid, "riot_id": riot_id}
 
 
 def payload(html: str) -> dict:
@@ -57,8 +57,8 @@ def test_player_label_is_escaped_in_the_html():
 
 
 def test_player_boards_come_from_their_own_riot_ids_only():
-    raw = [{"group": "me", "riot_id": "Tobsss#BOIS"}, {"group": "me", "riot_id": "Other#BR1"},
-           {"group": "climber", "riot_id": "Climber#NA1"}]
+    raw = [{"climber": False, "riot_id": "Tobsss#BOIS"}, {"climber": False, "riot_id": "Other#BR1"},
+           {"climber": True, "riot_id": "Climber#NA1"}]
     got = pages.split_for_player(raw, PLAYERS[0])
     assert [(x["group"], x["riot_id"]) for x in got] == [("me", "Tobsss#BOIS"), ("climber", "Climber#NA1")]
 

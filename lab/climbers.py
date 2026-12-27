@@ -83,8 +83,11 @@ def load_climbers(path: str, regions: list[str], top: int, now: float | None = N
 
 def follow(conn: sqlite3.Connection, players: list[tuple[str, str, str]], since_ts: int, api_key: str,
            units_table: dict | None = None, traits_table: dict | None = None,
-           max_requests: int = DEFAULT_BUDGET) -> dict:
-    """Store each climber's own ranked boards since `since_ts`. Raises riot.KeyInvalid before writing boards."""
+           max_requests: int = DEFAULT_BUDGET, source: str = "climber") -> dict:
+    """Store each player's own ranked boards since `since_ts`, tagged `source` ('climber' or 'tester').
+    Raises riot.KeyInvalid before writing boards."""
+    if source not in ("climber", "tester"):
+        raise ValueError(source)
     stats = {"players": 0, "not_found": 0, "boards": 0, "skipped_queue": 0, "requests": 0, "budget_hit": False}
 
     def get(url):
@@ -93,9 +96,13 @@ def follow(conn: sqlite3.Connection, players: list[tuple[str, str, str]], since_
         stats["requests"] += 1
         return riot.get(url, api_key)
 
-    stored = {(m, p) for m, p in conn.execute("SELECT match_id, puuid FROM matches WHERE source = 'climber'")}
+    if source == "climber":
+        stored = {(m, p) for m, p in conn.execute("SELECT match_id, puuid FROM matches WHERE source = 'climber'")}
+    else:  # a tester's board stored any other way (climber, Tobsss's lobby) is never fetched again
+        stored = {(m, p) for m, p in conn.execute("SELECT match_id, puuid FROM matches")}
     cache: dict[str, dict | None] = {}
     rows = []
+    tagged: list[tuple[str, str]] = []
     try:
         for game_name, tag_line, platform in players:
             base = f"https://{riot.route(platform)}.api.riotgames.com"
@@ -119,6 +126,8 @@ def follow(conn: sqlite3.Connection, players: list[tuple[str, str, str]], since_
             stats["players"] += 1
             for mid in ids:
                 if (mid, puuid) in stored:
+                    if source == "tester":
+                        tagged.append((mid, puuid))
                     continue
                 if mid not in cache:
                     cache[mid] = get(f"{base}/tft/match/v1/matches/{mid}")
@@ -142,13 +151,19 @@ def follow(conn: sqlite3.Connection, players: list[tuple[str, str, str]], since_
     except BudgetHit:
         stats["budget_hit"] = True
         logging.warning("Request budget (%s) reached; the rest waits for the next run", max_requests)
+    # A board already stored from Tobsss's own lobby is tagged, not duplicated. 'climber' wins over 'tester', so a
+    # tester who is also a top climber stays in the climber baseline (pages count the board as theirs by Riot ID).
+    on_conflict = ("SET source = 'climber'" if source == "climber"
+                   else "SET source = COALESCE(matches.source, 'tester')")
     with conn:
-        # A climber board already stored from Tobsss's own lobby is tagged, not duplicated.
         conn.executemany(
             "INSERT INTO matches (match_id, puuid, riot_id, platform, game_datetime, placement, level, gold_left,"
             " traits_json, units_json, carry, tank, last_round, players_eliminated, total_damage_to_players,"
-            " time_eliminated, source) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'climber')"
-            " ON CONFLICT(match_id, puuid) DO UPDATE SET source = 'climber'", rows)
+            f" time_eliminated, source) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'{source}')"
+            f" ON CONFLICT(match_id, puuid) DO UPDATE {on_conflict}", rows)
+        if source == "tester":  # boards from Tobsss's lobby already stored (source NULL) become the tester's
+            conn.executemany("UPDATE matches SET source = 'tester' WHERE match_id = ? AND puuid = ? AND source IS NULL",
+                             tagged)
     stats["boards"] = len(rows)
     return stats
 
