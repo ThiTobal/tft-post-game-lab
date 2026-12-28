@@ -124,3 +124,14 @@ def test_load_catalog_raises_on_notion_error():
     s = Session([Resp(404, {"message": "Could not find database"})])
     with pytest.raises(catalog.CatalogUnavailable, match="Could not find database"):
         catalog.load_catalog(Notion("t", session=s), KNOWN)
+
+
+def test_comp_carries_type_label_guide_link_and_listing_sites():
+    page = _page("j", "Classical Jhin", "Jhin*, Thresh", ctype="Fast 8")
+    page["properties"]["Stats link"] = {"url": "https://tftacademy.com/tierlist/comps/x"}
+    page["properties"]["Listed by"] = {"multi_select": [{"name": "TFT Academy"}, {"name": "TFTLab"}]}
+    [c] = catalog.comps_from_pages([page], KNOWN)
+    assert (c.type_label, c.guide_url, c.listed_by) == ("Fast 8", "https://tftacademy.com/tierlist/comps/x",
+                                                         ("TFT Academy", "TFTLab"))
+    [bare] = catalog.comps_from_pages([_page("b", "Bare", "Jhin*")], KNOWN)
+    assert (bare.type_label, bare.guide_url, bare.listed_by) == (None, None, ())

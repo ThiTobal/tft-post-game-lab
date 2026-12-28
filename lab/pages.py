@@ -117,6 +117,52 @@ def set_stats(my_boards: list[dict], totals: list[tuple], comps: dict, patch: st
             for c, (g, ps, t4, r7) in acc.items() if g}
 
 
+GUIDE_HOSTS = {"tftacademy.com": "TFT Academy", "tftflow.com": "TFT Flow", "tftlab.com.br": "TFTLab",
+               "tftable.cc": "TFTable", "metatft.com": "MetaTFT", "tft-coaching.com": "TFT Coaching",
+               "tftpremium.com": "TFT Premium"}
+
+
+def _guide(url):
+    """A public guide link from a known TFT site, or None (anything else never reaches a page)."""
+    from urllib.parse import urlparse
+    if not url:
+        return None
+    u = urlparse(url)
+    host = (u.hostname or "").lower()
+    host = host[4:] if host.startswith("www.") else host
+    if u.scheme != "https" or host not in GUIDE_HOSTS:
+        return None
+    return {"site": GUIDE_HOSTS[host], "url": url}
+
+
+def comp_info(comps: dict, units_table: dict) -> dict:
+    """What a tester sees when opening a comp: its type, the MAIN board only (by cost; carries = starred units),
+    the traits those units activate (no emblems), the sites that list it and one public guide link.
+    Variant lines, weights and match thresholds never reach a page."""
+    by_name = {u["name"]: u for u in units_table.get("units", {}).values()}
+    bps = units_table.get("traits", {})
+    out = {}
+    for c in comps.values():
+        main = next((s for s in c.signatures if s.label == "main"), c.signatures[0] if c.signatures else None)
+        if main is None:
+            continue
+        units = sorted(({"n": n, "c": by_name.get(n, {}).get("cost", 0), "k": int(n in main.keys)} for n in main.units),
+                       key=lambda u: (u["c"], u["n"]))
+        count = {}
+        for n in main.units:
+            for t in by_name.get(n, {}).get("traits", []):
+                count[t] = count.get(t, 0) + 1
+        traits = []
+        for t, k in count.items():
+            b = (bps.get(t) or {}).get("breakpoints") or []
+            if b and b[0] >= 2 and k >= b[0]:
+                traits.append([k, t])
+        traits.sort(key=lambda x: (-x[0], x[1]))
+        out[c.name] = {"type": c.type_label, "units": units, "traits": traits, "sites": list(c.listed_by),
+                       "guide": _guide(c.guide_url)}
+    return out
+
+
 def _json_for_script(obj) -> str:
     """JSON that is safe inside a <script> element (no raw <, >, & or line separators)."""
     s = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
@@ -144,6 +190,11 @@ th{font-size:12px;color:var(--muted);font-weight:600}th.grp{text-align:center;bo
 td:first-child,th:first-child{text-align:left}td.lines{color:var(--muted);font-size:13px;text-align:left}
 tr.thin td{color:var(--muted)}tr.try td:first-child{font-weight:600}
 .badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:9px;font-size:11px;border:1px solid currentColor}
+button.comp{all:unset;cursor:pointer;border-bottom:1px dotted var(--muted)}button.comp:focus-visible{outline:2px solid var(--accent)}
+tr.info td{background:var(--bg);text-align:left;white-space:normal;padding:12px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{padding:2px 8px;border-radius:6px;border:1px solid;font-size:13px}
+.chip.k{font-weight:700}.c1{color:#9aa0aa}.c2{color:#5fc48a}.c3{color:#4ea1ff}.c4{color:#c07cff}.c5{color:#e8a93a}
+.meta{color:var(--muted);font-size:13px;margin:4px 0}.meta a{color:var(--accent)}
 .b1{color:var(--good)}.b2{color:var(--warn)}.b3{color:var(--muted)}
 .note{color:var(--muted);font-size:13px;margin:12px 0 0}.empty{padding:18px;color:var(--muted)}
 footer{color:var(--muted);font-size:12px;margin-top:28px;max-width:62em}
@@ -160,6 +211,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;max-width:62em}
 <tr><th></th><th class="grp" colspan="5">Top climbers</th><th class="grp" colspan="3" id="youhead">You · this patch</th></tr>
 <tr><th>Comp</th><th>Games</th><th>Win %</th><th>Avg place</th><th>Top 4 %</th><th style="text-align:left">Lines played</th><th>Games</th><th>Avg place</th><th>Top 4 %</th></tr>
 </thead><tbody id="rows"></tbody></table></div>
+<p class="note">Click a comp to see its board: carries (the units that hold items) are marked ★, colours show unit cost.</p>
 <p class="note">Badges go only on comps that are doing well for climbers (20+ games and in the top third by the ranking you picked), in priority order: <span class="badge b1">Learn</span> you've played it 2 times or fewer this set · <span class="badge b2">Revisit</span> you know it (3+ games this set) but haven't played it in the last 7 days · <span class="badge b3">In rotation</span> you played it in the last 7 days. Only finished games; nothing live.</p>
 <footer>__DISCLAIMER__</footer>
 </main>
@@ -171,6 +223,20 @@ document.getElementById('patch').textContent=D.patch;
 var up=new Date(D.updated);document.getElementById('updated').textContent=isNaN(up)?D.updated:up.toLocaleString();
 var f1=function(v){return v===null||v===undefined?'\\u2014':Number(v).toFixed(1)};
 var f2=function(v){return v===null||v===undefined?'\\u2014':Number(v).toFixed(2)};
+var OPEN={};
+function infoRow(name){
+  var I=D.info[name],tr=document.createElement('tr'),td=document.createElement('td');tr.className='info';td.colSpan=9;tr.appendChild(td);
+  var line=function(t){var p=document.createElement('p');p.className='meta';p.textContent=t;td.appendChild(p);return p};
+  if(!I){line('No board on file for this comp.');return tr;}
+  if(I.type)line(I.type);
+  var ch=document.createElement('div');ch.className='chips';
+  I.units.forEach(function(u){var s=document.createElement('span');s.className='chip c'+u.c+(u.k?' k':'');s.textContent=(u.k?'\u2605 ':'')+u.n;ch.appendChild(s)});
+  td.appendChild(ch);
+  if(I.traits.length)line('Traits from these units (no emblems): '+I.traits.map(function(t){return t[0]+' '+t[1]}).join(' \u00b7 '));
+  if(I.sites.length)line('Listed by '+I.sites.join(', '));
+  if(I.guide&&/^https:\/\//.test(I.guide.url)){var p=line('Guide: '),a=document.createElement('a');a.href=I.guide.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=I.guide.site+' \u2197';p.appendChild(a);}
+  return tr;
+}
 var BADGE=[null,['Learn','b1'],['Revisit','b2'],['In rotation','b3']];
 function draw(){
   var w=document.getElementById('win').value,rk=document.getElementById('rank').value,sh=document.getElementById('show').value,
@@ -198,12 +264,15 @@ function draw(){
     var tr=document.createElement('tr'),p=prio(r);
     tr.className=(big(r)?'':'thin')+(p===1?' try':'');
     var c=function(t,cls){var td=document.createElement('td');td.textContent=t;if(cls)td.className=cls;tr.appendChild(td);return td};
-    var first=c(r.comp);if(p){var s=document.createElement('span');s.className='badge '+BADGE[p][1];s.textContent=BADGE[p][0];first.appendChild(s);}
+    var first=c('');var bt=document.createElement('button');bt.className='comp';bt.type='button';bt.textContent=r.comp;
+    bt.setAttribute('aria-expanded',OPEN[r.comp]?'true':'false');
+    bt.addEventListener('click',function(){OPEN[r.comp]=!OPEN[r.comp];draw();});first.appendChild(bt);
+    if(p){var s=document.createElement('span');s.className='badge '+BADGE[p][1];s.textContent=BADGE[p][0];first.appendChild(s);}
     c(r.cg+' ('+r.cp+' players)');c(f1(r.cwin));c(f2(r.cavg));c(f1(r.ctop4));
     c(r.lines==='main 100%'?'':r.lines,'lines');
     if(you==='set'){var m=set(r);c(String(m.sg));c(m.sg?f2(m.savg):'\u2014');c(m.sg?f1(m.stop4):'\u2014');}
     else{c(String(r.mg));c(r.mg?f2(r.mavg):'\u2014');c(r.mg?f1(r.mtop4):'\u2014');}
-    tb.appendChild(tr);});
+    tb.appendChild(tr);if(OPEN[r.comp])tb.appendChild(infoRow(r.comp));});
 }
 ['win','rank','you','show'].forEach(function(id){document.getElementById(id).addEventListener('change',draw)});
 draw();
@@ -233,16 +302,17 @@ export default {
 """
 
 
-def render_page(player: Player, rows: list[dict], patch: str, updated: str, mine: dict | None = None) -> str:
+def render_page(player: Player, rows: list[dict], patch: str, updated: str, mine: dict | None = None,
+                info: dict | None = None) -> str:
     title = html.escape(f"{player.label} · comps vs top climbers")
     data = _json_for_script({"player": player.label, "patch": patch, "updated": updated, "rows": rows,
-                             "mine": mine or {}})
+                             "mine": mine or {}, "info": info or {}})
     return (PAGE.replace("__TITLE__", title).replace("__DISCLAIMER__", html.escape(DISCLAIMER, quote=False))
             .replace("__DATA__", data))
 
 
 def build_site(boards, players, comps, patch, start_ms, now_ms, updated, out_dir, host=DEFAULT_HOST,
-               totals: dict | None = None, set_start_ms: int | None = None) -> int:
+               totals: dict | None = None, set_start_ms: int | None = None, units: dict | None = None) -> int:
     """Write the whole site to out_dir. Returns the number of player pages written."""
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
@@ -251,6 +321,7 @@ def build_site(boards, players, comps, patch, start_ms, now_ms, updated, out_dir
         f.write("User-agent: *\nDisallow: /\n")
     with open(os.path.join(out_dir, "_worker.js"), "w", encoding="utf-8") as f:
         f.write(WORKER.replace("__HOST__", host))
+    info = comp_info(comps, units or {})
     n = 0
     for p in players:
         mine_boards = split_for_player(boards, p)
@@ -260,7 +331,7 @@ def build_site(boards, players, comps, patch, start_ms, now_ms, updated, out_dir
         folder = os.path.join(out_dir, "p", p.slug)
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
-            f.write(render_page(p, rows, patch, updated, mine))
+            f.write(render_page(p, rows, patch, updated, mine, info))
         n += 1
     return n
 
@@ -297,7 +368,7 @@ def main(argv=None) -> int:
     totals = {p.slug: db.player_totals(conn, {i.lower() for i in p.riot_ids}) for p in players}
     updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     n = build_site(boards, players, comps, patch, start, now, updated, args.out, host=args.host,
-                   totals=totals, set_start_ms=set_start)
+                   totals=totals, set_start_ms=set_start, units=table)
     counted = sum(1 for b in boards if b["match"] in COUNTED and b["ms"] >= start)
     logging.info("Player pages (%s): %s pages built from %s counted boards", patch, n, counted)
     return 0

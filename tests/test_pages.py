@@ -37,7 +37,7 @@ def test_page_shows_the_player_next_to_climbers():
 def test_page_never_carries_boards_ids_or_other_players():
     boards = [board("climber", 5, 1, puuid="secret-puuid", riot_id="Hidden#KR1"), board("me", 7, 2, puuid="me")]
     html = pages.render_page(PLAYERS[0], pages.player_rows(boards, COMPS, "19.2", START, NOW), "19.2", "x")
-    for leak in ("secret-puuid", "Hidden#KR1", "p-jhin", "puuid", "units", "signature"):
+    for leak in ("secret-puuid", "Hidden#KR1", "p-jhin", "puuid", "units_json", "traits_json", "signature"):
         assert leak not in html
     assert "isn't endorsed by Riot Games" in html
     assert '<meta name="robots" content="noindex' in html
@@ -116,3 +116,45 @@ def test_page_carries_whole_set_numbers_and_the_three_badges():
     assert payload(html)["mine"] == {"Classical Jhin": {"sg": 9, "savg": 3.0, "stop4": 66.7, "r7": 0}}
     for word in ("Learn", "Revisit", "In rotation", 'id="you"', "Whole set"):
         assert word in html
+
+
+UNITS = {"units": {"jhin": {"name": "Jhin", "cost": 4, "traits": ["Classical", "Trickshot"]},
+                   "thresh": {"name": "Thresh", "cost": 3, "traits": ["Classical", "Bodyguard"]},
+                   "vlad": {"name": "Vladimir", "cost": 2, "traits": ["Classical", "Goth"]},
+                   "galio": {"name": "Galio", "cost": 1, "traits": ["Jazz", "Bodyguard"]}},
+         "traits": {"Classical": {"breakpoints": [2, 3, 4]}, "Bodyguard": {"breakpoints": [2, 4]},
+                    "Trickshot": {"breakpoints": [2, 4]}, "Goth": {"breakpoints": [2]}, "Jazz": {"breakpoints": [3]}}}
+
+
+def _comp_with_board():
+    from lab.catalog import Signature
+    main = Signature("main", frozenset({"Jhin", "Thresh", "Vladimir", "Galio"}), frozenset({"Jhin", "Thresh"}))
+    alt = Signature("alt", frozenset({"Jhin", "Secret"}), frozenset({"Jhin"}))
+    return Comp("p-jhin", "Classical Jhin", (main, alt), "Level 8", "Fast 8",
+                "https://tftacademy.com/tierlist/comps/set-19-classical", ("TFT Academy", "TFTLab"))
+
+
+def test_comp_info_shows_the_main_board_by_cost_traits_sites_and_guide():
+    info = pages.comp_info({"p-jhin": _comp_with_board()}, UNITS)
+    assert info == {"Classical Jhin": {
+        "type": "Fast 8",
+        "units": [{"n": "Galio", "c": 1, "k": 0}, {"n": "Vladimir", "c": 2, "k": 0}, {"n": "Thresh", "c": 3, "k": 1},
+                  {"n": "Jhin", "c": 4, "k": 1}],
+        "traits": [[3, "Classical"], [2, "Bodyguard"]],
+        "sites": ["TFT Academy", "TFTLab"],
+        "guide": {"site": "TFT Academy", "url": "https://tftacademy.com/tierlist/comps/set-19-classical"}}}
+
+
+def test_comp_info_never_shows_variants_and_drops_unknown_link_hosts():
+    c = _comp_with_board()
+    c2 = Comp(c.page_id, c.name, c.signatures, c.ctype, c.type_label, "https://evil.example/x", c.listed_by)
+    info = pages.comp_info({"p-jhin": c2}, UNITS)["Classical Jhin"]
+    assert info["guide"] is None and "Secret" not in json.dumps(info)
+
+
+def test_page_carries_comp_info_and_the_panel():
+    pages.build_site([board("climber", 5, 1)], PLAYERS, {"p-jhin": _comp_with_board()}, "19.2", START, NOW, "x",
+                     "/tmp/site-info", units=UNITS)
+    html = open("/tmp/site-info/p/tobsss/index.html", encoding="utf-8").read()
+    assert payload(html)["info"]["Classical Jhin"]["type"] == "Fast 8"
+    assert "Secret" not in html and "p-jhin" not in html and "Click a comp" in html
