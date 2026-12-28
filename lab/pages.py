@@ -244,15 +244,15 @@ var T={
  pt:{patch:'Patch',updated:'atualizado em',intro:'Como os top climbers (quem mais ganhou PDL no Mestre+, BR e NA) se saem em cada comp do meta, ao lado dos seus jogos. Os climbers têm média melhor que 4,5 em quase tudo, então compare as comps entre si. Linhas com menos de 20 jogos de climbers ficam apagadas e vão para o fim.',
   window:'Período',wholePatch:'Patch inteiro',last7:'Últimos 7 dias',first72:'Primeiras 72 h',rankBy:'Ordenar por',rankWin:'Taxa de vitória dos climbers',rankAvg:'Colocação média dos climbers',
   yourGames:'Seus jogos',thisPatch:'Este patch',wholeSet:'Set inteiro',show:'Mostrar',showAll:'Todas as comps',showBadged:'Só comps com selo',showFew:'Comps que joguei 2 vezes ou menos',
-  climbers:'Top climbers',youPatch:'Você · este patch',youSet:'Você · set inteiro',comp:'Comp',games:'Jogos',winPct:'% vitória',avgPlace:'Colocação média',top4:'% top 4',lines:'Linhas jogadas',players:'jogadores',
-  clickNote:'Clique numa comp para ver o tabuleiro: os carregadores (as unidades com itens) têm ★, e as cores mostram o custo da unidade.',
+  climbers:'Top climbers',youPatch:'Você · este patch',youSet:'Você · set inteiro',comp:'Comp',games:'Jogos',winPct:'% vitória',avgPlace:'Colocação média',top4:'% top 4',lines:'Variações',players:'jogadores',
+  clickNote:'Clique numa comp para ver o tabuleiro: os carries (as unidades com itens) têm ★, e as cores mostram o custo da unidade.',
   badgeNote:'Os selos só aparecem em comps que estão indo bem para os climbers (20+ jogos e no terço de cima pela ordem que você escolheu), por prioridade: <span class="badge b1">Aprender</span> você jogou 2 vezes ou menos neste set · <span class="badge b2">Revisitar</span> você conhece (3+ jogos neste set), mas não jogou nos últimos 7 dias · <span class="badge b3">Na rotação</span> você jogou nos últimos 7 dias. Só jogos terminados; nada ao vivo.',
   learn:'Aprender',revisit:'Revisitar',rotation:'Na rotação',empty72:'Ainda não há jogos de climbers nas primeiras 72 h deste patch.',emptyAny:'Ainda não há jogos neste período.',
   noBoard:'Sem tabuleiro cadastrado para esta comp.',star:'★ = as unidades mais importantes da comp: são elas que carregam os itens.',traits:'Sinergias destas unidades: ',traitsEmblem:'Sinergias com o emblema: ',
   emblem:function(t){return 'Emblema de '+t},listed:'Listada por ',guide:'Guia: ',guides:'Guias: '}};
 var PT_TRAITS={'Hyperpop':'Hiperpop','Beach Pop':'Pop Praiana','Swiftstriker':'Percussionista Veloz','Choreographer':'Coreógrafo','Classical':'Música Clássica','Manager':'Empresário','Slayer':'Dizimador','Juggernaut':'Colosso','Encore':'Bis','Arcanist':'Arcanista'};
-var PT_TYPES={'1-cost reroll':'Reroll de 1 de custo','2-cost reroll':'Reroll de 2 de custo','3-cost reroll':'Reroll de 3 de custo'};
-var PT_LINES={'main':'principal','high cap':'teto alto','max cap':'teto máximo'};
+var PT_TYPES={'1-cost reroll':'Reroll de custo 1','2-cost reroll':'Reroll de custo 2','3-cost reroll':'Reroll de custo 3'};
+var PT_LINES={'main':'principal','high cap':'força máxima','max cap':'teto máximo'};
 var L='en';
 try{var saved=localStorage.getItem('lab-lang');if(saved==='en'||saved==='pt')L=saved;else if((navigator.language||'').toLowerCase().indexOf('pt')===0)L='pt';}
 catch(e){if((navigator.language||'').toLowerCase().indexOf('pt')===0)L='pt';}
