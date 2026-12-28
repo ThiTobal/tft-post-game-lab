@@ -135,3 +135,11 @@ def test_comp_carries_type_label_guide_link_and_listing_sites():
                                                          ("TFT Academy", "TFTLab"))
     [bare] = catalog.comps_from_pages([_page("b", "Bare", "Jhin*")], KNOWN)
     assert (bare.type_label, bare.guide_url, bare.listed_by) == (None, None, ())
+
+
+def test_comp_reads_guide_links_and_emblems():
+    page = _page("k", "Emblem comp", "Jhin*, Thresh")
+    page["properties"]["Guide links"] = {"rich_text": [{"plain_text": "https://a.example/1\n\n https://b.example/2 "}]}
+    page["properties"]["Emblems"] = {"rich_text": [{"plain_text": "Swiftstriker, Rock"}]}
+    [c] = catalog.comps_from_pages([page], KNOWN)
+    assert c.guide_urls == ("https://a.example/1", "https://b.example/2") and c.emblems == ("Swiftstriker", "Rock")

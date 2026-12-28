@@ -140,16 +140,16 @@ def test_comp_info_shows_the_main_board_by_cost_traits_sites_and_guide():
         "type": "Fast 8",
         "units": [{"n": "Galio", "c": 1, "k": 0}, {"n": "Vladimir", "c": 2, "k": 0}, {"n": "Thresh", "c": 3, "k": 1},
                   {"n": "Jhin", "c": 4, "k": 1}],
-        "traits": [[3, "Classical"], [2, "Bodyguard"]],
+        "emblems": [], "traits": [[3, "Classical"], [2, "Bodyguard"]],
         "sites": ["TFT Academy", "TFTLab"],
-        "guide": {"site": "TFT Academy", "url": "https://tftacademy.com/tierlist/comps/set-19-classical"}}}
+        "guides": [{"site": "TFT Academy", "url": "https://tftacademy.com/tierlist/comps/set-19-classical"}]}}
 
 
 def test_comp_info_never_shows_variants_and_drops_unknown_link_hosts():
     c = _comp_with_board()
     c2 = Comp(c.page_id, c.name, c.signatures, c.ctype, c.type_label, "https://evil.example/x", c.listed_by)
     info = pages.comp_info({"p-jhin": c2}, UNITS)["Classical Jhin"]
-    assert info["guide"] is None and "Secret" not in json.dumps(info)
+    assert info["guides"] == [] and "Secret" not in json.dumps(info)
 
 
 def test_page_carries_comp_info_and_the_panel():
@@ -158,3 +158,13 @@ def test_page_carries_comp_info_and_the_panel():
     html = open("/tmp/site-info/p/tobsss/index.html", encoding="utf-8").read()
     assert payload(html)["info"]["Classical Jhin"]["type"] == "Fast 8"
     assert "Secret" not in html and "p-jhin" not in html and "Click a comp" in html
+
+
+def test_guide_links_replace_the_single_link_and_emblems_count_in_traits():
+    c = _comp_with_board()
+    c2 = Comp(c.page_id, c.name, c.signatures, c.ctype, c.type_label, c.guide_url, c.listed_by,
+              ("https://www.tftable.cc/x", "https://tftflow.com/y", "https://evil.example/z", "https://www.tftable.cc/x"),
+              ("Goth", "Made Up"))
+    info = pages.comp_info({"p-jhin": c2}, UNITS)["Classical Jhin"]
+    assert [g["site"] for g in info["guides"]] == ["TFTable", "TFT Flow"]
+    assert info["emblems"] == ["Goth"] and [2, "Goth"] in info["traits"]

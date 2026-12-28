@@ -37,6 +37,8 @@ class Comp:
     type_label: str | None = None  # the Comps DB Type as written (Fast 8, 2-cost reroll ...), shown on player pages
     guide_url: str | None = None   # the Comps DB Stats link (a public guide or stats page)
     listed_by: tuple = ()          # sites that list the comp
+    guide_urls: tuple = ()         # Comps DB "Guide links", one URL per line (overrides guide_url when filled)
+    emblems: tuple = ()            # Comps DB "Emblems": trait names the board needs from emblems
 
 
 def parse_signature(text: str, known: set[str]) -> tuple[str | None, frozenset[str], frozenset[str], list[str]]:
@@ -96,7 +98,9 @@ def comps_from_pages(pages: list[dict], known: set[str]) -> list[Comp]:
         ctype = COMP_TYPES.get(type_label)
         guide = (pr.get("Stats link") or {}).get("url")
         listed = tuple(o["name"] for o in (pr.get("Listed by") or {}).get("multi_select") or [])
-        out.append(Comp(page["id"], name, tuple(sigs), ctype, type_label, guide, listed))
+        guides = tuple(u.strip() for u in _text(pr.get("Guide links")).splitlines() if u.strip())
+        emblems = tuple(e.strip() for e in _text(pr.get("Emblems")).split(",") if e.strip())
+        out.append(Comp(page["id"], name, tuple(sigs), ctype, type_label, guide, listed, guides, emblems))
     return out
 
 def load_catalog(notion, known: set[str]) -> list[Comp]:

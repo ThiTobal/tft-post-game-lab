@@ -152,14 +152,22 @@ def comp_info(comps: dict, units_table: dict) -> dict:
         for n in main.units:
             for t in by_name.get(n, {}).get("traits", []):
                 count[t] = count.get(t, 0) + 1
+        emblems = [e for e in c.emblems if e in bps]
+        for e in emblems:
+            count[e] = count.get(e, 0) + 1
         traits = []
         for t, k in count.items():
             b = (bps.get(t) or {}).get("breakpoints") or []
             if b and b[0] >= 2 and k >= b[0]:
                 traits.append([k, t])
         traits.sort(key=lambda x: (-x[0], x[1]))
-        out[c.name] = {"type": c.type_label, "units": units, "traits": traits, "sites": list(c.listed_by),
-                       "guide": _guide(c.guide_url)}
+        links = c.guide_urls or ((c.guide_url,) if c.guide_url else ())
+        guides, seen = [], set()
+        for g in (_guide(u) for u in links):
+            if g and g["url"] not in seen:
+                seen.add(g["url"]); guides.append(g)
+        out[c.name] = {"type": c.type_label, "units": units, "emblems": emblems, "traits": traits,
+                       "sites": list(c.listed_by), "guides": guides}
     return out
 
 
@@ -231,10 +239,13 @@ function infoRow(name){
   if(I.type)line(I.type);
   var ch=document.createElement('div');ch.className='chips';
   I.units.forEach(function(u){var s=document.createElement('span');s.className='chip c'+u.c+(u.k?' k':'');s.textContent=(u.k?'\u2605 ':'')+u.n;ch.appendChild(s)});
+  I.emblems.forEach(function(e){var s=document.createElement('span');s.className='chip';s.textContent=e+' emblem';ch.appendChild(s)});
   td.appendChild(ch);
-  if(I.traits.length)line('Traits from these units (no emblems): '+I.traits.map(function(t){return t[0]+' '+t[1]}).join(' \u00b7 '));
+  if(I.traits.length)line((I.emblems.length?'Traits with the emblem: ':'Traits from these units: ')+I.traits.map(function(t){return t[0]+' '+t[1]}).join(' \\u00b7 '));
   if(I.sites.length)line('Listed by '+I.sites.join(', '));
-  if(I.guide&&/^https:\/\//.test(I.guide.url)){var p=line('Guide: '),a=document.createElement('a');a.href=I.guide.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=I.guide.site+' \u2197';p.appendChild(a);}
+  var gs=I.guides.filter(function(g){return /^https:\\/\\//.test(g.url)});
+  if(gs.length){var p=line(gs.length>1?'Guides: ':'Guide: ');gs.forEach(function(g,i){if(i)p.appendChild(document.createTextNode(' \\u00b7 '));
+    var a=document.createElement('a');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=g.site+' \\u2197';p.appendChild(a);});}
   return tr;
 }
 var BADGE=[null,['Learn','b1'],['Revisit','b2'],['In rotation','b3']];
