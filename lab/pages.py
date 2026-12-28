@@ -241,6 +241,7 @@ function infoRow(name){
   I.units.forEach(function(u){var s=document.createElement('span');s.className='chip c'+u.c+(u.k?' k':'');s.textContent=(u.k?'\u2605 ':'')+u.n;ch.appendChild(s)});
   I.emblems.forEach(function(e){var s=document.createElement('span');s.className='chip';s.textContent=e+' emblem';ch.appendChild(s)});
   td.appendChild(ch);
+  if(I.units.some(function(u){return u.k}))line('\\u2605 = the most important units of this comp: they hold the items.');
   if(I.traits.length)line((I.emblems.length?'Traits with the emblem: ':'Traits from these units: ')+I.traits.map(function(t){return t[0]+' '+t[1]}).join(' \\u00b7 '));
   if(I.sites.length)line('Listed by '+I.sites.join(', '));
   var gs=I.guides.filter(function(g){return /^https:\\/\\//.test(g.url)});

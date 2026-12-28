@@ -158,6 +158,7 @@ def test_page_carries_comp_info_and_the_panel():
     html = open("/tmp/site-info/p/tobsss/index.html", encoding="utf-8").read()
     assert payload(html)["info"]["Classical Jhin"]["type"] == "Fast 8"
     assert "Secret" not in html and "p-jhin" not in html and "Click a comp" in html
+    assert "the most important units of this comp" in html
 
 
 def test_guide_links_replace_the_single_link_and_emblems_count_in_traits():
