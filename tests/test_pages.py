@@ -99,7 +99,7 @@ def test_set_stats_add_stored_boards_to_rolled_up_totals():
     totals = [("tobsss#bois", "19.1", "p-jhin", 9, 27, 6, 2), ("tobsss#bois", "18.4", "p-jhin", 5, 10, 5, 1),
               ("tobsss#bois", "19.1", "p-gone", 3, 9, 2, 0)]  # not in the catalog any more: left out
     s = pages.set_stats(me, totals, COMPS, "19.2", START - 14 * 24 * H, NOW)
-    assert s == {"Classical Jhin": {"sg": 11, "savg": 3.0, "stop4": 72.7, "r7": 2}}
+    assert s == {"Classical Jhin": {"sg": 11, "savg": 3.0, "stop4": 72.7, "swin": 18.2, "r7": 2}}
 
 
 def test_recent_games_are_the_last_7_days_only():
@@ -113,7 +113,7 @@ def test_page_carries_whole_set_numbers_and_the_three_badges():
     pages.build_site([board("climber", 5, 1)], PLAYERS, COMPS, "19.2", START, NOW, "x", "/tmp/site-test",
                      totals=totals, set_start_ms=START - 14 * 24 * H)
     html = open("/tmp/site-test/p/tobsss/index.html", encoding="utf-8").read()
-    assert payload(html)["mine"] == {"Classical Jhin": {"sg": 9, "savg": 3.0, "stop4": 66.7, "r7": 0}}
+    assert payload(html)["mine"] == {"Classical Jhin": {"sg": 9, "savg": 3.0, "stop4": 66.7, "swin": 22.2, "r7": 0}}
     for word in ("Learn", "Revisit", "In rotation", 'id="you"', "Whole set"):
         assert word in html
 

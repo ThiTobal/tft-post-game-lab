@@ -95,7 +95,7 @@ def player_rows(boards: list[dict], comps: dict, patch: str, start_ms: int, now_
         out.append({"comp": r["name"].split(" · ")[0], "window": r["window"], "cg": r["climber_games"],
                     "cp": r["climber_players"], "cavg": r["climber_avg"], "ctop4": r["climber_top4"],
                     "cwin": r["climber_win"], "lines": r["climber_variants"], "mg": r["my_games"],
-                    "mavg": r["my_avg"], "mtop4": r["my_top4"]})
+                    "mavg": r["my_avg"], "mtop4": r["my_top4"], "mwin": r["my_win"]})
     return out
 
 
@@ -107,14 +107,16 @@ def set_stats(my_boards: list[dict], totals: list[tuple], comps: dict, patch: st
     acc = {}
     for b in my_boards:
         if b.get("group") == "me" and b["match"] in COUNTED and b["comp"] in comps and b["ms"] >= set_start_ms:
-            a = acc.setdefault(b["comp"], [0, 0, 0, 0])
+            a = acc.setdefault(b["comp"], [0, 0, 0, 0, 0])
             a[0] += 1; a[1] += b["placement"]; a[2] += b["placement"] <= 4; a[3] += b["ms"] >= now_ms - 7 * 24 * 3_600_000
-    for _rid, p, comp, games, place_sum, top4, _wins in totals:
+            a[4] += b["placement"] == 1
+    for _rid, p, comp, games, place_sum, top4, wins in totals:
         if p.startswith(prefix) and comp in comps:
-            a = acc.setdefault(comp, [0, 0, 0, 0])
-            a[0] += games; a[1] += place_sum; a[2] += top4
-    return {comps[c].name: {"sg": g, "savg": round(ps / g, 2), "stop4": round(100 * t4 / g, 1), "r7": r7}
-            for c, (g, ps, t4, r7) in acc.items() if g}
+            a = acc.setdefault(comp, [0, 0, 0, 0, 0])
+            a[0] += games; a[1] += place_sum; a[2] += top4; a[4] += wins
+    return {comps[c].name: {"sg": g, "savg": round(ps / g, 2), "stop4": round(100 * t4 / g, 1),
+                            "swin": round(100 * w / g, 1), "r7": r7}
+            for c, (g, ps, t4, r7, w) in acc.items() if g}
 
 
 GUIDE_HOSTS = {"tftacademy.com": "TFT Academy", "tftflow.com": "TFT Flow", "tftlab.com.br": "TFTLab",
@@ -220,8 +222,8 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;max-width:62em}
 <label><span data-t="show"></span><select id="show"><option value="all" data-t="showAll"></option><option value="badged" data-t="showBadged"></option><option value="few" data-t="showFew"></option></select></label>
 </div>
 <div class="wrap"><table><thead>
-<tr><th></th><th class="grp" colspan="5" data-t="climbers"></th><th class="grp" colspan="3" id="youhead"></th></tr>
-<tr><th data-t="comp"></th><th data-t="games"></th><th data-t="winPct"></th><th data-t="avgPlace"></th><th data-t="top4"></th><th style="text-align:left" data-t="lines"></th><th data-t="games"></th><th data-t="avgPlace"></th><th data-t="top4"></th></tr>
+<tr><th></th><th class="grp" colspan="5" data-t="climbers"></th><th class="grp" colspan="4" id="youhead"></th></tr>
+<tr><th data-t="comp"></th><th data-t="games"></th><th data-t="winPct"></th><th data-t="avgPlace"></th><th data-t="top4"></th><th style="text-align:left" data-t="lines"></th><th data-t="games"></th><th data-t="winPct"></th><th data-t="avgPlace"></th><th data-t="top4"></th></tr>
 </thead><tbody id="rows"></tbody></table></div>
 <p class="note" data-t="clickNote"></p>
 <p class="note" data-th="badgeNote"></p>
@@ -244,7 +246,7 @@ var T={
  pt:{patch:'Patch',updated:'atualizado em',intro:'Como os top climbers (quem mais ganhou PDL no Mestre+, BR e NA) se saem em cada comp do meta, ao lado dos seus jogos. Os climbers têm média melhor que 4,5 em quase tudo, então compare as comps entre si. Linhas com menos de 20 jogos de climbers ficam apagadas e vão para o fim.',
   window:'Período',wholePatch:'Patch inteiro',last7:'Últimos 7 dias',first72:'Primeiras 72 h',rankBy:'Ordenar por',rankWin:'Taxa de vitória dos climbers',rankAvg:'Colocação média dos climbers',
   yourGames:'Seus jogos',thisPatch:'Este patch',wholeSet:'Set inteiro',show:'Mostrar',showAll:'Todas as comps',showBadged:'Só comps com selo',showFew:'Comps que joguei 2 vezes ou menos',
-  climbers:'Top climbers',youPatch:'Você · este patch',youSet:'Você · set inteiro',comp:'Comp',games:'Jogos',winPct:'Vit. %',avgPlace:'Média',top4:'Top 4 %',lines:'Variações',players:'jogadores',
+  climbers:'Top climbers',youPatch:'Você · este patch',youSet:'Você · set inteiro',comp:'Comp',games:'Jogos',winPct:'Win %',avgPlace:'Média',top4:'Top 4 %',lines:'Variações',players:'jogadores',
   clickNote:'Clique numa comp para ver o tabuleiro: os carries (as unidades com itens) têm ★, e as cores mostram o custo da unidade.',
   badgeNote:'Os selos só aparecem em comps que estão indo bem para os climbers (20+ jogos e no terço de cima pela ordem que você escolheu), por prioridade: <span class="badge b1">Aprender</span> você jogou 2 vezes ou menos neste set · <span class="badge b2">Revisitar</span> você conhece (3+ jogos neste set), mas não jogou nos últimos 7 dias · <span class="badge b3">Na rotação</span> você jogou nos últimos 7 dias. Só jogos terminados; nada ao vivo.',
   learn:'Aprender',revisit:'Revisitar',rotation:'Na rotação',empty72:'Ainda não há jogos de climbers nas primeiras 72 h deste patch.',emptyAny:'Ainda não há jogos neste período.',
@@ -272,7 +274,7 @@ function texts(){
 }
 var OPEN={};
 function infoRow(name){
-  var I=D.info[name],tr=document.createElement('tr'),td=document.createElement('td');tr.className='info';td.colSpan=9;tr.appendChild(td);
+  var I=D.info[name],tr=document.createElement('tr'),td=document.createElement('td');tr.className='info';td.colSpan=10;tr.appendChild(td);
   var line=function(s){var p=document.createElement('p');p.className='meta';p.textContent=s;td.appendChild(p);return p};
   if(!I){line(t('noBoard'));return tr;}
   if(I.type)line(L==='pt'&&PT_TYPES[I.type]||I.type);
@@ -295,7 +297,7 @@ function draw(){
   document.getElementById('youhead').textContent=you==='set'?t('youSet'):t('youPatch');
   var rows=D.rows.filter(function(r){return r.window===w&&r.cg>0});
   var big=function(r){return r.cg>=20?1:0};
-  var set=function(r){return D.mine[r.comp]||{sg:0,savg:null,stop4:null,r7:0}};
+  var set=function(r){return D.mine[r.comp]||{sg:0,savg:null,stop4:null,swin:null,r7:0}};
   var key=function(r){return rk==='avg'?-(r.cavg==null?9:r.cavg):(r.cwin==null?-1:r.cwin)};
   var ks=rows.filter(big).map(key).sort(function(a,b){return b-a});
   var cut=ks.length?ks[Math.max(0,Math.ceil(ks.length/3)-1)]:Infinity;
@@ -309,7 +311,7 @@ function draw(){
     d=key(b)-key(a);if(d)return d;
     return b.cg-a.cg;});
   var tb=document.getElementById('rows');tb.textContent='';
-  if(!rows.length){var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=9;td.className='empty';
+  if(!rows.length){var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=10;td.className='empty';
     td.textContent=w==='first 72h'?t('empty72'):t('emptyAny');tr.appendChild(td);tb.appendChild(tr);return;}
   rows.forEach(function(r){
     var tr=document.createElement('tr'),p=prio(r);
@@ -321,8 +323,8 @@ function draw(){
     if(p){var s=document.createElement('span');s.className='badge '+BADGE[p][1];s.textContent=t(BADGE[p][0]);first.appendChild(s);}
     var g=c(String(r.cg),'cg'),pl=document.createElement('span');pl.className='pl';pl.textContent=r.cp+' '+t('players');g.appendChild(pl);c(f1(r.cwin));c(f2(r.cavg));c(f1(r.ctop4));
     c(r.lines==='main 100%'?'':lines(r.lines),'lines');
-    if(you==='set'){var m=set(r);c(String(m.sg));c(m.sg?f2(m.savg):'—');c(m.sg?f1(m.stop4):'—');}
-    else{c(String(r.mg));c(r.mg?f2(r.mavg):'—');c(r.mg?f1(r.mtop4):'—');}
+    if(you==='set'){var m=set(r);c(String(m.sg));c(m.sg?f1(m.swin):'—');c(m.sg?f2(m.savg):'—');c(m.sg?f1(m.stop4):'—');}
+    else{c(String(r.mg));c(r.mg?f1(r.mwin):'—');c(r.mg?f2(r.mavg):'—');c(r.mg?f1(r.mtop4):'—');}
     tb.appendChild(tr);if(OPEN[r.comp])tb.appendChild(infoRow(r.comp));});
 }
 Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){

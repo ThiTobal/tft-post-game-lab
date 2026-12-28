@@ -99,7 +99,7 @@ def compute_rows(boards: list[dict], comps: dict, patch: str, start_ms: int, now
                          "window": window, "climber_games": c["games"], "climber_players": c["players"],
                          "climber_avg": c["avg"], "climber_top4": c["top4"], "climber_win": c["win"],
                          "climber_variants": _variants(theirs), "my_games": m["games"], "my_avg": m["avg"],
-                         "my_top4": m["top4"]})
+                         "my_top4": m["top4"], "my_win": m["win"]})
     return rows
 
 
