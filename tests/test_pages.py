@@ -91,3 +91,28 @@ def test_players_from_env_add_testers_to_tobsss(monkeypatch):
 def test_bad_tester_slug_is_refused(monkeypatch):
     monkeypatch.setenv("PAGES_TESTERS", json.dumps([{"slug": "../etc", "label": "x", "riot_ids": ["X#1"]}]))
     assert [p.slug for p in pages.players_from_env()] == ["tobsss"]
+
+
+def test_set_stats_add_stored_boards_to_rolled_up_totals():
+    me = [board("me", 5, 2, puuid="me", riot_id="Tobsss#BOIS"), board("me", 100, 4, puuid="me", riot_id="Tobsss#BOIS"),
+          board("me", -30 * 24, 8, puuid="me", riot_id="Tobsss#BOIS")]  # before the set started: left out
+    totals = [("tobsss#bois", "19.1", "p-jhin", 9, 27, 6, 2), ("tobsss#bois", "18.4", "p-jhin", 5, 10, 5, 1),
+              ("tobsss#bois", "19.1", "p-gone", 3, 9, 2, 0)]  # not in the catalog any more: left out
+    s = pages.set_stats(me, totals, COMPS, "19.2", START - 14 * 24 * H, NOW)
+    assert s == {"Classical Jhin": {"sg": 11, "savg": 3.0, "stop4": 72.7, "r7": 2}}
+
+
+def test_recent_games_are_the_last_7_days_only():
+    me = [board("me", 1, 2, puuid="me", riot_id="Tobsss#BOIS")]
+    s = pages.set_stats(me, [], COMPS, "19.2", START, START + 10 * 24 * H)
+    assert s["Classical Jhin"]["r7"] == 0 and s["Classical Jhin"]["sg"] == 1
+
+
+def test_page_carries_whole_set_numbers_and_the_three_badges():
+    totals = {"tobsss": [("tobsss#bois", "19.1", "p-jhin", 9, 27, 6, 2)]}
+    pages.build_site([board("climber", 5, 1)], PLAYERS, COMPS, "19.2", START, NOW, "x", "/tmp/site-test",
+                     totals=totals, set_start_ms=START - 14 * 24 * H)
+    html = open("/tmp/site-test/p/tobsss/index.html", encoding="utf-8").read()
+    assert payload(html)["mine"] == {"Classical Jhin": {"sg": 9, "savg": 3.0, "stop4": 66.7, "r7": 0}}
+    for word in ("Learn", "Revisit", "In rotation", 'id="you"', "Whole set"):
+        assert word in html

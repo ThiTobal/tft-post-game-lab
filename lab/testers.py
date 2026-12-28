@@ -22,8 +22,11 @@ def main(argv=None) -> int:
     ap.add_argument("--db", default="lab.db")
     ap.add_argument("--units", default="units.json")
     ap.add_argument("--days", type=int, default=3)
-    ap.add_argument("--max-requests", type=int, default=DEFAULT_BUDGET)
+    ap.add_argument("--max-requests", type=int, default=None,
+                    help="default: 150, or 30 per day of lookback on long backfills (e.g. 27 days -> 810)")
     args = ap.parse_args(argv)
+    if args.max_requests is None:
+        args.max_requests = max(DEFAULT_BUDGET, 30 * args.days)
     key = os.environ.get("RIOT_API_KEY")
     if not key:
         logging.error("RIOT_API_KEY not set")

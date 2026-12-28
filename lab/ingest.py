@@ -153,7 +153,9 @@ def main(argv=None) -> int:
                  backfill_carry(conn, units, carry_mod.load_traits(args.units)))
     now = int(time.time() * 1000)
     cutoff = db.retention_cutoff(lines.load_patches(args.patches, major_only=True), now)
-    removed = db.prune(conn, cutoff_ms=cutoff)
+    from lab.pages import players_from_env  # Tobsss + opted-in testers (PAGES_TESTERS secret)
+    keep = {i.lower() for p in players_from_env() for i in p.riot_ids}
+    removed = db.prune(conn, cutoff_ms=cutoff, keep_totals_for=keep, majors=lines.load_majors(args.patches))
     logging.info("Added %s rows, removed %s rows from before %s UTC (keeping the current and previous major patch)",
                  added, removed, time.strftime("%Y-%m-%d %H:%M", time.gmtime(cutoff / 1000)))
     return 0

@@ -67,6 +67,15 @@ def classify(board: list[dict], level: int, table: dict) -> tuple[str | None, st
     return carry, core, ctype
 
 
+def load_majors(path) -> list[tuple[int, str]]:
+    """(start ms, name) of every major patch in patches.toml, oldest first."""
+    with open(path, "rb") as f:
+        data = tomllib.load(f)
+    out = [(int(dt.datetime.fromisoformat(p["start"].replace("Z", "+00:00")).timestamp() * 1000), p["name"])
+           for p in data.get("patch", []) if p.get("major")]
+    return sorted(out)
+
+
 def load_patches(path, major_only: bool = False) -> list[int]:
     """Patch start times (ms, oldest first) from patches.toml: [[patch]] start = "2026-11-23T20:00Z".
     Riot's API reports every PBE game as "TFT Unreal Version ?.?.?.?", so patches are kept by hand.

@@ -83,3 +83,17 @@ def test_a_testers_climber_board_counts_both_as_baseline_and_as_their_own():
               {"climber": False, "riot_id": "Tobsss#BOIS", "ms": 3, "placement": 2}]
     got = sorted((b["group"], b["riot_id"]) for b in pages.split_for_player(boards, slooper))
     assert got == [("climber", "Other#NA1"), ("climber", "Slooper#BR2"), ("me", "Slooper#BR2")]
+
+
+def test_long_backfills_get_a_bigger_budget(monkeypatch):
+    seen = {}
+    monkeypatch.setenv("RIOT_API_KEY", "x")
+    monkeypatch.setenv("PAGES_TESTERS", '[{"slug":"slooper","label":"Slooper","riot_ids":["Slooper#BR2"]}]')
+    import lab.testers as t
+    def fake_follow(conn, follow, since, key, units, traits, budget, source):
+        seen["budget"] = budget
+        return {"players": 1, "boards": 0, "not_found": 0, "requests": 0, "budget_hit": False}
+    monkeypatch.setattr(t.climbers, "follow", fake_follow)
+    monkeypatch.chdir(__import__("tempfile").mkdtemp())
+    assert t.main(["--days", "27"]) == 0 and seen["budget"] == 810
+    assert t.main(["--days", "3"]) == 0 and seen["budget"] == 150

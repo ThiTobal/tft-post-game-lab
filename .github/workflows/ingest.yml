@@ -48,9 +48,10 @@ jobs:
         run: |
           xz -dc data/lab.db.xz > lab.db
           python -m lab.db lab.db
-      - name: Ingest (also deletes Riot data from before the previous major patch)
+      - name: Ingest (deletes Riot data from before the previous major patch; Tobsss's and testers' per-comp totals are kept)
         env:
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY_REVIEW }}
+          PAGES_TESTERS: ${{ secrets.PAGES_TESTERS }}
           DAYS: ${{ inputs.days || '3' }}
         run: python -m lab.ingest --db lab.db --players players.toml --units units.json --days "$DAYS"
       - name: Follow the alpha testers (their own ranked boards; never sent to Notion; never fails the ingest)

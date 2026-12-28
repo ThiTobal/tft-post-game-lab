@@ -23,6 +23,16 @@ CREATE TABLE IF NOT EXISTS match_meta (
     set_number INTEGER,
     tier1_count INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS player_totals (
+    riot_id TEXT NOT NULL,       -- lowercase; only Tobsss and opted-in testers
+    patch TEXT NOT NULL,         -- major patch name (19.1, 19.2 ...)
+    comp_page_id TEXT NOT NULL,
+    games INTEGER NOT NULL,
+    place_sum INTEGER NOT NULL,
+    top4 INTEGER NOT NULL,
+    wins INTEGER NOT NULL,
+    PRIMARY KEY (riot_id, patch, comp_page_id)
+);
 """
 
 
@@ -69,14 +79,54 @@ def retention_cutoff(major_starts: list[int], now_ms: int) -> int:
     return max(started[-2], backstop) if len(started) >= 2 else backstop
 
 
-def prune(conn: sqlite3.Connection, cutoff_ms: int) -> int:
-    """Delete Riot match data from before `cutoff_ms`. Returns rows deleted."""
+COUNTED = ("exact", "likely")
+
+
+def patch_name(majors: list[tuple[int, str]], ms: int):
+    """Name of the major patch a game time falls in (None before the first one)."""
+    name = None
+    for start, n in sorted(majors):
+        if start <= ms:
+            name = n
+    return name
+
+
+def prune(conn: sqlite3.Connection, cutoff_ms: int, keep_totals_for=frozenset(), majors=()) -> int:
+    """Delete Riot match data from before `cutoff_ms`. Returns rows deleted.
+
+    For the players in `keep_totals_for` (lowercase Riot IDs: Tobsss and opted-in testers), their own counted boards
+    are first added to player_totals (games, placements, top 4s, wins per major patch and comp), in the same
+    transaction, so the whole-set view survives while the raw match data goes as declared."""
     cutoff = cutoff_ms
     with conn:
+        if keep_totals_for and majors:
+            add = {}
+            for rid, ms, place, comp in conn.execute(
+                    "SELECT riot_id, game_datetime, placement, comp_page_id FROM matches WHERE game_datetime < ? "
+                    "AND comp_page_id IS NOT NULL AND comp_match IN (?, ?)", (cutoff, *COUNTED)):
+                rid, patch = (rid or "").lower(), patch_name(majors, ms)
+                if rid not in keep_totals_for or patch is None:
+                    continue
+                t = add.setdefault((rid, patch, comp), [0, 0, 0, 0])
+                t[0] += 1; t[1] += place; t[2] += place <= 4; t[3] += place == 1
+            conn.executemany(
+                "INSERT INTO player_totals VALUES (?,?,?,?,?,?,?) ON CONFLICT (riot_id, patch, comp_page_id) DO UPDATE "
+                "SET games = games + excluded.games, place_sum = place_sum + excluded.place_sum, "
+                "top4 = top4 + excluded.top4, wins = wins + excluded.wins",
+                [(*k, *v) for k, v in add.items()])
         cur = conn.execute("DELETE FROM matches WHERE game_datetime < ?", (cutoff,))
         conn.execute("DELETE FROM match_meta WHERE game_datetime < ?", (cutoff,))
     conn.execute("VACUUM")
     return cur.rowcount
+
+
+def player_totals(conn: sqlite3.Connection, riot_ids) -> list[tuple]:
+    """Stored totals for these lowercase Riot IDs: (riot_id, patch, comp_page_id, games, place_sum, top4, wins)."""
+    ids = sorted(riot_ids)
+    if not ids:
+        return []
+    return conn.execute(f"SELECT * FROM player_totals WHERE riot_id IN ({','.join('?' * len(ids))}) "
+                        "ORDER BY riot_id, patch, comp_page_id", ids).fetchall()
 
 
 def counts(conn: sqlite3.Connection) -> str:

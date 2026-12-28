@@ -99,6 +99,24 @@ def player_rows(boards: list[dict], comps: dict, patch: str, start_ms: int, now_
     return out
 
 
+def set_stats(my_boards: list[dict], totals: list[tuple], comps: dict, patch: str, set_start_ms: int,
+              now_ms: int) -> dict:
+    """Per comp, the player's whole-set record: stored boards since the set started plus the totals rolled up from
+    pruned patches of the same set. sg/savg/stop4 = games, average, top-4 %; r7 = games in the last 7 days."""
+    prefix = patch.split(".")[0] + "."
+    acc = {}
+    for b in my_boards:
+        if b.get("group") == "me" and b["match"] in COUNTED and b["comp"] in comps and b["ms"] >= set_start_ms:
+            a = acc.setdefault(b["comp"], [0, 0, 0, 0])
+            a[0] += 1; a[1] += b["placement"]; a[2] += b["placement"] <= 4; a[3] += b["ms"] >= now_ms - 7 * 24 * 3_600_000
+    for _rid, p, comp, games, place_sum, top4, _wins in totals:
+        if p.startswith(prefix) and comp in comps:
+            a = acc.setdefault(comp, [0, 0, 0, 0])
+            a[0] += games; a[1] += place_sum; a[2] += top4
+    return {comps[c].name: {"sg": g, "savg": round(ps / g, 2), "stop4": round(100 * t4 / g, 1), "r7": r7}
+            for c, (g, ps, t4, r7) in acc.items() if g}
+
+
 def _json_for_script(obj) -> str:
     """JSON that is safe inside a <script> element (no raw <, >, & or line separators)."""
     s = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
@@ -112,8 +130,8 @@ PAGE = """<!DOCTYPE html>
 <meta name="robots" content="noindex, nofollow">
 <title>__TITLE__</title>
 <style>
-:root{--bg:#14161a;--panel:#1c1f25;--line:#2c3038;--fg:#e8e9ec;--muted:#9aa0aa;--good:#5fc48a;--accent:#7aa7ff}
-@media (prefers-color-scheme: light){:root{--bg:#f6f7f9;--panel:#fff;--line:#e2e4e8;--fg:#1d2026;--muted:#646b76;--good:#1e8a4c;--accent:#2f5fd0}}
+:root{--bg:#14161a;--panel:#1c1f25;--line:#2c3038;--fg:#e8e9ec;--muted:#9aa0aa;--good:#5fc48a;--warn:#e0a84a;--accent:#7aa7ff}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7f9;--panel:#fff;--line:#e2e4e8;--fg:#1d2026;--muted:#646b76;--good:#1e8a4c;--warn:#a86a00;--accent:#2f5fd0}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1080px;margin:0 auto;padding:28px 18px 40px}
 h1{font-size:26px;font-weight:600;margin:0}.sub{color:var(--muted);margin:6px 0 18px;max-width:62em}
@@ -125,7 +143,8 @@ th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;whit
 th{font-size:12px;color:var(--muted);font-weight:600}th.grp{text-align:center;border-bottom:none;padding-bottom:0}
 td:first-child,th:first-child{text-align:left}td.lines{color:var(--muted);font-size:13px;text-align:left}
 tr.thin td{color:var(--muted)}tr.try td:first-child{font-weight:600}
-.badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:9px;font-size:11px;color:var(--good);border:1px solid var(--good)}
+.badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:9px;font-size:11px;border:1px solid currentColor}
+.b1{color:var(--good)}.b2{color:var(--warn)}.b3{color:var(--muted)}
 .note{color:var(--muted);font-size:13px;margin:12px 0 0}.empty{padding:18px;color:var(--muted)}
 footer{color:var(--muted);font-size:12px;margin-top:28px;max-width:62em}
 </style></head><body><main>
@@ -134,13 +153,14 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;max-width:62em}
 <div class="controls">
 <label>Window<select id="win"><option value="whole patch">Whole patch</option><option value="last 7 days">Last 7 days</option><option value="first 72h">First 72 h</option></select></label>
 <label>Rank by<select id="rank"><option value="win">Climber win rate</option><option value="avg">Climber average placement</option></select></label>
-<label>Show<select id="show"><option value="all">All comps</option><option value="few">Comps I've played 2 times or fewer</option></select></label>
+<label>Your games<select id="you"><option value="patch">This patch</option><option value="set">Whole set</option></select></label>
+<label>Show<select id="show"><option value="all">All comps</option><option value="badged">Badged comps only</option><option value="few">Comps I've played 2 times or fewer</option></select></label>
 </div>
 <div class="wrap"><table><thead>
-<tr><th></th><th class="grp" colspan="5">Top climbers</th><th class="grp" colspan="3">You</th></tr>
+<tr><th></th><th class="grp" colspan="5">Top climbers</th><th class="grp" colspan="3" id="youhead">You · this patch</th></tr>
 <tr><th>Comp</th><th>Games</th><th>Win %</th><th>Avg place</th><th>Top 4 %</th><th style="text-align:left">Lines played</th><th>Games</th><th>Avg place</th><th>Top 4 %</th></tr>
 </thead><tbody id="rows"></tbody></table></div>
-<p class="note"><span class="badge">try</span> = climbers win with it often and you've played it 2 times or fewer. Only finished games; nothing live.</p>
+<p class="note">Badges go only on comps that are doing well for climbers (20+ games and in the top third by the ranking you picked), in priority order: <span class="badge b1">Learn</span> you've played it 2 times or fewer this set · <span class="badge b2">Revisit</span> you know it (3+ games this set) but haven't played it in the last 7 days · <span class="badge b3">In rotation</span> you played it in the last 7 days. Only finished games; nothing live.</p>
 <footer>__DISCLAIMER__</footer>
 </main>
 <script type="application/json" id="data">__DATA__</script>
@@ -151,31 +171,41 @@ document.getElementById('patch').textContent=D.patch;
 var up=new Date(D.updated);document.getElementById('updated').textContent=isNaN(up)?D.updated:up.toLocaleString();
 var f1=function(v){return v===null||v===undefined?'\\u2014':Number(v).toFixed(1)};
 var f2=function(v){return v===null||v===undefined?'\\u2014':Number(v).toFixed(2)};
+var BADGE=[null,['Learn','b1'],['Revisit','b2'],['In rotation','b3']];
 function draw(){
-  var w=document.getElementById('win').value,rk=document.getElementById('rank').value,sh=document.getElementById('show').value;
+  var w=document.getElementById('win').value,rk=document.getElementById('rank').value,sh=document.getElementById('show').value,
+      you=document.getElementById('you').value;
+  document.getElementById('youhead').textContent=you==='set'?'You \u00b7 whole set':'You \u00b7 this patch';
   var rows=D.rows.filter(function(r){return r.window===w&&r.cg>0});
-  if(sh==='few')rows=rows.filter(function(r){return r.mg<=2});
   var big=function(r){return r.cg>=20?1:0};
-  var wins=rows.filter(big).map(function(r){return r.cwin||0}).sort(function(a,b){return b-a});
-  var cut=wins.length?wins[Math.floor(wins.length/3)]:101;
+  var set=function(r){return D.mine[r.comp]||{sg:0,savg:null,stop4:null,r7:0}};
+  var key=function(r){return rk==='avg'?-(r.cavg==null?9:r.cavg):(r.cwin==null?-1:r.cwin)};
+  var ks=rows.filter(big).map(key).sort(function(a,b){return b-a});
+  var cut=ks.length?ks[Math.max(0,Math.ceil(ks.length/3)-1)]:Infinity;
+  var prio=function(r){if(!big(r)||key(r)<cut)return 0;var m=set(r);return m.sg<=2?1:(m.r7===0?2:3)};
+  var mg=function(r){return you==='set'?set(r).sg:r.mg};
+  if(sh==='few')rows=rows.filter(function(r){return mg(r)<=2});
+  if(sh==='badged')rows=rows.filter(function(r){return prio(r)>0});
   rows.sort(function(a,b){
     var d=big(b)-big(a);if(d)return d;
-    if(rk==='avg'){d=(a.cavg==null?9:a.cavg)-(b.cavg==null?9:b.cavg);if(d)return d;}
-    d=(b.cwin==null?-1:b.cwin)-(a.cwin==null?-1:a.cwin);if(d)return d;
+    d=(prio(a)||9)-(prio(b)||9);if(d)return d;
+    d=key(b)-key(a);if(d)return d;
     return b.cg-a.cg;});
   var tb=document.getElementById('rows');tb.textContent='';
   if(!rows.length){var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=9;td.className='empty';
     td.textContent=w==='first 72h'?'No climber games in the first 72 h of this patch yet.':'No games for this window yet.';tr.appendChild(td);tb.appendChild(tr);return;}
   rows.forEach(function(r){
-    var tr=document.createElement('tr');var tryIt=big(r)&&r.mg<=2&&(r.cwin||0)>=cut;
-    tr.className=(big(r)?'':'thin')+(tryIt?' try':'');
+    var tr=document.createElement('tr'),p=prio(r);
+    tr.className=(big(r)?'':'thin')+(p===1?' try':'');
     var c=function(t,cls){var td=document.createElement('td');td.textContent=t;if(cls)td.className=cls;tr.appendChild(td);return td};
-    var first=c(r.comp);if(tryIt){var s=document.createElement('span');s.className='badge';s.textContent='try';first.appendChild(s);}
+    var first=c(r.comp);if(p){var s=document.createElement('span');s.className='badge '+BADGE[p][1];s.textContent=BADGE[p][0];first.appendChild(s);}
     c(r.cg+' ('+r.cp+' players)');c(f1(r.cwin));c(f2(r.cavg));c(f1(r.ctop4));
-    c(r.lines==='main 100%'?'':r.lines,'lines');c(String(r.mg));c(r.mg?f1(r.mavg):'\\u2014');c(r.mg?f1(r.mtop4):'\\u2014');
+    c(r.lines==='main 100%'?'':r.lines,'lines');
+    if(you==='set'){var m=set(r);c(String(m.sg));c(m.sg?f2(m.savg):'\u2014');c(m.sg?f1(m.stop4):'\u2014');}
+    else{c(String(r.mg));c(r.mg?f2(r.mavg):'\u2014');c(r.mg?f1(r.mtop4):'\u2014');}
     tb.appendChild(tr);});
 }
-['win','rank','show'].forEach(function(id){document.getElementById(id).addEventListener('change',draw)});
+['win','rank','you','show'].forEach(function(id){document.getElementById(id).addEventListener('change',draw)});
 draw();
 })();
 </script>
@@ -203,14 +233,16 @@ export default {
 """
 
 
-def render_page(player: Player, rows: list[dict], patch: str, updated: str) -> str:
+def render_page(player: Player, rows: list[dict], patch: str, updated: str, mine: dict | None = None) -> str:
     title = html.escape(f"{player.label} · comps vs top climbers")
-    data = _json_for_script({"player": player.label, "patch": patch, "updated": updated, "rows": rows})
+    data = _json_for_script({"player": player.label, "patch": patch, "updated": updated, "rows": rows,
+                             "mine": mine or {}})
     return (PAGE.replace("__TITLE__", title).replace("__DISCLAIMER__", html.escape(DISCLAIMER, quote=False))
             .replace("__DATA__", data))
 
 
-def build_site(boards, players, comps, patch, start_ms, now_ms, updated, out_dir, host=DEFAULT_HOST) -> int:
+def build_site(boards, players, comps, patch, start_ms, now_ms, updated, out_dir, host=DEFAULT_HOST,
+               totals: dict | None = None, set_start_ms: int | None = None) -> int:
     """Write the whole site to out_dir. Returns the number of player pages written."""
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
@@ -221,11 +253,14 @@ def build_site(boards, players, comps, patch, start_ms, now_ms, updated, out_dir
         f.write(WORKER.replace("__HOST__", host))
     n = 0
     for p in players:
-        rows = player_rows(split_for_player(boards, p), comps, patch, start_ms, now_ms)
+        mine_boards = split_for_player(boards, p)
+        rows = player_rows(mine_boards, comps, patch, start_ms, now_ms)
+        mine = set_stats(mine_boards, (totals or {}).get(p.slug, []), comps, patch,
+                         start_ms if set_start_ms is None else set_start_ms, now_ms)
         folder = os.path.join(out_dir, "p", p.slug)
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
-            f.write(render_page(p, rows, patch, updated))
+            f.write(render_page(p, rows, patch, updated, mine))
         n += 1
     return n
 
@@ -254,10 +289,16 @@ def main(argv=None) -> int:
     now = int(dt.datetime.now(dt.timezone.utc).timestamp() * 1000)
     patch, start = current_major(args.patches, now)
     players = players_from_env()
-    boards = [b for b in load_boards(db.connect(args.db), players) if b["ms"] >= start]
+    from lab import lines
+    prefix = patch.split(".")[0] + "."
+    set_start = min((ms for ms, name in lines.load_majors(args.patches) if name.startswith(prefix)), default=start)
+    conn = db.connect(args.db)
+    boards = load_boards(conn, players)  # climber rows are clipped to the patch; the player's own go back to set start
+    totals = {p.slug: db.player_totals(conn, {i.lower() for i in p.riot_ids}) for p in players}
     updated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    n = build_site(boards, players, comps, patch, start, now, updated, args.out, host=args.host)
-    counted = sum(1 for b in boards if b["match"] in COUNTED)
+    n = build_site(boards, players, comps, patch, start, now, updated, args.out, host=args.host,
+                   totals=totals, set_start_ms=set_start)
+    counted = sum(1 for b in boards if b["match"] in COUNTED and b["ms"] >= start)
     logging.info("Player pages (%s): %s pages built from %s counted boards", patch, n, counted)
     return 0
 
