@@ -173,6 +173,6 @@ def test_guide_links_replace_the_single_link_and_emblems_count_in_traits():
 
 def test_page_has_english_and_portuguese_text():
     html = pages.render_page(PLAYERS[0], [], "19.2", "x")
-    for s in ('data-lang="pt"', "Seus jogos", "Aprender", "Revisitar", "Na rotação", "Percussionista Veloz",
+    for s in ('data-lang="pt"', "Seus jogos", "Aprender", "Revisitar", "Na rotação", "Percussionista Veloz", "Disparador Elusivo", "Guarda-Costas",
               "são elas que carregam os itens", "Your games", "In rotation"):
         assert s in html

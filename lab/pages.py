@@ -250,7 +250,7 @@ var T={
   learn:'Aprender',revisit:'Revisitar',rotation:'Na rotação',empty72:'Ainda não há jogos de climbers nas primeiras 72 h deste patch.',emptyAny:'Ainda não há jogos neste período.',
   noBoard:'Sem tabuleiro cadastrado para esta comp.',star:'★ = as unidades mais importantes da comp: são elas que carregam os itens.',traits:'Sinergias destas unidades: ',traitsEmblem:'Sinergias com o emblema: ',
   emblem:function(t){return 'Emblema de '+t},listed:'Listada por ',guide:'Guia: ',guides:'Guias: '}};
-var PT_TRAITS={'Hyperpop':'Hiperpop','Beach Pop':'Pop Praiana','Swiftstriker':'Percussionista Veloz','Choreographer':'Coreógrafo','Classical':'Música Clássica','Manager':'Empresário','Slayer':'Dizimador','Juggernaut':'Colosso','Encore':'Bis','Arcanist':'Arcanista'};
+var PT_TRAITS={'Hyperpop':'Hiperpop','Beach Pop':'Pop Praiana','Swiftstriker':'Percussionista Veloz','Choreographer':'Coreógrafo','Classical':'Música Clássica','Manager':'Empresário','Slayer':'Dizimador','Juggernaut':'Colosso','Encore':'Bis','Arcanist':'Arcanista','Bodyguard':'Guarda-Costas','Frontman':'Líder de Banda','Mystical Instrument':'Instrumentos Místicos','Prodigy':'Prodígio','Renegade':'Renegado','Superstar':'Superestrela','Trickshot':'Disparador Elusivo'};
 var PT_TYPES={'1-cost reroll':'Reroll de custo 1','2-cost reroll':'Reroll de custo 2','3-cost reroll':'Reroll de custo 3'};
 var PT_LINES={'main':'principal','high cap':'força máxima','max cap':'teto máximo'};
 var L='en';
