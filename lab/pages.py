@@ -252,7 +252,7 @@ var T={
   emblem:function(t){return 'Emblema de '+t},listed:'Listada por ',guide:'Guia: ',guides:'Guias: '}};
 var PT_TRAITS={'Hyperpop':'Hiperpop','Beach Pop':'Pop Praiana','Swiftstriker':'Percussionista Veloz','Choreographer':'Coreógrafo','Classical':'Música Clássica','Manager':'Empresário','Slayer':'Dizimador','Juggernaut':'Colosso','Encore':'Bis','Arcanist':'Arcanista','Bodyguard':'Guarda-Costas','Frontman':'Líder de Banda','Mystical Instrument':'Instrumentos Místicos','Prodigy':'Prodígio','Renegade':'Renegado','Superstar':'Superestrela','Trickshot':'Disparador Elusivo'};
 var PT_TYPES={'1-cost reroll':'Reroll de custo 1','2-cost reroll':'Reroll de custo 2','3-cost reroll':'Reroll de custo 3'};
-var PT_LINES={'main':'principal','high cap':'força máxima','max cap':'teto máximo'};
+var PT_LINES={'main':'principal','high cap':'força máxima','max cap':'força máxima'};
 var L='en';
 try{var saved=localStorage.getItem('lab-lang');if(saved==='en'||saved==='pt')L=saved;else if((navigator.language||'').toLowerCase().indexOf('pt')===0)L='pt';}
 catch(e){if((navigator.language||'').toLowerCase().indexOf('pt')===0)L='pt';}
