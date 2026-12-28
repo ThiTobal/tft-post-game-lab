@@ -188,6 +188,10 @@ PAGE = """<!DOCTYPE html>
 @media (prefers-color-scheme: light){:root{--bg:#f6f7f9;--panel:#fff;--line:#e2e4e8;--fg:#1d2026;--muted:#646b76;--good:#1e8a4c;--warn:#a86a00;--accent:#2f5fd0}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1080px;margin:0 auto;padding:28px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lang button{all:unset;cursor:pointer;padding:3px 9px;border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.lang button:first-child{border-radius:6px 0 0 6px}.lang button:last-child{border-radius:0 6px 6px 0}
+.lang button[aria-pressed=true]{color:var(--fg);background:var(--panel);font-weight:600}.lang button:focus-visible{outline:2px solid var(--accent)}
 h1{font-size:26px;font-weight:600;margin:0}.sub{color:var(--muted);margin:6px 0 18px;max-width:62em}
 .controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:14px 0}
 label{color:var(--muted);font-size:14px}select{margin-left:6px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;font:inherit}
@@ -207,53 +211,88 @@ tr.info td{background:var(--bg);text-align:left;white-space:normal;padding:12px 
 .note{color:var(--muted);font-size:13px;margin:12px 0 0}.empty{padding:18px;color:var(--muted)}
 footer{color:var(--muted);font-size:12px;margin-top:28px;max-width:62em}
 </style></head><body><main>
-<h1>__TITLE__</h1>
-<p class="sub">Patch <b id="patch"></b> · updated <span id="updated"></span>. How the top climbers (most LP gained in Master+, BR and NA) do on each meta comp, next to your own games. Climbers average better than 4.5 on almost everything, so compare comps with each other. Rows with fewer than 20 climber games are faded and listed last.</p>
+<div class="top"><h1>__TITLE__</h1><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></div></div>
+<p class="sub"><span data-t="patch"></span> <b id="patch"></b> · <span data-t="updated"></span> <span id="updated"></span>. <span data-t="intro"></span></p>
 <div class="controls">
-<label>Window<select id="win"><option value="whole patch">Whole patch</option><option value="last 7 days">Last 7 days</option><option value="first 72h">First 72 h</option></select></label>
-<label>Rank by<select id="rank"><option value="win">Climber win rate</option><option value="avg">Climber average placement</option></select></label>
-<label>Your games<select id="you"><option value="patch">This patch</option><option value="set">Whole set</option></select></label>
-<label>Show<select id="show"><option value="all">All comps</option><option value="badged">Badged comps only</option><option value="few">Comps I've played 2 times or fewer</option></select></label>
+<label><span data-t="window"></span><select id="win"><option value="whole patch" data-t="wholePatch"></option><option value="last 7 days" data-t="last7"></option><option value="first 72h" data-t="first72"></option></select></label>
+<label><span data-t="rankBy"></span><select id="rank"><option value="win" data-t="rankWin"></option><option value="avg" data-t="rankAvg"></option></select></label>
+<label><span data-t="yourGames"></span><select id="you"><option value="patch" data-t="thisPatch"></option><option value="set" data-t="wholeSet"></option></select></label>
+<label><span data-t="show"></span><select id="show"><option value="all" data-t="showAll"></option><option value="badged" data-t="showBadged"></option><option value="few" data-t="showFew"></option></select></label>
 </div>
 <div class="wrap"><table><thead>
-<tr><th></th><th class="grp" colspan="5">Top climbers</th><th class="grp" colspan="3" id="youhead">You · this patch</th></tr>
-<tr><th>Comp</th><th>Games</th><th>Win %</th><th>Avg place</th><th>Top 4 %</th><th style="text-align:left">Lines played</th><th>Games</th><th>Avg place</th><th>Top 4 %</th></tr>
+<tr><th></th><th class="grp" colspan="5" data-t="climbers"></th><th class="grp" colspan="3" id="youhead"></th></tr>
+<tr><th data-t="comp"></th><th data-t="games"></th><th data-t="winPct"></th><th data-t="avgPlace"></th><th data-t="top4"></th><th style="text-align:left" data-t="lines"></th><th data-t="games"></th><th data-t="avgPlace"></th><th data-t="top4"></th></tr>
 </thead><tbody id="rows"></tbody></table></div>
-<p class="note">Click a comp to see its board: carries (the units that hold items) are marked ★, colours show unit cost.</p>
-<p class="note">Badges go only on comps that are doing well for climbers (20+ games and in the top third by the ranking you picked), in priority order: <span class="badge b1">Learn</span> you've played it 2 times or fewer this set · <span class="badge b2">Revisit</span> you know it (3+ games this set) but haven't played it in the last 7 days · <span class="badge b3">In rotation</span> you played it in the last 7 days. Only finished games; nothing live.</p>
+<p class="note" data-t="clickNote"></p>
+<p class="note" data-th="badgeNote"></p>
 <footer>__DISCLAIMER__</footer>
 </main>
 <script type="application/json" id="data">__DATA__</script>
 <script>
 (function(){
 var D=JSON.parse(document.getElementById('data').textContent);
-document.getElementById('patch').textContent=D.patch;
-var up=new Date(D.updated);document.getElementById('updated').textContent=isNaN(up)?D.updated:up.toLocaleString();
-var f1=function(v){return v===null||v===undefined?'\\u2014':Number(v).toFixed(1)};
-var f2=function(v){return v===null||v===undefined?'\\u2014':Number(v).toFixed(2)};
+var T={
+ en:{patch:'Patch',updated:'updated',intro:'How the top climbers (most LP gained in Master+, BR and NA) do on each meta comp, next to your own games. Climbers average better than 4.5 on almost everything, so compare comps with each other. Rows with fewer than 20 climber games are faded and listed last.',
+  window:'Window',wholePatch:'Whole patch',last7:'Last 7 days',first72:'First 72 h',rankBy:'Rank by',rankWin:'Climber win rate',rankAvg:'Climber average placement',
+  yourGames:'Your games',thisPatch:'This patch',wholeSet:'Whole set',show:'Show',showAll:'All comps',showBadged:'Badged comps only',showFew:"Comps I've played 2 times or fewer",
+  climbers:'Top climbers',youPatch:'You · this patch',youSet:'You · whole set',comp:'Comp',games:'Games',winPct:'Win %',avgPlace:'Avg place',top4:'Top 4 %',lines:'Lines played',players:'players',
+  clickNote:'Click a comp to see its board: carries (the units that hold items) are marked ★, colours show unit cost.',
+  badgeNote:'Badges go only on comps that are doing well for climbers (20+ games and in the top third by the ranking you picked), in priority order: <span class="badge b1">Learn</span> you’ve played it 2 times or fewer this set · <span class="badge b2">Revisit</span> you know it (3+ games this set) but haven’t played it in the last 7 days · <span class="badge b3">In rotation</span> you played it in the last 7 days. Only finished games; nothing live.',
+  learn:'Learn',revisit:'Revisit',rotation:'In rotation',empty72:'No climber games in the first 72 h of this patch yet.',emptyAny:'No games for this window yet.',
+  noBoard:'No board on file for this comp.',star:'★ = the most important units of this comp: they hold the items.',traits:'Traits from these units: ',traitsEmblem:'Traits with the emblem: ',
+  emblem:function(t){return t+' emblem'},listed:'Listed by ',guide:'Guide: ',guides:'Guides: '},
+ pt:{patch:'Patch',updated:'atualizado em',intro:'Como os top climbers (quem mais ganhou PDL no Mestre+, BR e NA) se saem em cada comp do meta, ao lado dos seus jogos. Os climbers têm média melhor que 4,5 em quase tudo, então compare as comps entre si. Linhas com menos de 20 jogos de climbers ficam apagadas e vão para o fim.',
+  window:'Período',wholePatch:'Patch inteiro',last7:'Últimos 7 dias',first72:'Primeiras 72 h',rankBy:'Ordenar por',rankWin:'Taxa de vitória dos climbers',rankAvg:'Colocação média dos climbers',
+  yourGames:'Seus jogos',thisPatch:'Este patch',wholeSet:'Set inteiro',show:'Mostrar',showAll:'Todas as comps',showBadged:'Só comps com selo',showFew:'Comps que joguei 2 vezes ou menos',
+  climbers:'Top climbers',youPatch:'Você · este patch',youSet:'Você · set inteiro',comp:'Comp',games:'Jogos',winPct:'% vitória',avgPlace:'Colocação média',top4:'% top 4',lines:'Linhas jogadas',players:'jogadores',
+  clickNote:'Clique numa comp para ver o tabuleiro: os carregadores (as unidades com itens) têm ★, e as cores mostram o custo da unidade.',
+  badgeNote:'Os selos só aparecem em comps que estão indo bem para os climbers (20+ jogos e no terço de cima pela ordem que você escolheu), por prioridade: <span class="badge b1">Aprender</span> você jogou 2 vezes ou menos neste set · <span class="badge b2">Revisitar</span> você conhece (3+ jogos neste set), mas não jogou nos últimos 7 dias · <span class="badge b3">Na rotação</span> você jogou nos últimos 7 dias. Só jogos terminados; nada ao vivo.',
+  learn:'Aprender',revisit:'Revisitar',rotation:'Na rotação',empty72:'Ainda não há jogos de climbers nas primeiras 72 h deste patch.',emptyAny:'Ainda não há jogos neste período.',
+  noBoard:'Sem tabuleiro cadastrado para esta comp.',star:'★ = as unidades mais importantes da comp: são elas que carregam os itens.',traits:'Sinergias destas unidades: ',traitsEmblem:'Sinergias com o emblema: ',
+  emblem:function(t){return 'Emblema de '+t},listed:'Listada por ',guide:'Guia: ',guides:'Guias: '}};
+var PT_TRAITS={'Hyperpop':'Hiperpop','Beach Pop':'Pop Praiana','Swiftstriker':'Percussionista Veloz','Choreographer':'Coreógrafo','Classical':'Música Clássica','Manager':'Empresário','Slayer':'Dizimador','Juggernaut':'Colosso','Encore':'Bis','Arcanist':'Arcanista'};
+var PT_TYPES={'1-cost reroll':'Reroll de 1 de custo','2-cost reroll':'Reroll de 2 de custo','3-cost reroll':'Reroll de 3 de custo'};
+var PT_LINES={'main':'principal','high cap':'teto alto','max cap':'teto máximo'};
+var L='en';
+try{var saved=localStorage.getItem('lab-lang');if(saved==='en'||saved==='pt')L=saved;else if((navigator.language||'').toLowerCase().indexOf('pt')===0)L='pt';}
+catch(e){if((navigator.language||'').toLowerCase().indexOf('pt')===0)L='pt';}
+var t=function(k){return T[L][k]};
+var tr8=function(x){return L==='pt'&&PT_TRAITS[x]||x};
+var num=function(s){return L==='pt'?s.replace('.',','):s};
+var f1=function(v){return v===null||v===undefined?'—':num(Number(v).toFixed(1))};
+var f2=function(v){return v===null||v===undefined?'—':num(Number(v).toFixed(2))};
+var lines=function(s){if(L!=='pt'||!s)return s;Object.keys(PT_LINES).forEach(function(k){s=s.split(k+' ').join(PT_LINES[k]+' ')});return s};
+function texts(){
+  document.documentElement.lang=L==='pt'?'pt-BR':'en';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(el){el.textContent=t(el.getAttribute('data-t'))});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-th]'),function(el){el.innerHTML=t(el.getAttribute('data-th'))});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===L?'true':'false')});
+  document.getElementById('patch').textContent=D.patch;
+  var up=new Date(D.updated);document.getElementById('updated').textContent=isNaN(up)?D.updated:up.toLocaleString(L==='pt'?'pt-BR':undefined);
+}
 var OPEN={};
 function infoRow(name){
   var I=D.info[name],tr=document.createElement('tr'),td=document.createElement('td');tr.className='info';td.colSpan=9;tr.appendChild(td);
-  var line=function(t){var p=document.createElement('p');p.className='meta';p.textContent=t;td.appendChild(p);return p};
-  if(!I){line('No board on file for this comp.');return tr;}
-  if(I.type)line(I.type);
+  var line=function(s){var p=document.createElement('p');p.className='meta';p.textContent=s;td.appendChild(p);return p};
+  if(!I){line(t('noBoard'));return tr;}
+  if(I.type)line(L==='pt'&&PT_TYPES[I.type]||I.type);
   var ch=document.createElement('div');ch.className='chips';
-  I.units.forEach(function(u){var s=document.createElement('span');s.className='chip c'+u.c+(u.k?' k':'');s.textContent=(u.k?'\u2605 ':'')+u.n;ch.appendChild(s)});
-  I.emblems.forEach(function(e){var s=document.createElement('span');s.className='chip';s.textContent=e+' emblem';ch.appendChild(s)});
+  I.units.forEach(function(u){var s=document.createElement('span');s.className='chip c'+u.c+(u.k?' k':'');s.textContent=(u.k?'★ ':'')+u.n;ch.appendChild(s)});
+  I.emblems.forEach(function(e){var s=document.createElement('span');s.className='chip';s.textContent=t('emblem')(tr8(e));ch.appendChild(s)});
   td.appendChild(ch);
-  if(I.units.some(function(u){return u.k}))line('\\u2605 = the most important units of this comp: they hold the items.');
-  if(I.traits.length)line((I.emblems.length?'Traits with the emblem: ':'Traits from these units: ')+I.traits.map(function(t){return t[0]+' '+t[1]}).join(' \\u00b7 '));
-  if(I.sites.length)line('Listed by '+I.sites.join(', '));
-  var gs=I.guides.filter(function(g){return /^https:\\/\\//.test(g.url)});
-  if(gs.length){var p=line(gs.length>1?'Guides: ':'Guide: ');gs.forEach(function(g,i){if(i)p.appendChild(document.createTextNode(' \\u00b7 '));
-    var a=document.createElement('a');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=g.site+' \\u2197';p.appendChild(a);});}
+  if(I.units.some(function(u){return u.k}))line(t('star'));
+  if(I.traits.length)line((I.emblems.length?t('traitsEmblem'):t('traits'))+I.traits.map(function(x){return x[0]+' '+tr8(x[1])}).join(' · '));
+  if(I.sites.length)line(t('listed')+I.sites.join(', '));
+  var gs=I.guides.filter(function(g){return g.url.indexOf('https://')===0});
+  if(gs.length){var p=line(gs.length>1?t('guides'):t('guide'));gs.forEach(function(g,i){if(i)p.appendChild(document.createTextNode(' · '));
+    var a=document.createElement('a');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=g.site+' ↗';p.appendChild(a);});}
   return tr;
 }
-var BADGE=[null,['Learn','b1'],['Revisit','b2'],['In rotation','b3']];
+var BADGE=[null,['learn','b1'],['revisit','b2'],['rotation','b3']];
 function draw(){
   var w=document.getElementById('win').value,rk=document.getElementById('rank').value,sh=document.getElementById('show').value,
       you=document.getElementById('you').value;
-  document.getElementById('youhead').textContent=you==='set'?'You \u00b7 whole set':'You \u00b7 this patch';
+  document.getElementById('youhead').textContent=you==='set'?t('youSet'):t('youPatch');
   var rows=D.rows.filter(function(r){return r.window===w&&r.cg>0});
   var big=function(r){return r.cg>=20?1:0};
   var set=function(r){return D.mine[r.comp]||{sg:0,savg:null,stop4:null,r7:0}};
@@ -271,23 +310,25 @@ function draw(){
     return b.cg-a.cg;});
   var tb=document.getElementById('rows');tb.textContent='';
   if(!rows.length){var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=9;td.className='empty';
-    td.textContent=w==='first 72h'?'No climber games in the first 72 h of this patch yet.':'No games for this window yet.';tr.appendChild(td);tb.appendChild(tr);return;}
+    td.textContent=w==='first 72h'?t('empty72'):t('emptyAny');tr.appendChild(td);tb.appendChild(tr);return;}
   rows.forEach(function(r){
     var tr=document.createElement('tr'),p=prio(r);
     tr.className=(big(r)?'':'thin')+(p===1?' try':'');
-    var c=function(t,cls){var td=document.createElement('td');td.textContent=t;if(cls)td.className=cls;tr.appendChild(td);return td};
+    var c=function(s,cls){var td=document.createElement('td');td.textContent=s;if(cls)td.className=cls;tr.appendChild(td);return td};
     var first=c('');var bt=document.createElement('button');bt.className='comp';bt.type='button';bt.textContent=r.comp;
     bt.setAttribute('aria-expanded',OPEN[r.comp]?'true':'false');
     bt.addEventListener('click',function(){OPEN[r.comp]=!OPEN[r.comp];draw();});first.appendChild(bt);
-    if(p){var s=document.createElement('span');s.className='badge '+BADGE[p][1];s.textContent=BADGE[p][0];first.appendChild(s);}
-    c(r.cg+' ('+r.cp+' players)');c(f1(r.cwin));c(f2(r.cavg));c(f1(r.ctop4));
-    c(r.lines==='main 100%'?'':r.lines,'lines');
-    if(you==='set'){var m=set(r);c(String(m.sg));c(m.sg?f2(m.savg):'\u2014');c(m.sg?f1(m.stop4):'\u2014');}
-    else{c(String(r.mg));c(r.mg?f2(r.mavg):'\u2014');c(r.mg?f1(r.mtop4):'\u2014');}
+    if(p){var s=document.createElement('span');s.className='badge '+BADGE[p][1];s.textContent=t(BADGE[p][0]);first.appendChild(s);}
+    c(r.cg+' ('+r.cp+' '+t('players')+')');c(f1(r.cwin));c(f2(r.cavg));c(f1(r.ctop4));
+    c(r.lines==='main 100%'?'':lines(r.lines),'lines');
+    if(you==='set'){var m=set(r);c(String(m.sg));c(m.sg?f2(m.savg):'—');c(m.sg?f1(m.stop4):'—');}
+    else{c(String(r.mg));c(r.mg?f2(r.mavg):'—');c(r.mg?f1(r.mtop4):'—');}
     tb.appendChild(tr);if(OPEN[r.comp])tb.appendChild(infoRow(r.comp));});
 }
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){
+  L=b.getAttribute('data-lang');try{localStorage.setItem('lab-lang',L)}catch(e){}texts();draw();})});
 ['win','rank','you','show'].forEach(function(id){document.getElementById(id).addEventListener('change',draw)});
-draw();
+texts();draw();
 })();
 </script>
 </body></html>
