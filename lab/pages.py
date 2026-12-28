@@ -198,8 +198,8 @@ label{color:var(--muted);font-size:14px}select{margin-left:6px;background:var(--
 .wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th{font-size:12px;color:var(--muted);font-weight:600}th.grp{text-align:center;border-bottom:none;padding-bottom:0}
-td:first-child,th:first-child{text-align:left}td.lines{color:var(--muted);font-size:13px;text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600;white-space:normal;vertical-align:bottom}th.grp{text-align:center;border-bottom:none;padding-bottom:0}
+td:first-child,th:first-child{text-align:left}td.lines{color:var(--muted);font-size:13px;text-align:left;white-space:normal;min-width:8em;max-width:13em}td.cg{white-space:normal}.pl{display:block;color:var(--muted);font-size:12px}
 tr.thin td{color:var(--muted)}tr.try td:first-child{font-weight:600}
 .badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:9px;font-size:11px;border:1px solid currentColor}
 button.comp{all:unset;cursor:pointer;border-bottom:1px dotted var(--muted)}button.comp:focus-visible{outline:2px solid var(--accent)}
@@ -244,7 +244,7 @@ var T={
  pt:{patch:'Patch',updated:'atualizado em',intro:'Como os top climbers (quem mais ganhou PDL no Mestre+, BR e NA) se saem em cada comp do meta, ao lado dos seus jogos. Os climbers têm média melhor que 4,5 em quase tudo, então compare as comps entre si. Linhas com menos de 20 jogos de climbers ficam apagadas e vão para o fim.',
   window:'Período',wholePatch:'Patch inteiro',last7:'Últimos 7 dias',first72:'Primeiras 72 h',rankBy:'Ordenar por',rankWin:'Taxa de vitória dos climbers',rankAvg:'Colocação média dos climbers',
   yourGames:'Seus jogos',thisPatch:'Este patch',wholeSet:'Set inteiro',show:'Mostrar',showAll:'Todas as comps',showBadged:'Só comps com selo',showFew:'Comps que joguei 2 vezes ou menos',
-  climbers:'Top climbers',youPatch:'Você · este patch',youSet:'Você · set inteiro',comp:'Comp',games:'Jogos',winPct:'% vitória',avgPlace:'Colocação média',top4:'% top 4',lines:'Variações',players:'jogadores',
+  climbers:'Top climbers',youPatch:'Você · este patch',youSet:'Você · set inteiro',comp:'Comp',games:'Jogos',winPct:'Vit. %',avgPlace:'Média',top4:'Top 4 %',lines:'Variações',players:'jogadores',
   clickNote:'Clique numa comp para ver o tabuleiro: os carries (as unidades com itens) têm ★, e as cores mostram o custo da unidade.',
   badgeNote:'Os selos só aparecem em comps que estão indo bem para os climbers (20+ jogos e no terço de cima pela ordem que você escolheu), por prioridade: <span class="badge b1">Aprender</span> você jogou 2 vezes ou menos neste set · <span class="badge b2">Revisitar</span> você conhece (3+ jogos neste set), mas não jogou nos últimos 7 dias · <span class="badge b3">Na rotação</span> você jogou nos últimos 7 dias. Só jogos terminados; nada ao vivo.',
   learn:'Aprender',revisit:'Revisitar',rotation:'Na rotação',empty72:'Ainda não há jogos de climbers nas primeiras 72 h deste patch.',emptyAny:'Ainda não há jogos neste período.',
@@ -319,7 +319,7 @@ function draw(){
     bt.setAttribute('aria-expanded',OPEN[r.comp]?'true':'false');
     bt.addEventListener('click',function(){OPEN[r.comp]=!OPEN[r.comp];draw();});first.appendChild(bt);
     if(p){var s=document.createElement('span');s.className='badge '+BADGE[p][1];s.textContent=t(BADGE[p][0]);first.appendChild(s);}
-    c(r.cg+' ('+r.cp+' '+t('players')+')');c(f1(r.cwin));c(f2(r.cavg));c(f1(r.ctop4));
+    var g=c(String(r.cg),'cg'),pl=document.createElement('span');pl.className='pl';pl.textContent=r.cp+' '+t('players');g.appendChild(pl);c(f1(r.cwin));c(f2(r.cavg));c(f1(r.ctop4));
     c(r.lines==='main 100%'?'':lines(r.lines),'lines');
     if(you==='set'){var m=set(r);c(String(m.sg));c(m.sg?f2(m.savg):'—');c(m.sg?f1(m.stop4):'—');}
     else{c(String(r.mg));c(r.mg?f2(r.mavg):'—');c(r.mg?f1(r.mtop4):'—');}
