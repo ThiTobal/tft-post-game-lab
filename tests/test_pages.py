@@ -173,6 +173,22 @@ def test_guide_links_replace_the_single_link_and_emblems_count_in_traits():
 
 def test_page_has_english_and_portuguese_text():
     html = pages.render_page(PLAYERS[0], [], "19.2", "x")
-    for s in ('data-lang="pt"', "Seus jogos", "Aprender", "Revisitar", "Na rotação", "Percussionista Veloz", "Disparador Elusivo", "Guarda-Costas",
-              "são elas que carregam os itens", "Your games", "In rotation"):
+    for s in ('data-lang="pt"', "Jogos de", "Aprender", "Revisitar", "Na rotação", "Percussionista Veloz", "Disparador Elusivo", "Guarda-Costas",
+              "são elas que carregam os itens", "Games from", "In rotation"):
         assert s in html
+
+
+def test_page_windows_are_entire_patch_5_days_3_days_and_24h():
+    w = pages.page_windows(START, NOW)
+    assert list(w) == ["whole patch", "last 5 days", "last 3 days", "last 24h"]
+    assert w["last 24h"] == (NOW - 24 * H, NOW) and w["whole patch"] == (START, NOW)
+    rows = pages.player_rows([board("climber", 5, 1)], COMPS, "19.2", START, NOW)
+    assert {r["window"] for r in rows} <= set(w)
+
+
+def test_page_has_grouped_filters_top4_ranking_help_and_theme_toggle():
+    html = pages.render_page(PLAYERS[0], [], "19.2", "x")
+    for s in ('value="top4"', 'id="theme"', 'class="help"', "climberFilters", "yourFilters", 'value="last 24h"',
+              "lab-theme", "Como ler esta página"):
+        assert s in html
+    assert 'value="first 72h"' not in html

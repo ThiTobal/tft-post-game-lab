@@ -85,10 +85,12 @@ def _variants(boards: list[dict]) -> str:
     return " · ".join(f"{label} {round(100 * n / len(boards))}%" for label, n in order)
 
 
-def compute_rows(boards: list[dict], comps: dict, patch: str, start_ms: int, now_ms: int) -> list[dict]:
-    """One row per comp x window that has at least one counted game (climbers or Tobsss)."""
+def compute_rows(boards: list[dict], comps: dict, patch: str, start_ms: int, now_ms: int,
+                 wins: dict | None = None) -> list[dict]:
+    """One row per comp x window that has at least one counted game (climbers or Tobsss).
+    `wins` = {name: (lo, hi)}; the Notion Comp stats windows by default."""
     rows = []
-    for window, (lo, hi) in windows(start_ms, now_ms).items():
+    for window, (lo, hi) in (wins or windows(start_ms, now_ms)).items():
         lo = max(lo, start_ms)  # never reach into the previous patch
         inside = [x for x in boards if lo <= x["ms"] < hi + 1 and x["match"] in COUNTED and x["comp"] in comps]
         for comp_id in sorted({x["comp"] for x in inside}):
