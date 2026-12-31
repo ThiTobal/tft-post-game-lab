@@ -85,7 +85,9 @@ jobs:
         continue-on-error: true
         env:
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY_REVIEW }}
-        run: python -m lab.climbers --db lab.db --climbers climbers.json --players players.toml --units units.json --patches patches.toml
+          # Repository variable, e.g. BR1,NA1,EUW1,EUN1,KR,JP1. Empty = BR1 + NA1 (+ KR, EUW1 in a patch's first 72 h).
+          CLIMBER_REGIONS: ${{ vars.CLIMBER_REGIONS }}
+        run: python -m lab.climbers --db lab.db --climbers climbers.json --players players.toml --units units.json --patches patches.toml ${CLIMBER_REGIONS:+--regions "$CLIMBER_REGIONS"}
       - name: Match comps against the accepted Notion catalog (never fails the ingest)
         id: match_comps
         continue-on-error: true

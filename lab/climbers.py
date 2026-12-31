@@ -33,6 +33,7 @@ PATCH_REGIONS = ["KR", "EUW1"]      # added during the first PATCH_HOURS of a ma
 PATCH_HOURS = 72
 MAX_AGE_DAYS = 4                    # older climbers.json = the list is stale; follow nobody
 DEFAULT_BUDGET = 600                # Riot requests per run (~13 min at 95 per 2 min)
+BUDGET_PER_CLIMBER = 12             # more climbers get a bigger budget (150 climbers -> 1800, ~38 min)
 
 
 class BudgetHit(Exception):
@@ -196,7 +197,8 @@ def main(argv=None) -> int:
     ap.add_argument("--days", type=int, default=3)
     ap.add_argument("--top", type=int, default=25)
     ap.add_argument("--regions", default="", help="comma-separated, e.g. BR1,NA1 (default: by patch window)")
-    ap.add_argument("--max-requests", type=int, default=DEFAULT_BUDGET)
+    ap.add_argument("--max-requests", type=int, default=None,
+                    help="default: 600, or 12 per climber when more are followed (150 climbers -> 1800)")
     args = ap.parse_args(argv)
     key = os.environ.get("RIOT_API_KEY")
     if not key:
@@ -215,6 +217,8 @@ def main(argv=None) -> int:
     if not players:
         _summary("Climbers: none followed (no fresh climbers.json).")
         return 0
+    if args.max_requests is None:
+        args.max_requests = max(DEFAULT_BUDGET, BUDGET_PER_CLIMBER * len(players))
     units = carry_mod.load_units(args.units) if os.path.exists(args.units) else {}
     traits = carry_mod.load_traits(args.units) if os.path.exists(args.units) else None
     conn = db.connect(args.db)

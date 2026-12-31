@@ -192,3 +192,21 @@ def test_page_has_grouped_filters_top4_ranking_help_and_theme_toggle():
               "lab-theme", "Como ler esta página"):
         assert s in html
     assert 'value="first 72h"' not in html
+
+
+def test_rows_carry_a_per_server_breakdown_that_adds_up_to_the_totals():
+    b = [dict(board("climber", 5, 1, puuid="a"), platform="br1"), dict(board("climber", 6, 5, puuid="b"), platform="na1"),
+         dict(board("climber", 7, 3, puuid="b"), platform="na1", variant="alt")]
+    row = next(r for r in pages.player_rows(b, COMPS, "19.2", START, NOW) if r["window"] == "whole patch")
+    assert row["reg"] == {"br1": [1, 1, 1, 1, 1, {"main": 1}], "na1": [2, 1, 8, 1, 0, {"main": 1, "alt": 1}]}
+    assert (row["cg"], row["cp"]) == (3, 2)
+
+
+def test_page_has_the_server_filter():
+    html = pages.render_page(PLAYERS[0], [], "19.2", "x")
+    assert 'id="servers"' in html and "Servidores" in html and "Servers" in html
+
+
+def test_server_boxes_are_built_once_at_start_up_not_on_language_clicks():
+    html = pages.render_page(PLAYERS[0], [], "19.2", "x")
+    assert html.count("serverBoxes();") == 1 and "serverBoxes();texts();applyTheme();draw();" in html

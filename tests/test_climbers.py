@@ -193,3 +193,24 @@ def test_main_key_invalid_exits_2_and_writes_nothing(tmp_path, monkeypatch):
     assert rc == 2
     c = sqlite3.connect(str(tmp_path / "lab.db"))
     assert c.execute("SELECT COUNT(*) FROM matches").fetchone()[0] == 0
+
+
+def test_budget_grows_with_the_number_of_climbers(monkeypatch, tmp_path):
+    import json as _json
+    import lab.climbers as c
+    seen = {}
+    data = {"generated_at": "2026-12-31T00:00:00Z", "window_days": 3,
+            "regions": {r: [{"riot_id": f"P{i}#{r}", "lp_gained": 100 - i, "games": 10} for i in range(25)]
+                        for r in ("BR1", "NA1", "EUW1", "EUN1", "KR", "JP1")}}
+    (tmp_path / "climbers.json").write_text(_json.dumps(data))
+    monkeypatch.setenv("RIOT_API_KEY", "x")
+    def fake_follow(conn, players, since, key, units, traits, budget, source="climber"):
+        seen.setdefault("budgets", []).append((len(players), budget))
+        return {"players": len(players), "not_found": 0, "boards": 0, "skipped_queue": 0, "requests": 0, "budget_hit": False}
+    monkeypatch.setattr(c, "follow", fake_follow)
+    monkeypatch.setattr(c.time, "time", lambda: 1798675200.0)  # 2026-12-31
+    args = ["--db", str(tmp_path / "lab.db"), "--climbers", str(tmp_path / "climbers.json"), "--players", str(tmp_path / "none.toml"),
+            "--units", str(tmp_path / "none.json"), "--patches", str(tmp_path / "none.toml")]
+    assert c.main(args + ["--regions", "BR1,NA1"]) == 0
+    assert c.main(args + ["--regions", "BR1,NA1,EUW1,EUN1,KR,JP1"]) == 0
+    assert seen["budgets"] == [(50, 600), (150, 1800)]

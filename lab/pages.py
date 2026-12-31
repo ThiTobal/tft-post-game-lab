@@ -66,12 +66,13 @@ def load_boards(conn, players: list[Player]) -> list[dict]:
     """Climbers' boards plus the boards of every listed player (by Riot ID); other lobby boards are left out."""
     ids = {i.lower() for p in players for i in p.riot_ids}
     out = []
-    for puuid, riot_id, ms, place, comp, match, variant, source in conn.execute(
-            "SELECT puuid, riot_id, game_datetime, placement, comp_page_id, comp_match, comp_variant, source FROM matches"):
+    for puuid, riot_id, ms, place, comp, match, variant, source, platform in conn.execute(
+            "SELECT puuid, riot_id, game_datetime, placement, comp_page_id, comp_match, comp_variant, source, platform"
+            " FROM matches"):
         if source != "climber" and (riot_id or "").lower() not in ids:
             continue
         out.append({"climber": source == "climber", "ms": ms, "placement": place, "comp": comp, "match": match,
-                    "variant": variant, "puuid": puuid, "riot_id": riot_id or ""})
+                    "variant": variant, "puuid": puuid, "riot_id": riot_id or "", "platform": (platform or "").lower()})
     return out
 
 
@@ -100,12 +101,29 @@ def page_windows(start_ms: int, now_ms: int) -> dict:
 def player_rows(boards: list[dict], comps: dict, patch: str, start_ms: int, now_ms: int) -> list[dict]:
     """Compact rows for the page: comp name and aggregates only."""
     out = []
-    for r in compute_rows(boards, comps, patch, start_ms, now_ms, page_windows(start_ms, now_ms)):
+    wins = page_windows(start_ms, now_ms)
+    for r in compute_rows(boards, comps, patch, start_ms, now_ms, wins):
+        lo, hi = wins[r["window"]]
+        lo = max(lo, start_ms)
         out.append({"comp": r["name"].split(" · ")[0], "window": r["window"], "cg": r["climber_games"],
                     "cp": r["climber_players"], "cavg": r["climber_avg"], "ctop4": r["climber_top4"],
                     "cwin": r["climber_win"], "lines": r["climber_variants"], "mg": r["my_games"],
-                    "mavg": r["my_avg"], "mtop4": r["my_top4"], "mwin": r["my_win"]})
+                    "mavg": r["my_avg"], "mtop4": r["my_top4"], "mwin": r["my_win"],
+                    "reg": _by_server(boards, r["comp"], lo, hi)})
     return out
+
+
+def _by_server(boards: list[dict], comp: str, lo: int, hi: int) -> dict:
+    """Climber sums per server for one comp and window: [games, players, placement sum, top 4s, wins, variants]."""
+    acc = {}
+    for b in boards:
+        if b.get("group") != "climber" or b["comp"] != comp or b["match"] not in COUNTED or not lo <= b["ms"] < hi + 1:
+            continue
+        a = acc.setdefault(b.get("platform") or "other", [0, set(), 0, 0, 0, {}])
+        a[0] += 1; a[1].add(b["puuid"]); a[2] += b["placement"]; a[3] += b["placement"] <= 4; a[4] += b["placement"] == 1
+        v = b.get("variant") or "main"
+        a[5][v] = a[5].get(v, 0) + 1
+    return {k: [a[0], len(a[1]), a[2], a[3], a[4], a[5]] for k, a in sorted(acc.items())}
 
 
 def set_stats(my_boards: list[dict], totals: list[tuple], comps: dict, patch: str, set_start_ms: int,
@@ -207,6 +225,10 @@ PAGE = """<!DOCTYPE html>
 .help{margin:4px 0 0}.help summary{cursor:pointer;color:var(--accent);font-size:14px;width:max-content}
 .helpbody{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 16px;margin-top:8px;font-size:14px;color:var(--muted);max-width:62em}
 .warn{color:var(--warn);font-size:13px;margin:0 0 10px}
+.servers{border:0;margin:0;padding:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.servers legend{float:left;margin-right:4px;padding:0}
+.servers label{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--fg);font-size:13px}
+.servers input{accent-color:var(--accent);margin:0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1080px;margin:0 auto;padding:28px 18px 40px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -239,6 +261,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;max-width:62em}
 <section class="filters" aria-label="Filters">
 <div class="fgroup"><h2 data-t="climberFilters"></h2><div class="controls">
 <label><span data-t="window"></span><select id="win"><option value="whole patch" data-t="wholePatch"></option><option value="last 5 days" data-t="last5"></option><option value="last 3 days" data-t="last3"></option><option value="last 24h" data-t="last24"></option></select></label>
+<fieldset class="servers" id="servers"><legend data-t="servers"></legend></fieldset>
 <label><span data-t="rankBy"></span><select id="rank"><option value="win" data-t="rankWin"></option><option value="top4" data-t="rankTop4"></option><option value="avg" data-t="rankAvg"></option></select></label>
 </div></div>
 <div class="fgroup"><h2 data-t="yourFilters"></h2><div class="controls">
@@ -258,8 +281,8 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;max-width:62em}
 (function(){
 var D=JSON.parse(document.getElementById('data').textContent);
 var T={
- en:{patch:'Patch',updated:'updated',intro:'How the top climbers (most LP gained in Master+, BR and NA) do on each meta comp, next to your own games. Climbers average better than 4.5 on almost everything, so compare comps with each other. Rows with fewer than 20 climber games are faded and listed last.',
-  window:'Window of data',wholePatch:'Entire patch',last5:'Last 5 days',last3:'Last 3 days',last24:'Last 24 h',rankBy:'Rank by',rankWin:'Climber win rate',rankTop4:'Climber top 4 rate',rankAvg:'Climber average placement',climberFilters:'Top climbers',yourFilters:'Your games',howTo:'How to read this page',windowNote:'Windows count climber games from the start of the patch (Entire patch) or from the last 5 days, 3 days or 24 hours. Your own columns follow "Games from".',smallSample:'Last 24 h has few climber games: most comps fall under 20 games and are faded. Read it as a hint, not a trend.',lightMode:'☀ Light',darkMode:'☾ Dark',
+ en:{patch:'Patch',updated:'updated',intro:'How the top climbers (the 25 who gained the most LP in Master+ over the last 3 days, per server) do on each meta comp, next to your own games. Climbers average better than 4.5 on almost everything, so compare comps with each other. Rows with fewer than 20 climber games are faded and listed last.',
+  window:'Window of data',wholePatch:'Entire patch',last5:'Last 5 days',last3:'Last 3 days',last24:'Last 24 h',rankBy:'Rank by',rankWin:'Climber win rate',rankTop4:'Climber top 4 rate',rankAvg:'Climber average placement',climberFilters:'Top climbers',yourFilters:'Your games',servers:'Servers',howTo:'How to read this page',windowNote:'Windows count climber games from the start of the patch (Entire patch) or from the last 5 days, 3 days or 24 hours. Your own columns follow "Games from".',smallSample:'Last 24 h has few climber games: most comps fall under 20 games and are faded. Read it as a hint, not a trend.',lightMode:'☀ Light',darkMode:'☾ Dark',
   yourGames:'Games from',thisPatch:'This patch',wholeSet:'Whole set',show:'Show',showAll:'All comps',showBadged:'Badged comps only',showFew:"Comps I've played 2 times or fewer",
   climbers:'Top climbers',youPatch:'You · this patch',youSet:'You · whole set',comp:'Comp',games:'Games',winPct:'Win %',avgPlace:'Avg place',top4:'Top 4 %',lines:'Lines played',players:'players',
   clickNote:'Click a comp to see its board: carries (the units that hold items) are marked ★, colours show unit cost.',
@@ -267,8 +290,8 @@ var T={
   learn:'Learn',revisit:'Revisit',rotation:'In rotation',empty72:'No climber games in this window yet.',emptyAny:'No games for this window yet.',
   noBoard:'No board on file for this comp.',star:'★ = the most important units of this comp: they hold the items.',traits:'Traits from these units: ',traitsEmblem:'Traits with the emblem: ',
   emblem:function(t){return t+' emblem'},listed:'Listed by ',guide:'Guide: ',guides:'Guides: '},
- pt:{patch:'Patch',updated:'atualizado em',intro:'Como os top climbers (quem mais ganhou PDL no Mestre+, BR e NA) se saem em cada comp do meta, ao lado dos seus jogos. Os climbers têm média melhor que 4,5 em quase tudo, então compare as comps entre si. Linhas com menos de 20 jogos de climbers ficam apagadas e vão para o fim.',
-  window:'Janela de dados',wholePatch:'Patch inteiro',last5:'Últimos 5 dias',last3:'Últimos 3 dias',last24:'Últimas 24 h',rankBy:'Ordenar por',rankWin:'Taxa de vitória dos climbers',rankTop4:'Taxa de top 4 dos climbers',rankAvg:'Colocação média dos climbers',climberFilters:'Top climbers',yourFilters:'Seus jogos',howTo:'Como ler esta página',windowNote:'As janelas contam os jogos dos climbers desde o início do patch (Patch inteiro) ou dos últimos 5 dias, 3 dias ou 24 horas. Suas colunas seguem o filtro "Jogos de".',smallSample:'Últimas 24 h têm poucos jogos de climbers: a maioria das comps fica abaixo de 20 jogos e aparece apagada. Leia como um sinal, não como tendência.',lightMode:'☀ Claro',darkMode:'☾ Escuro',
+ pt:{patch:'Patch',updated:'atualizado em',intro:'Como os top climbers (os 25 que mais ganharam PDL no Mestre+ nos últimos 3 dias, por servidor) se saem em cada comp do meta, ao lado dos seus jogos. Os climbers têm média melhor que 4,5 em quase tudo, então compare as comps entre si. Linhas com menos de 20 jogos de climbers ficam apagadas e vão para o fim.',
+  window:'Janela de dados',wholePatch:'Patch inteiro',last5:'Últimos 5 dias',last3:'Últimos 3 dias',last24:'Últimas 24 h',rankBy:'Ordenar por',rankWin:'Taxa de vitória dos climbers',rankTop4:'Taxa de top 4 dos climbers',rankAvg:'Colocação média dos climbers',climberFilters:'Top climbers',yourFilters:'Seus jogos',servers:'Servidores',howTo:'Como ler esta página',windowNote:'As janelas contam os jogos dos climbers desde o início do patch (Patch inteiro) ou dos últimos 5 dias, 3 dias ou 24 horas. Suas colunas seguem o filtro "Jogos de".',smallSample:'Últimas 24 h têm poucos jogos de climbers: a maioria das comps fica abaixo de 20 jogos e aparece apagada. Leia como um sinal, não como tendência.',lightMode:'☀ Claro',darkMode:'☾ Escuro',
   yourGames:'Jogos de',thisPatch:'Este patch',wholeSet:'Set inteiro',show:'Mostrar',showAll:'Todas as comps',showBadged:'Só comps com selo',showFew:'Comps que joguei 2 vezes ou menos',
   climbers:'Top climbers',youPatch:'Você · este patch',youSet:'Você · set inteiro',comp:'Comp',games:'Jogos',winPct:'Win %',avgPlace:'Média',top4:'Top 4 %',lines:'Variações',players:'jogadores',
   clickNote:'Clique numa comp para ver o tabuleiro: os carries (as unidades com itens) têm ★, e as cores mostram o custo da unidade.',
@@ -319,13 +342,33 @@ function infoRow(name){
     var a=document.createElement('a');a.href=g.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=g.site+' ↗';p.appendChild(a);});}
   return tr;
 }
+var REG_NAMES={br1:'BR',na1:'NA',euw1:'EUW',eun1:'EUNE',kr:'KR',jp1:'JP',other:'?'};
+var REG_ORDER=['br1','na1','euw1','eun1','kr','jp1','other'];
+var ALL_REGS=REG_ORDER.filter(function(k){return D.rows.some(function(r){return r.reg&&r.reg[k]})});
+var SEL={};ALL_REGS.forEach(function(k){SEL[k]=true});
+function agg(r){
+  if(!r.reg)return r;
+  var g=0,p=0,ps=0,t4=0,wn=0,v={};
+  ALL_REGS.forEach(function(k){var x=r.reg[k];if(!x||!SEL[k])return;g+=x[0];p+=x[1];ps+=x[2];t4+=x[3];wn+=x[4];
+    Object.keys(x[5]).forEach(function(l){v[l]=(v[l]||0)+x[5][l]})});
+  var o={};Object.keys(r).forEach(function(k){o[k]=r[k]});
+  o.cg=g;o.cp=p;o.cavg=g?Math.round(100*ps/g)/100:null;o.ctop4=g?Math.round(1000*t4/g)/10:null;o.cwin=g?Math.round(1000*wn/g)/10:null;
+  o.lines=Object.keys(v).sort(function(a,b){return v[b]-v[a]||(a<b?-1:1)}).map(function(l){return l+' '+Math.round(100*v[l]/g)+'%'}).join(' · ');
+  return o;
+}
+function serverBoxes(){
+  var fs=document.getElementById('servers');
+  ALL_REGS.forEach(function(k){var lb=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=true;
+    cb.addEventListener('change',function(){SEL[k]=cb.checked;draw()});lb.appendChild(cb);lb.appendChild(document.createTextNode(REG_NAMES[k]||k));fs.appendChild(lb)});
+  if(ALL_REGS.length<2)fs.hidden=true;
+}
 var BADGE=[null,['learn','b1'],['revisit','b2'],['rotation','b3']];
 function draw(){
   var w=document.getElementById('win').value,rk=document.getElementById('rank').value,sh=document.getElementById('show').value,
       you=document.getElementById('you').value;
   document.getElementById('youhead').textContent=you==='set'?t('youSet'):t('youPatch');
   document.getElementById('small').hidden=w!=='last 24h';
-  var rows=D.rows.filter(function(r){return r.window===w&&r.cg>0});
+  var rows=D.rows.filter(function(r){return r.window===w}).map(agg).filter(function(r){return r.cg>0});
   var big=function(r){return r.cg>=20?1:0};
   var set=function(r){return D.mine[r.comp]||{sg:0,savg:null,stop4:null,swin:null,r7:0}};
   var key=function(r){return rk==='avg'?-(r.cavg==null?9:r.cavg):rk==='top4'?(r.ctop4==null?-1:r.ctop4):(r.cwin==null?-1:r.cwin)};
@@ -361,7 +404,7 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b
   L=b.getAttribute('data-lang');try{localStorage.setItem('lab-lang',L)}catch(e){}texts();applyTheme();draw();})});
 document.getElementById('theme').addEventListener('click',function(){THEME=isLight()?'dark':'light';try{localStorage.setItem('lab-theme',THEME)}catch(e){}applyTheme();});
 ['win','rank','you','show'].forEach(function(id){document.getElementById(id).addEventListener('change',draw)});
-texts();applyTheme();draw();
+serverBoxes();texts();applyTheme();draw();
 })();
 </script>
 </body></html>
