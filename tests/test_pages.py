@@ -2,7 +2,7 @@
 import json
 import re
 
-from lab import pages
+from lab import lab_score, pages
 from lab.catalog import Comp
 
 H = 3_600_000
@@ -158,7 +158,7 @@ def test_page_carries_comp_info_and_the_panel():
     html = open("/tmp/site-info/p/tobsss/index.html", encoding="utf-8").read()
     assert payload(html)["info"]["Classical Jhin"]["type"] == "Fast 8"
     assert "Secret" not in html and "p-jhin" not in html and "Click a comp" in html
-    assert "the most important units of this comp" in html
+    assert "the units that hold the items" in html
 
 
 def test_guide_links_replace_the_single_link_and_emblems_count_in_traits():
@@ -174,7 +174,7 @@ def test_guide_links_replace_the_single_link_and_emblems_count_in_traits():
 def test_page_has_english_and_portuguese_text():
     html = pages.render_page(PLAYERS[0], [], "19.2", "x")
     for s in ('data-lang="pt"', "Jogos de", "Aprender", "Revisitar", "Na rotação", "Percussionista Veloz", "Disparador Elusivo", "Guarda-Costas",
-              "são elas que carregam os itens", "Games from", "In rotation"):
+              "as unidades que carregam os itens", "Recommended", "In rotation"):
         assert s in html
 
 
@@ -188,10 +188,10 @@ def test_page_windows_are_entire_patch_5_days_3_days_and_24h():
 
 def test_page_has_grouped_filters_top4_ranking_help_and_theme_toggle():
     html = pages.render_page(PLAYERS[0], [], "19.2", "x")
-    for s in ('value="top4"', 'id="theme"', 'class="help"', "climberFilters", "yourFilters", 'value="last 24h"',
-              "lab-theme", "Como ler esta página"):
+    for s in ('data-v="top4"', 'data-v="rec"', 'id="theme"', 'class="help"', "climberFilters", "yourFilters",
+              'data-v="last 24h"', "lab-theme", "Como ler", "Vale seus jogos neste patch", 'id="picks"', 'id="drawer"'):
         assert s in html
-    assert 'value="first 72h"' not in html
+    assert 'first 72h' not in html
 
 
 def test_rows_carry_a_per_server_breakdown_that_adds_up_to_the_totals():
@@ -210,3 +210,14 @@ def test_page_has_the_server_filter():
 def test_server_boxes_are_built_once_at_start_up_not_on_language_clicks():
     html = pages.render_page(PLAYERS[0], [], "19.2", "x")
     assert html.count("serverBoxes();") == 1 and "serverBoxes();texts();applyTheme();draw();" in html
+
+
+def test_page_carries_the_hidden_order_but_no_scores_or_weights():
+    rows = pages.player_rows([dict(board("climber", 5, 1, puuid=f"p{i}"), platform="br1") for i in range(25)],
+                             COMPS, "19.2", START, NOW)
+    rk = lab_score.ranks(rows, ["br1"])
+    html = pages.render_page(PLAYERS[0], rows, "19.2", "x", regs=["br1"], rk=rk)
+    d = payload(html)
+    assert d["rk"]["names"] == ["Classical Jhin"] and d["rk"]["order"]["whole patch"]["1"] == [0]
+    for leak in ("0.45", "W_TOP4", "percentile", "shrink"):
+        assert leak not in html

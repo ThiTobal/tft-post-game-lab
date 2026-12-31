@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f14;--bar:#0f1219;--panel:#121620;--panel2:#10141c;--line:#1e2430;--line2:#2a3142;--fg:#e9ecf2;--muted:#9aa4b8;--dim:#6f7a90;
+--blue:#5b8cff;--bluefg:#8fb0ff;--bluebg:#121a2a;--bluesel:#162036;--amber:#f0b54a;--amberfg:#f0c264;--amberbg:#1b1810;
+--lbg:#10302a;--lfg:#7fd8b5;--rbg:#2e2610;--rfg:#f0c264;--gbg:#1e2432;--gfg:#aab4c8;--hover:#161b26;--seg:#0d1018;color-scheme:dark}
+:root[data-theme=light]{--bg:#f5f6f9;--bar:#ffffff;--panel:#ffffff;--panel2:#ffffff;--line:#e3e6ee;--line2:#d4d9e4;--fg:#161a22;--muted:#556074;--dim:#6b7486;
+--blue:#2f5fd0;--bluefg:#2a55bd;--bluebg:#eef3ff;--bluesel:#e3ebff;--amber:#b67a0c;--amberfg:#8a5a00;--amberbg:#fff6e3;
+--lbg:#dcf4ea;--lfg:#0b6b54;--rbg:#fbeccb;--rfg:#8a5a00;--gbg:#eceef3;--gfg:#4b5466;--hover:#f3f5fa;--seg:#f1f3f8;color-scheme:light}
+@media (prefers-color-scheme: light){:root:not([data-theme=dark]){--bg:#f5f6f9;--bar:#ffffff;--panel:#ffffff;--panel2:#ffffff;--line:#e3e6ee;--line2:#d4d9e4;--fg:#161a22;--muted:#556074;--dim:#6b7486;
+--blue:#2f5fd0;--bluefg:#2a55bd;--bluebg:#eef3ff;--bluesel:#e3ebff;--amber:#b67a0c;--amberfg:#8a5a00;--amberbg:#fff6e3;
+--lbg:#dcf4ea;--lfg:#0b6b54;--rbg:#fbeccb;--rfg:#8a5a00;--gbg:#eceef3;--gfg:#4b5466;--hover:#f3f5fa;--seg:#f1f3f8;color-scheme:light}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--bluefg)}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.bar{background:var(--bar);border-bottom:1px solid var(--line)}
+.wrapw{max-width:1360px;margin:0 auto;padding:0 28px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px "Space Grotesk",sans-serif}
+.brand{font:600 17px "Space Grotesk",sans-serif}
+.chip{padding:3px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:13px}
+.sp{flex:1}
+.ibtn{height:36px;min-width:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500}
+.lang{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.lang button{height:34px;padding:0 12px;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--bluesel);color:var(--fg)}
+main{padding:24px 0 44px;display:flex;flex-direction:column;gap:18px}
+.lead{margin:6px 0 14px;color:var(--muted);max-width:760px}
+h1{margin:0;font-size:32px;font-weight:600;letter-spacing:-.01em}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.pick{padding:18px 20px;border-radius:14px;background:var(--panel);border:1px solid var(--line2);display:flex;flex-direction:column;gap:8px}
+.pick h3{margin:0;font-size:20px;font-weight:600}
+.pick .big{font:700 34px "Space Grotesk",sans-serif;color:var(--blue)}
+.pick p{margin:0;font-size:14px;color:var(--muted)}
+.pick button.see{all:unset;cursor:pointer;margin-top:auto;font-size:14px;font-weight:600;color:var(--bluefg)}
+.empty-picks{padding:16px 18px;border-radius:14px;border:1px dashed var(--line2);color:var(--muted)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.b1{background:var(--lbg);color:var(--lfg)}.b2{background:var(--rbg);color:var(--rfg)}.b3{background:var(--gbg);color:var(--gfg)}
+.rowtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+h2.sec{margin:6px 0 0;font-size:20px;font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.fbox{padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.fbox.cl{flex:3 1 620px;border-top:3px solid var(--blue)}.fbox.me{flex:2 1 360px;border-top:3px solid var(--amber)}
+.fbox h3{margin:0 0 8px;font:600 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.fbox.cl h3{color:var(--bluefg)}.fbox.me h3{color:var(--amberfg)}
+.frow{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.fl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fl>span{color:var(--muted);font-size:13px}
+.seg{display:flex;background:var(--seg);border:1px solid var(--line2);border-radius:8px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{height:30px;padding:0 11px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer}
+.cl .seg button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:600}
+.me .seg button[aria-pressed=true]{background:var(--amber);color:#14110a;font-weight:600}
+.srv{display:flex;gap:6px;flex-wrap:wrap}
+.srv label{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.srv label.on{background:var(--bluesel);border-color:var(--blue);color:var(--fg)}
+.srv input,.chk input{accent-color:var(--blue);margin:0}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}.chk input{width:16px;height:16px;accent-color:var(--amber)}
+.warn{margin:0;color:var(--amberfg);font-size:13px}
+.split{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.tbox{flex:999 1 620px;min-width:0;overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--panel2)}
+.t{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.t thead th{font-size:12px;font-weight:600;vertical-align:bottom}.t thead th.wr{white-space:normal}
+.t thead th.c0{text-align:left;color:var(--muted)}
+.t thead th.cl{color:var(--bluefg);background:var(--bluebg)}.t thead th.me{color:var(--amberfg);background:var(--amberbg)}
+.t .sep{border-left:1px solid var(--line2)}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.t tbody tr:hover>*{background:var(--hover)}
+.t tbody tr.sel>*{background:var(--bluesel)}
+.t tbody th{text-align:left;font-weight:500;white-space:normal}
+.cname{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cname button{all:unset;cursor:pointer;font-weight:600}
+.cname .ty{color:var(--dim);font-size:12px}
+.t .pl{display:block;color:var(--dim);font-size:12px}
+.t tr.thin>*{color:var(--dim)}
+.barw{display:flex;align-items:center;gap:8px;justify-content:flex-end}.barw i{display:block;width:60px;height:6px;border-radius:3px;background:var(--line2);overflow:hidden}.barw i b{display:block;height:6px;background:var(--blue)}
+.dash{color:var(--dim)}
+.empty{padding:22px!important;text-align:center!important;color:var(--muted)}
+aside.dr{flex:1 1 330px;min-width:290px;max-width:430px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}
+.dr h2{margin:2px 0 0;font-size:22px;font-weight:600}
+.dr .kick{font-size:12px;color:var(--bluefg);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.units{display:flex;flex-wrap:wrap;gap:7px}
+.u{padding:4px 10px;border-radius:999px;border:1.5px solid;font-size:13px}.u.k{font-weight:700}
+.c1{border-color:#9aa0aa}.c2{border-color:#3fae6e}.c3{border-color:#3d8ff0}.c4{border-color:#b26ef0}.c5{border-color:#e0a030}.ce{border-color:var(--line2);border-style:dashed}
+.note{margin:0;font-size:13px;color:var(--muted)}
+.box{padding:11px 12px;border-radius:10px;background:var(--seg);font-size:13px}
+.box .lab{color:var(--dim);font-size:12px;margin-bottom:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two .cl{background:var(--bluebg)}.two .me{background:var(--amberbg)}
+.two .num{font-size:19px;font-weight:600}
+.guides{display:flex;flex-wrap:wrap;gap:8px}.guides a{padding:6px 10px;border-radius:8px;background:var(--bluebg);font-size:13px;text-decoration:none}
+details.help{position:relative}
+details.help>summary{list-style:none;cursor:pointer}details.help>summary::-webkit-details-marker{display:none}
+.helpbody{position:absolute;right:0;top:44px;z-index:5;width:min(460px,86vw);padding:6px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line2);box-shadow:0 12px 32px rgba(0,0,0,.28);font-size:14px;color:var(--muted)}
+.helpbody b{color:var(--fg)}
+footer{font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:720px){.wrapw{padding:0 16px}h1{font-size:26px}aside.dr{position:static;max-width:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrapw top">
+<div class="logo" aria-hidden="true">TL</div><span class="brand">Tobsss Lab</span>
+<span style="color:var(--dim)">/</span><b id="who"></b>
+<span class="chip"><span data-t="patch"></span> <span id="patch"></span> · <span data-t="updated"></span> <span id="updated"></span></span>
+<div class="sp"></div>
+<details class="help"><summary class="ibtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"></path><circle cx="12" cy="17.5" r=".6" fill="currentColor"></circle></svg><span data-t="howTo"></span></summary>
+<div class="helpbody"><p data-th="helpPicks"></p><p data-th="helpBadges"></p><p data-t="helpWindows"></p><p data-t="helpClick"></p></div></details>
+<button type="button" class="ibtn" id="theme"></button>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></div>
+</div></div>
+
+<div class="wrapw"><main>
+<section aria-labelledby="picksh">
+<h1 id="picksh" data-t="picksTitle"></h1>
+<p class="lead" data-t="picksLead"></p>
+<div class="picks" id="picks"></div>
+</section>
+
+<h2 class="sec" data-t="allComps"></h2>
+<section class="filters" aria-label="Filters">
+<div class="fbox cl"><h3 data-t="climberFilters"></h3><div class="frow">
+<div class="fl"><span data-t="window"></span><div class="seg" role="group" id="win" data-t-label="window">
+<button type="button" data-v="whole patch" data-t="wholePatch"></button><button type="button" data-v="last 5 days" data-t="last5"></button><button type="button" data-v="last 3 days" data-t="last3"></button><button type="button" data-v="last 24h" data-t="last24"></button></div></div>
+<div class="fl" id="srvwrap"><span data-t="servers"></span><div class="srv" id="servers"></div></div>
+<div class="fl"><span data-t="rankBy"></span><div class="seg" role="group" id="rank">
+<button type="button" data-v="rec" data-t="rankRec"></button><button type="button" data-v="top4" data-t="rankTop4"></button><button type="button" data-v="avg" data-t="rankAvg"></button><button type="button" data-v="win" data-t="rankWin"></button></div></div>
+</div></div>
+<div class="fbox me"><h3 data-t="yourFilters"></h3><div class="frow">
+<div class="fl"><span data-t="yourGames"></span><div class="seg" role="group" id="you">
+<button type="button" data-v="patch" data-t="thisPatch"></button><button type="button" data-v="set" data-t="wholeSet"></button></div></div>
+<label class="chk"><input type="checkbox" id="badged"><span data-t="showBadged"></span></label>
+</div></div>
+</section>
+<p class="warn" id="small" hidden data-t="smallSample"></p>
+
+<div class="split">
+<div class="tbox"><table class="t">
+<thead><tr>
+<th scope="col" class="c0" style="width:30%" data-t="comp"></th>
+<th scope="col" class="cl wr" data-t="climberGames"></th>
+<th scope="col" class="cl" data-t="winPct"></th>
+<th scope="col" class="cl" data-t="avgPlace"></th>
+<th scope="col" class="cl" data-t="top4"></th>
+<th scope="col" class="me sep wr" data-t="youGames"></th>
+<th scope="col" class="me" data-t="winPct"></th>
+<th scope="col" class="me" data-t="avgPlace"></th>
+<th scope="col" class="me" data-t="top4"></th>
+</tr></thead>
+<tbody id="rows"></tbody></table></div>
+<aside class="dr" id="drawer" aria-live="polite"></aside>
+</div>
+
+<footer>__DISCLAIMER__</footer>
+</main></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('data').textContent);
+var T={
+ en:{patch:'Patch',updated:'updated',howTo:'How to read this',
+  picksTitle:'Worth your games this patch',picksLead:'Comps the top climbers do well with that you have barely played, or not touched in the last 7 days. They follow the climber filters below.',
+  noPicks:'No picks right now: you already play the comps the climbers do best with in this selection.',seeBoard:'See the board →',climberTop4:'climber top 4 rate',
+  pickLearn0:function(g,a,w){return g+' climber games, avg '+a+', '+w+'% wins. You: never played it this set.'},
+  pickLearn:function(g,a,w,n){return g+' climber games, avg '+a+', '+w+'% wins. You: '+n+(n===1?' game':' games')+' this set.'},
+  pickRevisit:function(w,n){return 'You won '+w+' of '+n+' this set, but haven\u2019t played it in the last 7 days.'},
+  allComps:'All comps',climberFilters:'Top climbers',yourFilters:'Your games',window:'Window',wholePatch:'Patch',last5:'5 days',last3:'3 days',last24:'24 h',
+  servers:'Servers',rankBy:'Rank by',rankRec:'Recommended',rankTop4:'Top 4 %',rankAvg:'Avg place',rankWin:'Win %',yourGames:'From',thisPatch:'This patch',wholeSet:'Whole set',showBadged:'Badged comps only',
+  smallSample:'24 h has few climber games: most comps fall under 20 games and are faded. Read it as a hint, not a trend.',
+  comp:'Comp',climberGames:'Climber games',winPct:'Win %',avgPlace:'Avg',top4:'Top 4 %',youGames:'You · games',players:'players',
+  learn:'Learn',revisit:'Revisit',rotation:'In rotation',emptyAny:'No climber games in this window yet.',
+  noBoard:'No board on file for this comp.',pickComp:'Click a comp in the table to see its board.',star:'★ = the units that hold the items. Ring colour = cost.',
+  traits:'Active traits',traitsEmblem:'Active traits (with the emblem)',emblem:function(t){return t+' emblem'},listed:'Listed by',guides:'Guides',
+  variations:'Variations',climbers:'Climbers',you:'You',games:'games',game:'game',avg:'avg',winShort:'win',fewGames:'Not enough games to judge',noneYet:'Not played yet',
+  helpPicks:'<b>Picks</b> are the comps most worth your games: strong for the top climbers in the window and servers you selected, and new to you or not played lately.',
+  helpBadges:'<b>Learn</b>: you\u2019ve played it 2 times or fewer this set. <b>Revisit</b>: you know it (3+ games this set) but haven\u2019t played it in the last 7 days. <b>In rotation</b>: you played it in the last 7 days. Badges go only on comps doing well for climbers, ranked mostly by top 4, with win rate and how much climbers play it.',
+  helpWindows:'Windows count climber games from the start of the patch or from the last 5 days, 3 days or 24 hours. Your columns follow \u201cFrom\u201d. Only finished games; nothing live.',
+  helpClick:'Click a comp to see its board, traits and guides.',lightMode:'Light mode',darkMode:'Dark mode'},
+ pt:{patch:'Patch',updated:'atualizado em',howTo:'Como ler',
+  picksTitle:'Vale seus jogos neste patch',picksLead:'Comps que vão bem para os top climbers e que você quase não jogou, ou não joga há 7 dias. Seguem os filtros de climbers abaixo.',
+  noPicks:'Nenhuma sugestão agora: você já joga as comps que mais rendem para os climbers nesta seleção.',seeBoard:'Ver o tabuleiro →',climberTop4:'top 4 dos climbers',
+  pickLearn0:function(g,a,w){return g+' jogos de climbers, média '+a+', '+w+'% de vitórias. Você: nunca jogou neste set.'},
+  pickLearn:function(g,a,w,n){return g+' jogos de climbers, média '+a+', '+w+'% de vitórias. Você: '+n+(n===1?' jogo':' jogos')+' neste set.'},
+  pickRevisit:function(w,n){return 'Você venceu '+w+' de '+n+' neste set, mas não joga há 7 dias.'},
+  allComps:'Todas as comps',climberFilters:'Top climbers',yourFilters:'Seus jogos',window:'Janela',wholePatch:'Patch',last5:'5 dias',last3:'3 dias',last24:'24 h',
+  servers:'Servidores',rankBy:'Ordenar por',rankRec:'Recomendado',rankTop4:'Top 4 %',rankAvg:'Média',rankWin:'Win %',yourGames:'Jogos de',thisPatch:'Este patch',wholeSet:'Set inteiro',showBadged:'Só comps com selo',
+  smallSample:'24 h têm poucos jogos de climbers: a maioria das comps fica abaixo de 20 jogos e aparece apagada. Leia como um sinal, não como tendência.',
+  comp:'Comp',climberGames:'Jogos dos climbers',winPct:'Win %',avgPlace:'Média',top4:'Top 4 %',youGames:'Você · jogos',players:'jogadores',
+  learn:'Aprender',revisit:'Revisitar',rotation:'Na rotação',emptyAny:'Ainda não há jogos de climbers nesta janela.',
+  noBoard:'Sem tabuleiro cadastrado para esta comp.',pickComp:'Clique numa comp da tabela para ver o tabuleiro.',star:'★ = as unidades que carregam os itens. A cor do anel é o custo.',
+  traits:'Sinergias ativas',traitsEmblem:'Sinergias ativas (com o emblema)',emblem:function(t){return 'Emblema de '+t},listed:'Listada por',guides:'Guias',
+  variations:'Variações',climbers:'Climbers',you:'Você',games:'jogos',game:'jogo',avg:'média',winShort:'win',fewGames:'Poucos jogos para comparar',noneYet:'Ainda não jogou',
+  helpPicks:'<b>Sugestões</b> são as comps que mais valem seus jogos: fortes para os top climbers na janela e nos servidores escolhidos, e novas para você ou fora da sua rotação.',
+  helpBadges:'<b>Aprender</b>: você jogou 2 vezes ou menos neste set. <b>Revisitar</b>: você conhece (3+ jogos neste set), mas não joga há 7 dias. <b>Na rotação</b>: você jogou nos últimos 7 dias. Os selos só aparecem em comps que vão bem para os climbers, ordenadas principalmente por top 4, com taxa de vitória e o quanto os climbers jogam.',
+  helpWindows:'As janelas contam os jogos dos climbers desde o início do patch ou dos últimos 5 dias, 3 dias ou 24 horas. Suas colunas seguem \u201cJogos de\u201d. Só jogos terminados; nada ao vivo.',
+  helpClick:'Clique numa comp para ver tabuleiro, sinergias e guias.',lightMode:'Modo claro',darkMode:'Modo escuro'}};
+var PT_TRAITS={'Hyperpop':'Hiperpop','Beach Pop':'Pop Praiana','Swiftstriker':'Percussionista Veloz','Choreographer':'Coreógrafo','Classical':'Música Clássica','Manager':'Empresário','Slayer':'Dizimador','Juggernaut':'Colosso','Encore':'Bis','Arcanist':'Arcanista','Bodyguard':'Guarda-Costas','Frontman':'Líder de Banda','Mystical Instrument':'Instrumentos Místicos','Prodigy':'Prodígio','Renegade':'Renegado','Superstar':'Superestrela','Trickshot':'Disparador Elusivo'};
+var PT_TYPES={'1-cost reroll':'Reroll de custo 1','2-cost reroll':'Reroll de custo 2','3-cost reroll':'Reroll de custo 3'};
+var PT_LINES={'main':'principal','high cap':'força máxima','max cap':'força máxima'};
+var REG_NAMES={br1:'BR',na1:'NA',euw1:'EUW',eun1:'EUNE',kr:'KR',jp1:'JP',other:'?'};
+var L='en';
+try{var sv=localStorage.getItem('lab-lang');if(sv==='en'||sv==='pt')L=sv;else if((navigator.language||'').toLowerCase().indexOf('pt')===0)L='pt';}catch(e){if((navigator.language||'').toLowerCase().indexOf('pt')===0)L='pt';}
+var THEME=null;try{var th=localStorage.getItem('lab-theme');if(th==='light'||th==='dark')THEME=th;}catch(e){}
+var t=function(k){return T[L][k]};
+var tr8=function(x){return L==='pt'&&PT_TRAITS[x]||x};
+var typ=function(x){return L==='pt'&&PT_TYPES[x]||x};
+var num=function(s){return L==='pt'?s.replace('.',','):s};
+var f1=function(v){return v==null?'—':num(Number(v).toFixed(1))};
+var f2=function(v){return v==null?'—':num(Number(v).toFixed(2))};
+var lines=function(s){if(L!=='pt'||!s)return s;Object.keys(PT_LINES).forEach(function(k){s=s.split(k+' ').join(PT_LINES[k]+' ')});return s};
+var el=function(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+var REGS=(D.regs||[]).slice(),SEL={};REGS.forEach(function(k){SEL[k]=true});
+var S={win:'whole patch',rank:'rec',you:'patch',badged:false,open:null};
+var sysLight=function(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches};
+var isLight=function(){return THEME?THEME==='light':sysLight()};
+var SUN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>';
+var MOON='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>';
+function applyTheme(){if(THEME)document.documentElement.setAttribute('data-theme',THEME);else document.documentElement.removeAttribute('data-theme');
+  var b=document.getElementById('theme');b.innerHTML=isLight()?MOON:SUN;b.setAttribute('aria-label',isLight()?t('darkMode'):t('lightMode'));b.title=b.getAttribute('aria-label');}
+function texts(){
+  document.documentElement.lang=L==='pt'?'pt-BR':'en';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=t(e.getAttribute('data-t'))});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-th]'),function(e){e.innerHTML=t(e.getAttribute('data-th'))});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===L?'true':'false')});
+  document.getElementById('who').textContent=D.player;document.getElementById('patch').textContent=D.patch;
+  var up=new Date(D.updated);document.getElementById('updated').textContent=isNaN(up)?D.updated:up.toLocaleString(L==='pt'?'pt-BR':undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  [['win','window'],['rank','rankBy'],['you','yourGames']].forEach(function(p){document.getElementById(p[0]).setAttribute('aria-label',t(p[1]))});
+}
+function segs(){['win','rank','you'].forEach(function(id){Array.prototype.forEach.call(document.getElementById(id).querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===S[id]?'true':'false')})})}
+function agg(r){
+  if(!r.reg)return r;
+  var g=0,p=0,ps=0,t4=0,wn=0,v={};
+  REGS.forEach(function(k){var x=r.reg[k];if(!x||!SEL[k])return;g+=x[0];p+=x[1];ps+=x[2];t4+=x[3];wn+=x[4];
+    Object.keys(x[5]).forEach(function(l){v[l]=(v[l]||0)+x[5][l]})});
+  var o={};Object.keys(r).forEach(function(k){o[k]=r[k]});
+  o.cg=g;o.cp=p;o.cavg=g?Math.round(100*ps/g)/100:null;o.ctop4=g?Math.round(1000*t4/g)/10:null;o.cwin=g?Math.round(1000*wn/g)/10:null;
+  o.lines=Object.keys(v).sort(function(a,b){return v[b]-v[a]||(a<b?-1:1)}).map(function(l){return l+' '+Math.round(100*v[l]/g)+'%'}).join(' · ');
+  return o;
+}
+function mask(){var m=0;REGS.forEach(function(k,i){if(SEL[k])m|=1<<i});return String(m)}
+function serverBoxes(){
+  var box=document.getElementById('servers');
+  REGS.forEach(function(k){var lb=el('label','on'),cb=document.createElement('input');cb.type='checkbox';cb.checked=true;
+    cb.addEventListener('change',function(){if(!cb.checked&&REGS.filter(function(x){return SEL[x]}).length===1){cb.checked=true;return;}
+      SEL[k]=cb.checked;lb.className=cb.checked?'on':'';draw()});
+    lb.appendChild(cb);lb.appendChild(document.createTextNode(REG_NAMES[k]||k));box.appendChild(lb)});
+  if(REGS.length<2)document.getElementById('srvwrap').hidden=true;
+}
+function compute(){
+  var rows=D.rows.filter(function(r){return r.window===S.win}).map(agg).filter(function(r){return r.cg>0});
+  var order=((D.rk&&D.rk.order[S.win])||{})[mask()]||[],names=(D.rk&&D.rk.names)||[];
+  var pos={};order.forEach(function(ix,i){pos[names[ix]]=i});
+  var well=Math.ceil(order.length/3);
+  rows.forEach(function(r){var m=D.mine[r.comp]||{sg:0,savg:null,stop4:null,swin:null,r7:0};r.m=m;
+    r.big=r.cg>=20;r.pos=r.comp in pos?pos[r.comp]:9999;
+    r.prio=(r.big&&r.pos<well)?(m.sg<=2?1:(m.r7===0?2:3)):0;});
+  return rows;
+}
+function key(r){return S.rank==='avg'?-(r.cavg==null?9:r.cavg):S.rank==='top4'?(r.ctop4==null?-1:r.ctop4):(r.cwin==null?-1:r.cwin)}
+var BADGE=[null,['learn','b1'],['revisit','b2'],['rotation','b3']];
+function badge(p){return p?el('span','badge '+BADGE[p][1],t(BADGE[p][0])):null}
+function openComp(name){S.open=name;draw();var d=document.getElementById('drawer');if(window.innerWidth<1000&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'start'})}
+function picks(rows){
+  var box=document.getElementById('picks');box.textContent='';
+  var ps=rows.filter(function(r){return r.prio===1||r.prio===2}).sort(function(a,b){return a.prio-b.prio||a.pos-b.pos}).slice(0,3);
+  if(!ps.length){box.appendChild(el('div','empty-picks',t('noPicks')));return}
+  ps.forEach(function(r){
+    var c=el('article','pick'),top=el('div','rowtop');top.appendChild(badge(r.prio));
+    var info=D.info[r.comp];top.appendChild(el('span',null,info&&info.type?typ(info.type):''));c.appendChild(top);
+    c.appendChild(el('h3',null,r.comp));
+    var big=el('div');big.style.cssText='display:flex;align-items:baseline;gap:8px;flex-wrap:wrap';big.appendChild(el('span','big',f1(r.ctop4)+'%'));big.appendChild(el('span','note',t('climberTop4')));c.appendChild(big);
+    var m=r.m,txt;
+    if(r.prio===2){txt=t('pickRevisit')(Math.round((m.swin||0)*m.sg/100),m.sg)}
+    else if(!m.sg){txt=t('pickLearn0')(r.cg,f2(r.cavg),f1(r.cwin))}else{txt=t('pickLearn')(r.cg,f2(r.cavg),f1(r.cwin),m.sg)}
+    c.appendChild(el('p',null,txt));
+    var b=el('button','see',t('seeBoard'));b.type='button';b.addEventListener('click',function(){openComp(r.comp)});c.appendChild(b);
+    box.appendChild(c)});
+}
+function drawer(rows){
+  var d=document.getElementById('drawer');d.textContent='';
+  var r=rows.filter(function(x){return x.comp===S.open})[0];
+  if(!r){d.appendChild(el('p','note',t('pickComp')));return}
+  var I=D.info[r.comp],hd=el('div');hd.appendChild(el('div','kick',I&&I.type?typ(I.type):''));hd.appendChild(el('h2',null,r.comp));d.appendChild(hd);
+  if(r.prio){var bw=el('div');bw.appendChild(badge(r.prio));d.appendChild(bw)}
+  if(I){
+    var u=el('div','units');I.units.forEach(function(x){u.appendChild(el('span','u c'+x.c+(x.k?' k':''),(x.k?'★ ':'')+x.n))});
+    I.emblems.forEach(function(e){u.appendChild(el('span','u ce',t('emblem')(tr8(e))))});d.appendChild(u);
+    if(I.units.some(function(x){return x.k}))d.appendChild(el('p','note',t('star')));
+    if(I.traits.length){var tb=el('div','box');tb.appendChild(el('div','lab',I.emblems.length?t('traitsEmblem'):t('traits')));tb.appendChild(document.createTextNode(I.traits.map(function(x){return x[0]+' '+tr8(x[1])}).join(' · ')));d.appendChild(tb)}
+  }else d.appendChild(el('p','note',t('noBoard')));
+  var two=el('div','two'),a=el('div','box cl'),b=el('div','box me');
+  a.appendChild(el('div','lab',t('climbers')));a.appendChild(el('div','num',f1(r.cwin)+'% '+t('winShort')));a.appendChild(el('div','note',r.cg+' '+t('games')+' · '+t('avg')+' '+f2(r.cavg)));
+  var you=S.you==='set'?{g:r.m.sg,w:r.m.swin,a:r.m.savg}:{g:r.mg,w:r.mwin,a:r.mavg};
+  b.appendChild(el('div','lab',t('you')));
+  if(!you.g){b.appendChild(el('div','num','—'));b.appendChild(el('div','note',t('noneYet')))}
+  else{b.appendChild(el('div','num',you.g<3?(you.g+' '+(you.g===1?t('game'):t('games'))):(f1(you.w)+'% '+t('winShort'))));b.appendChild(el('div','note',you.g<3?t('fewGames'):(you.g+' '+t('games')+' · '+t('avg')+' '+f2(you.a))))}
+  two.appendChild(a);two.appendChild(b);d.appendChild(two);
+  if(r.lines&&r.lines!=='main 100%'){var vb=el('p','note');vb.textContent=t('variations')+': '+lines(r.lines);d.appendChild(vb)}
+  if(I){if(I.sites.length)d.appendChild(el('p','note',t('listed')+' '+I.sites.join(', ')));
+    var gs=I.guides.filter(function(g){return g.url.indexOf('https://')===0});
+    if(gs.length){var gw=el('div');gw.appendChild(el('div','lab',t('guides'))).style.cssText='font-size:12px;color:var(--dim);margin-bottom:6px';var gl=el('div','guides');
+      gs.forEach(function(g){var l=el('a',null,g.site+' ↗');l.href=g.url;l.target='_blank';l.rel='noopener noreferrer';gl.appendChild(l)});gw.appendChild(gl);d.appendChild(gw)}}
+}
+function draw(){
+  segs();document.getElementById('small').hidden=S.win!=='last 24h';
+  var rows=compute();picks(rows);
+  if(S.open&&!rows.some(function(r){return r.comp===S.open}))S.open=null;
+  if(!S.open){var first=rows.filter(function(r){return r.prio===1||r.prio===2}).sort(function(a,b){return a.prio-b.prio||a.pos-b.pos})[0]||rows.slice().sort(function(a,b){return a.pos-b.pos})[0];S.open=first?first.comp:null}
+  var shown=S.badged?rows.filter(function(r){return r.prio>0}):rows.slice();
+  shown.sort(function(a,b){var d=(b.big?1:0)-(a.big?1:0);if(d)return d;
+    if(S.rank==='rec'){d=a.pos-b.pos;if(d)return d}else{d=key(b)-key(a);if(d)return d}
+    return b.cg-a.cg});
+  var tb=document.getElementById('rows');tb.textContent='';
+  if(!shown.length){var tr=el('tr'),td=el('td','empty',t('emptyAny'));td.colSpan=9;tr.appendChild(td);tb.appendChild(tr)}
+  shown.forEach(function(r){
+    var tr=el('tr',(r.big?'':'thin')+(r.comp===S.open?' sel':''));
+    var th=el('th');th.scope='row';var cn=el('div','cname'),bt=el('button',null,r.comp);bt.type='button';
+    bt.setAttribute('aria-expanded',r.comp===S.open?'true':'false');bt.addEventListener('click',function(){openComp(r.comp)});cn.appendChild(bt);
+    var bd=badge(r.prio);if(bd)cn.appendChild(bd);var I=D.info[r.comp];if(I&&I.type)cn.appendChild(el('span','ty',typ(I.type)));th.appendChild(cn);tr.appendChild(th);
+    var g=el('td',null,String(r.cg));g.appendChild(el('span','pl',r.cp+' '+t('players')));tr.appendChild(g);
+    tr.appendChild(el('td',null,f1(r.cwin)));tr.appendChild(el('td',null,f2(r.cavg)));
+    var t4=el('td'),bw=el('div','barw');bw.appendChild(el('span',null,f1(r.ctop4)));var bi=el('i'),bb=el('b');bb.style.width=Math.max(0,Math.min(100,r.ctop4||0))+'%';bi.appendChild(bb);bw.appendChild(bi);t4.appendChild(bw);tr.appendChild(t4);
+    var you=S.you==='set'?[r.m.sg,r.m.swin,r.m.savg,r.m.stop4]:[r.mg,r.mwin,r.mavg,r.mtop4];
+    var y0=el('td','sep',String(you[0]||0));tr.appendChild(y0);
+    [f1,f2,f1].forEach(function(fmt,i){tr.appendChild(you[0]?el('td',null,fmt(you[i+1])):el('td','dash','—'))});
+    tb.appendChild(tr)});
+  drawer(rows);
+}
+['win','rank','you'].forEach(function(id){Array.prototype.forEach.call(document.getElementById(id).querySelectorAll('button'),function(b){b.addEventListener('click',function(){S[id]=b.getAttribute('data-v');draw()})})});
+document.getElementById('badged').addEventListener('change',function(e){S.badged=e.target.checked;draw()});
+Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){L=b.getAttribute('data-lang');try{localStorage.setItem('lab-lang',L)}catch(e){}texts();applyTheme();draw()})});
+document.getElementById('theme').addEventListener('click',function(){THEME=isLight()?'dark':'light';try{localStorage.setItem('lab-theme',THEME)}catch(e){}applyTheme()});
+serverBoxes();texts();applyTheme();draw();
+})();
+</script>
+</body>
+</html>
