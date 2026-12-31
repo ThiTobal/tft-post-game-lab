@@ -95,5 +95,62 @@ def test_long_backfills_get_a_bigger_budget(monkeypatch):
         return {"players": 1, "boards": 0, "not_found": 0, "requests": 0, "budget_hit": False}
     monkeypatch.setattr(t.climbers, "follow", fake_follow)
     monkeypatch.chdir(__import__("tempfile").mkdtemp())
+    from lab import db as _db
+    with _db.connect("lab.db") as c:  # an account that already had its whole-set backfill
+        c.execute("INSERT INTO tester_backfill VALUES ('slooper#br2', 1)")
     assert t.main(["--days", "27"]) == 0 and seen["budget"] == 810
     assert t.main(["--days", "3"]) == 0 and seen["budget"] == 150
+
+
+def _patches(tmp_path):
+    p = tmp_path / "patches.toml"
+    p.write_text('[[patch]]\nstart = "2026-12-02T08:00Z"\nname = "19.1"\nmajor = true\n\n'
+                 '[[patch]]\nstart = "2026-12-16T08:00Z"\nname = "19.2"\nmajor = true\n')
+    return str(p)
+
+
+def _run(monkeypatch, tmp_path, results, testers):
+    import lab.testers as t
+    calls = []
+    def fake_follow(conn, follow, since, key, units, traits, budget, source):
+        calls.append(([f"{g}#{tl}" for g, tl, _ in follow], since, budget))
+        r = results.pop(0) if results else {}
+        return {"players": len(follow), "boards": 0, "not_found": 0, "requests": 1, "budget_hit": False, **r}
+    monkeypatch.setattr(t.climbers, "follow", fake_follow)
+    monkeypatch.setenv("RIOT_API_KEY", "x")
+    monkeypatch.setenv("PAGES_TESTERS", json.dumps(testers))
+    db_path = str(tmp_path / "lab.db")
+    assert t.main(["--db", db_path, "--patches", _patches(tmp_path), "--units", str(tmp_path / "none.json")]) == 0
+    return calls, db_path
+
+
+import datetime as _dt
+SET_START = int(_dt.datetime(2026, 12, 2, 8, tzinfo=_dt.timezone.utc).timestamp())
+ONE = [{"slug": "slooper", "label": "Slooper", "riot_ids": ["Slooper#BR2"]}]
+
+
+def test_a_new_tester_is_backfilled_from_the_set_start_and_marked_done(monkeypatch, tmp_path):
+    calls, db_path = _run(monkeypatch, tmp_path, [], ONE)
+    assert calls == [(["Slooper#BR2"], SET_START, 1200)]
+    calls, _ = _run(monkeypatch, tmp_path, [], ONE)            # next run: a normal 3-day lookback
+    assert len(calls) == 1 and calls[0][1] > SET_START and calls[0][2] == 150
+
+
+def test_a_backfill_cut_short_by_the_budget_is_repeated_next_run(monkeypatch, tmp_path):
+    _run(monkeypatch, tmp_path, [{"budget_hit": True}], ONE)
+    calls, _ = _run(monkeypatch, tmp_path, [], ONE)
+    assert calls[0][1] == SET_START
+
+
+def test_a_tester_not_found_is_not_marked_done(monkeypatch, tmp_path):
+    _run(monkeypatch, tmp_path, [{"players": 0, "not_found": 1}], ONE)
+    calls, _ = _run(monkeypatch, tmp_path, [], ONE)
+    assert calls[0][1] == SET_START
+
+
+def test_known_testers_keep_the_short_lookback_while_a_new_one_backfills(monkeypatch, tmp_path):
+    _run(monkeypatch, tmp_path, [], ONE)
+    two = ONE + [{"slug": "koala", "label": "Koala", "riot_ids": ["Koala#BR1"]}]
+    calls, _ = _run(monkeypatch, tmp_path, [], two)
+    assert calls[0][0] == ["Slooper#BR2"] and calls[0][1] > SET_START
+    assert calls[1] == (["Koala#BR1"], SET_START, 1200)

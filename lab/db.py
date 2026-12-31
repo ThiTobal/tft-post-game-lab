@@ -23,6 +23,10 @@ CREATE TABLE IF NOT EXISTS match_meta (
     set_number INTEGER,
     tier1_count INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS tester_backfill (
+    riot_id TEXT PRIMARY KEY,    -- normalised Riot ID of a tester account whose whole-set backfill finished
+    done_ms INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS player_totals (
     riot_id TEXT NOT NULL,       -- lowercase; only Tobsss and opted-in testers
     patch TEXT NOT NULL,         -- major patch name (19.1, 19.2 ...)
