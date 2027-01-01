@@ -265,7 +265,8 @@ def build_site(boards, players, comps, patch, start_ms, now_ms, updated, out_dir
         mine = set_stats(mine_boards, (totals or {}).get(p.slug, []), comps, patch,
                          start_ms if set_start_ms is None else set_start_ms, now_ms)
         built.append((p, rows, mine))
-    rk = lab_score.ranks([r for _, rows, _ in built for r in rows], regs)  # climber-only: the same for everyone
+    rk = lab_score.ranks([r for _, rows, _ in built for r in rows], regs,  # climber-only: the same for everyone
+                         lab_score.weights_from_env())
     for p, rows, mine in built:
         folder = os.path.join(out_dir, "p", p.slug)
         os.makedirs(folder, exist_ok=True)

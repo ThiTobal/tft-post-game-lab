@@ -219,5 +219,6 @@ def test_page_carries_the_hidden_order_but_no_scores_or_weights():
     html = pages.render_page(PLAYERS[0], rows, "19.2", "x", regs=["br1"], rk=rk)
     d = payload(html)
     assert d["rk"]["names"] == ["Classical Jhin"] and d["rk"]["order"]["whole patch"]["1"] == [0]
-    for leak in ("0.45", "W_TOP4", "percentile", "shrink"):
+    assert set(d["rk"]) == {"names", "order"} and all(isinstance(i, int) for i in d["rk"]["order"]["whole patch"]["1"])
+    for leak in ("weights", "percentile", "shrink", "LAB_SCORE"):
         assert leak not in html

@@ -118,6 +118,7 @@ jobs:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           NOTION_COMPS_ID: ${{ secrets.NOTION_COMPS_ID }}
           PAGES_TESTERS: ${{ secrets.PAGES_TESTERS }}
+          LAB_SCORE_WEIGHTS: ${{ secrets.LAB_SCORE_WEIGHTS }}
         run: python -m lab.pages --db lab.db --units units.json --patches patches.toml --out site
       - name: Deploy the player pages to Cloudflare Pages (behind Cloudflare Access; never fails the ingest)
         id: deploy_pages
