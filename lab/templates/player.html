@@ -8,70 +8,77 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0f14;--bar:#0f1219;--panel:#121620;--panel2:#10141c;--line:#1e2430;--line2:#2a3142;--fg:#e9ecf2;--muted:#9aa4b8;--dim:#6f7a90;
---blue:#5b8cff;--bluefg:#8fb0ff;--bluebg:#121a2a;--bluesel:#162036;--amber:#f0b54a;--amberfg:#f0c264;--amberbg:#1b1810;
---lbg:#10302a;--lfg:#7fd8b5;--rbg:#2e2610;--rfg:#f0c264;--gbg:#1e2432;--gfg:#aab4c8;--hover:#161b26;--seg:#0d1018;color-scheme:dark}
-:root[data-theme=light]{--bg:#f5f6f9;--bar:#ffffff;--panel:#ffffff;--panel2:#ffffff;--line:#e3e6ee;--line2:#d4d9e4;--fg:#161a22;--muted:#556074;--dim:#6b7486;
---blue:#2f5fd0;--bluefg:#2a55bd;--bluebg:#eef3ff;--bluesel:#e3ebff;--amber:#b67a0c;--amberfg:#8a5a00;--amberbg:#fff6e3;
---lbg:#dcf4ea;--lfg:#0b6b54;--rbg:#fbeccb;--rfg:#8a5a00;--gbg:#eceef3;--gfg:#4b5466;--hover:#f3f5fa;--seg:#f1f3f8;color-scheme:light}
-@media (prefers-color-scheme: light){:root:not([data-theme=dark]){--bg:#f5f6f9;--bar:#ffffff;--panel:#ffffff;--panel2:#ffffff;--line:#e3e6ee;--line2:#d4d9e4;--fg:#161a22;--muted:#556074;--dim:#6b7486;
---blue:#2f5fd0;--bluefg:#2a55bd;--bluebg:#eef3ff;--bluesel:#e3ebff;--amber:#b67a0c;--amberfg:#8a5a00;--amberbg:#fff6e3;
---lbg:#dcf4ea;--lfg:#0b6b54;--rbg:#fbeccb;--rfg:#8a5a00;--gbg:#eceef3;--gfg:#4b5466;--hover:#f3f5fa;--seg:#f1f3f8;color-scheme:light}}
+:root{--bg:#0d0f14;--bar:#0f1219;--bar2:#10141c;--panel:#121620;--panel2:#10141c;--line:#1e2430;--line2:#2a3142;--fg:#e9ecf2;--muted:#9aa4b8;--dim:#6f7a90;
+--blue:#5b8cff;--bluefg:#8fb0ff;--bluebg:#121a2a;--bluesel:#162036;--amber:#f0b54a;--amberfg:#f0c264;--amberbg:#1b1810;--pick:#121828;--pickline:#263252;
+--lbg:#10302a;--lfg:#7fd8b5;--rbg:#2e2610;--rfg:#f0c264;--gbg:#1e2432;--gfg:#aab4c8;--hover:#161b26;--seg:#0d1018;--neg:#ff9a5c;--pos:#5fa8ff;color-scheme:dark}
+:root[data-theme=light]{--bg:#f5f6f9;--bar:#ffffff;--bar2:#fbfbfd;--panel:#ffffff;--panel2:#ffffff;--line:#e3e6ee;--line2:#d4d9e4;--fg:#161a22;--muted:#556074;--dim:#6b7486;
+--blue:#2f5fd0;--bluefg:#2a55bd;--bluebg:#eef3ff;--bluesel:#e3ebff;--amber:#b67a0c;--amberfg:#8a5a00;--amberbg:#fff6e3;--pick:#ffffff;--pickline:#d4dcf0;
+--lbg:#dcf4ea;--lfg:#0b6b54;--rbg:#fbeccb;--rfg:#8a5a00;--gbg:#eceef3;--gfg:#4b5466;--hover:#f3f5fa;--seg:#f1f3f8;--neg:#c2570f;--pos:#1f64c8;color-scheme:light}
+@media (prefers-color-scheme: light){:root:not([data-theme=dark]){--bg:#f5f6f9;--bar:#ffffff;--bar2:#fbfbfd;--panel:#ffffff;--panel2:#ffffff;--line:#e3e6ee;--line2:#d4d9e4;--fg:#161a22;--muted:#556074;--dim:#6b7486;
+--blue:#2f5fd0;--bluefg:#2a55bd;--bluebg:#eef3ff;--bluesel:#e3ebff;--amber:#b67a0c;--amberfg:#8a5a00;--amberbg:#fff6e3;--pick:#ffffff;--pickline:#d4dcf0;
+--lbg:#dcf4ea;--lfg:#0b6b54;--rbg:#fbeccb;--rfg:#8a5a00;--gbg:#eceef3;--gfg:#4b5466;--hover:#f3f5fa;--seg:#f1f3f8;--neg:#c2570f;--pos:#1f64c8;color-scheme:light}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--bluefg)}
-h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif}
 button{font:inherit;color:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.bar{background:var(--bar);border-bottom:1px solid var(--line)}
 .wrapw{max-width:1360px;margin:0 auto;padding:0 28px}
-.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0}
+.bar{background:var(--bar);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0 10px}
 .logo{width:32px;height:32px;border-radius:9px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px "Space Grotesk",sans-serif}
 .brand{font:600 17px "Space Grotesk",sans-serif}
-.chip{padding:3px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:13px}
+.chip{padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:13px}
 .sp{flex:1}
 .ibtn{height:36px;min-width:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:500}
 .lang{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
 .lang button{height:34px;padding:0 12px;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--bluesel);color:var(--fg)}
-main{padding:24px 0 44px;display:flex;flex-direction:column;gap:18px}
-.lead{margin:6px 0 14px;color:var(--muted);max-width:760px}
-h1{margin:0;font-size:32px;font-weight:600;letter-spacing:-.01em}
-.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.pick{padding:18px 20px;border-radius:14px;background:var(--panel);border:1px solid var(--line2);display:flex;flex-direction:column;gap:8px}
-.pick h3{margin:0;font-size:20px;font-weight:600}
-.pick .big{font:700 34px "Space Grotesk",sans-serif;color:var(--blue)}
-.pick p{margin:0;font-size:14px;color:var(--muted)}
-.pick button.see{all:unset;cursor:pointer;margin-top:auto;font-size:14px;font-weight:600;color:var(--bluefg)}
-.empty-picks{padding:16px 18px;border-radius:14px;border:1px dashed var(--line2);color:var(--muted)}
-.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
-.b1{background:var(--lbg);color:var(--lfg)}.b2{background:var(--rbg);color:var(--rfg)}.b3{background:var(--gbg);color:var(--gfg)}
-.rowtop{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
-h2.sec{margin:6px 0 0;font-size:20px;font-weight:600}
-.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
-.fbox{padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-.fbox.cl{flex:3 1 620px;border-top:3px solid var(--blue)}.fbox.me{flex:2 1 360px;border-top:3px solid var(--amber)}
-.fbox h3{margin:0 0 8px;font:600 12px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase}
-.fbox.cl h3{color:var(--bluefg)}.fbox.me h3{color:var(--amberfg)}
-.frow{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
-.fl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fl>span{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;padding:10px 14px 11px;border-bottom:3px solid transparent;color:var(--muted);cursor:pointer;text-align:left}
+.tabs button b{font-weight:600}.tabs button span{color:var(--dim);font-size:13px}
+.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--blue)}.tabs button[aria-selected=true] b{font-weight:700}
+.tabs button.rv[aria-selected=true]{border-bottom-color:var(--amber)}
+.cbar{background:var(--bar2);border-bottom:1px solid var(--line)}
+.crow{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-top:12px;padding-bottom:12px;font-size:13px}
+.ctitle{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--bluefg)}
+.fl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fl>span.l{color:var(--muted)}
 .seg{display:flex;background:var(--seg);border:1px solid var(--line2);border-radius:8px;padding:3px;gap:2px;flex-wrap:wrap}
-.seg button{height:30px;padding:0 11px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer}
-.cl .seg button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:600}
-.me .seg button[aria-pressed=true]{background:var(--amber);color:#14110a;font-weight:600}
-.srv{display:flex;gap:6px;flex-wrap:wrap}
-.srv label{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
-.srv label.on{background:var(--bluesel);border-color:var(--blue);color:var(--fg)}
-.srv input,.chk input{accent-color:var(--blue);margin:0}
-.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}.chk input{width:16px;height:16px;accent-color:var(--amber)}
+.seg button{height:28px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:13px;font-weight:500;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;font-weight:600}
+.seg.am button[aria-pressed=true]{background:var(--amber);color:#14110a}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills label{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.pills label.on{background:var(--bluesel);border-color:var(--blue);color:var(--fg)}
+.pills input,.chk input{accent-color:var(--blue);margin:0}
+.chk{display:flex;align-items:center;gap:8px;color:var(--muted);cursor:pointer}.chk input{width:16px;height:16px}
+main{padding:26px 0 44px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-.01em}
+.lead{margin:6px 0 0;color:var(--muted);max-width:780px}
 .warn{margin:0;color:var(--amberfg);font-size:13px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.count{font-size:13px;color:var(--dim)}
+ol.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+ol.plist li{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:16px 20px;border-radius:14px;background:var(--pick);border:1px solid var(--pickline)}
+.pn{width:28px;font:700 28px "Space Grotesk",sans-serif;color:var(--blue)}
+.pname{flex:1 1 260px;min-width:0}.pname .nm{font:600 20px "Space Grotesk",sans-serif;margin-top:2px}
+.pstat{flex:0 0 190px}.pstat .num{font-size:26px;font-weight:700}.pstat div+div{font-size:12px;color:var(--muted)}
+.pwhy{flex:2 1 280px;margin:0;font-size:14px;color:var(--muted)}
+.linkbtn{all:unset;cursor:pointer;font-weight:600;color:var(--bluefg)}
+.rot,.empty-box{padding:14px 18px;border-radius:12px;border:1px dashed var(--line2);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.rot b,.empty-box b{color:var(--fg)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.b1{background:var(--lbg);color:var(--lfg)}.b2{background:var(--rbg);color:var(--rfg)}.b3{background:var(--gbg);color:var(--gfg)}.bs{background:var(--gbg);color:var(--gfg);font-weight:600}
+.tag{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--dim)}
 .split{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
 .tbox{flex:999 1 620px;min-width:0;overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--panel2)}
 .t{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
 .t th,.t td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-.t thead th{font-size:12px;font-weight:600;vertical-align:bottom}.t thead th.wr{white-space:normal}
+.t thead th{font-size:12px;font-weight:600;vertical-align:bottom}
+.t thead th button{all:unset;cursor:pointer;white-space:normal}
 .t thead th.c0{text-align:left;color:var(--muted)}
 .t thead th.cl{color:var(--bluefg);background:var(--bluebg)}.t thead th.me{color:var(--amberfg);background:var(--amberbg)}
+.t thead th[aria-sort]{text-decoration:underline;text-underline-offset:4px}
 .t .sep{border-left:1px solid var(--line2)}
 .t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
 .t tbody tr:hover>*{background:var(--hover)}
@@ -80,84 +87,110 @@ h2.sec{margin:6px 0 0;font-size:20px;font-weight:600}
 .cname{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cname button{all:unset;cursor:pointer;font-weight:600}
 .cname .ty{color:var(--dim);font-size:12px}
-.t .pl{display:block;color:var(--dim);font-size:12px}
 .t tr.thin>*{color:var(--dim)}
+.t .cl2{color:var(--bluefg)}
 .barw{display:flex;align-items:center;gap:8px;justify-content:flex-end}.barw i{display:block;width:60px;height:6px;border-radius:3px;background:var(--line2);overflow:hidden}.barw i b{display:block;height:6px;background:var(--blue)}
+.gap{display:flex;align-items:center;gap:10px;justify-content:flex-end}.gap .v{font-weight:700;min-width:46px}
+.gap i{position:relative;display:block;width:120px;height:10px;border-radius:5px;background:var(--line)}
+.gap i em{position:absolute;left:50%;top:-3px;width:1px;height:16px;background:var(--dim)}
+.gap i b{position:absolute;top:0;height:10px;border-radius:5px}
+.small{display:block;font-size:12px;color:var(--dim);font-weight:400}
 .dash{color:var(--dim)}
-.empty{padding:22px!important;text-align:center!important;color:var(--muted)}
+.empty{padding:22px!important;text-align:center!important;color:var(--muted);white-space:normal!important}
 aside.dr{flex:1 1 330px;min-width:290px;max-width:430px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:12px;position:sticky;top:12px}
 .dr h2{margin:2px 0 0;font-size:22px;font-weight:600}
 .dr .kick{font-size:12px;color:var(--bluefg);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
 .units{display:flex;flex-wrap:wrap;gap:7px}
-.u{padding:4px 10px;border-radius:999px;border:1.5px solid;font-size:13px}.u.k{font-weight:700}
-.c1{border-color:#9aa0aa}.c2{border-color:#3fae6e}.c3{border-color:#3d8ff0}.c4{border-color:#b26ef0}.c5{border-color:#e0a030}.ce{border-color:var(--line2);border-style:dashed}
+.u{padding:4px 10px;border-radius:999px;border:1.5px solid var(--line2);font-size:13px}.u.k{font-weight:700}
+.c1{border-color:#9aa0aa}.c2{border-color:#3fae6e}.c3{border-color:#3d8ff0}.c4{border-color:#b26ef0}.c5{border-color:#e0a030}.c6,.c7{border-color:var(--fg)}.ce{border-style:dashed}
 .note{margin:0;font-size:13px;color:var(--muted)}
 .box{padding:11px 12px;border-radius:10px;background:var(--seg);font-size:13px}
-.box .lab{color:var(--dim);font-size:12px;margin-bottom:2px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.two .cl{background:var(--bluebg)}.two .me{background:var(--amberbg)}
-.two .num{font-size:19px;font-weight:600}
-.guides{display:flex;flex-wrap:wrap;gap:8px}.guides a{padding:6px 10px;border-radius:8px;background:var(--bluebg);font-size:13px;text-decoration:none}
+.box .lab,.glab{color:var(--dim);font-size:12px;margin-bottom:2px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.three .box{background:var(--bluebg)}.three .num{font-size:18px;font-weight:600}
+.guides{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.guides a{padding:6px 10px;border-radius:8px;background:var(--bluebg);font-size:13px;text-decoration:none}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{flex:1 1 220px;padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.stat .lab{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--amberfg)}
+.stat .num{font-size:26px;font-weight:600}.stat .sub{font-size:13px;color:var(--muted)}
 details.help{position:relative}
 details.help>summary{list-style:none;cursor:pointer}details.help>summary::-webkit-details-marker{display:none}
-.helpbody{position:absolute;right:0;top:44px;z-index:5;width:min(460px,86vw);padding:6px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line2);box-shadow:0 12px 32px rgba(0,0,0,.28);font-size:14px;color:var(--muted)}
+.helpbody{position:absolute;right:0;top:44px;z-index:5;width:min(480px,88vw);padding:6px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line2);box-shadow:0 12px 32px rgba(0,0,0,.28);font-size:14px;color:var(--muted)}
 .helpbody b{color:var(--fg)}
 footer{font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding-top:14px}
-@media (max-width:720px){.wrapw{padding:0 16px}h1{font-size:26px}aside.dr{position:static;max-width:none}}
+[hidden]{display:none!important}
+@media (max-width:720px){.wrapw{padding:0 16px}h1{font-size:25px}aside.dr{position:static;max-width:none}.tabs button span{display:none}}
 </style>
 </head>
 <body>
-<div class="bar"><div class="wrapw top">
+<div class="bar"><div class="wrapw">
+<div class="top">
 <div class="logo" aria-hidden="true">TL</div><span class="brand">Tobsss Lab</span>
 <span style="color:var(--dim)">/</span><b id="who"></b>
 <span class="chip"><span data-t="patch"></span> <span id="patch"></span> · <span data-t="updated"></span> <span id="updated"></span></span>
 <div class="sp"></div>
 <details class="help"><summary class="ibtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"></path><circle cx="12" cy="17.5" r=".6" fill="currentColor"></circle></svg><span data-t="howTo"></span></summary>
-<div class="helpbody"><p data-th="helpPicks"></p><p data-th="helpBadges"></p><p data-t="helpWindows"></p><p data-t="helpClick"></p></div></details>
+<div class="helpbody"><p data-th="helpTabs"></p><p data-th="helpBadges"></p><p data-t="helpData"></p></div></details>
 <button type="button" class="ibtn" id="theme"></button>
 <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></div>
+</div>
+<div class="tabs" role="tablist" id="tabs">
+<button type="button" role="tab" id="tab-practice" aria-controls="p-practice" data-tab="practice"><b data-t="tPractice"></b> <span data-t="tPracticeSub"></span></button>
+<button type="button" role="tab" id="tab-meta" aria-controls="p-meta" data-tab="meta"><b data-t="tMeta"></b> <span data-t="tMetaSub"></span></button>
+<button type="button" role="tab" id="tab-review" aria-controls="p-review" data-tab="review" class="rv"><b data-t="tReview"></b> <span data-t="tReviewSub"></span></button>
+</div>
+</div></div>
+
+<div class="cbar"><div class="wrapw crow" role="group" id="climberbar">
+<span class="ctitle" data-t="climberData"></span>
+<div class="fl"><span class="l" data-t="window"></span><div class="seg" role="group" id="win">
+<button type="button" data-v="whole patch" data-t="wholePatch"></button><button type="button" data-v="last 5 days" data-t="last5"></button><button type="button" data-v="last 3 days" data-t="last3"></button><button type="button" data-v="last 24h" data-t="last24"></button></div></div>
+<div class="fl" id="srvwrap"><span class="l" data-t="servers"></span><div class="pills" id="servers"></div></div>
+<div class="fl" id="typewrap"><span class="l" data-t="compType"></span><div class="pills" id="types"></div></div>
+<label class="chk"><input type="checkbox" id="sit"><span data-t="showSit"></span></label>
 </div></div>
 
 <div class="wrapw"><main>
-<section aria-labelledby="picksh">
-<h1 id="picksh" data-t="picksTitle"></h1>
-<p class="lead" data-t="picksLead"></p>
-<div class="picks" id="picks"></div>
-</section>
-
-<h2 class="sec" data-t="allComps"></h2>
-<section class="filters" aria-label="Filters">
-<div class="fbox cl"><h3 data-t="climberFilters"></h3><div class="frow">
-<div class="fl"><span data-t="window"></span><div class="seg" role="group" id="win" data-t-label="window">
-<button type="button" data-v="whole patch" data-t="wholePatch"></button><button type="button" data-v="last 5 days" data-t="last5"></button><button type="button" data-v="last 3 days" data-t="last3"></button><button type="button" data-v="last 24h" data-t="last24"></button></div></div>
-<div class="fl" id="srvwrap"><span data-t="servers"></span><div class="srv" id="servers"></div></div>
-<div class="fl"><span data-t="rankBy"></span><div class="seg" role="group" id="rank">
-<button type="button" data-v="rec" data-t="rankRec"></button><button type="button" data-v="top4" data-t="rankTop4"></button><button type="button" data-v="avg" data-t="rankAvg"></button><button type="button" data-v="win" data-t="rankWin"></button></div></div>
-</div></div>
-<div class="fbox me"><h3 data-t="yourFilters"></h3><div class="frow">
-<div class="fl"><span data-t="yourGames"></span><div class="seg" role="group" id="you">
-<button type="button" data-v="patch" data-t="thisPatch"></button><button type="button" data-v="set" data-t="wholeSet"></button></div></div>
-<label class="chk"><input type="checkbox" id="badged"><span data-t="showBadged"></span></label>
-</div></div>
-</section>
 <p class="warn" id="small" hidden data-t="smallSample"></p>
 
-<div class="split">
-<div class="tbox"><table class="t">
-<thead><tr>
-<th scope="col" class="c0" style="width:30%" data-t="comp"></th>
-<th scope="col" class="cl wr" data-t="climberGames"></th>
-<th scope="col" class="cl" data-t="winPct"></th>
-<th scope="col" class="cl" data-t="avgPlace"></th>
-<th scope="col" class="cl" data-t="top4"></th>
-<th scope="col" class="me sep wr" data-t="youGames"></th>
-<th scope="col" class="me" data-t="winPct"></th>
-<th scope="col" class="me" data-t="avgPlace"></th>
-<th scope="col" class="me" data-t="top4"></th>
-</tr></thead>
-<tbody id="rows"></tbody></table></div>
+<section id="p-practice" role="tabpanel" aria-labelledby="tab-practice">
+<h1 data-t="pTitle"></h1>
+<p class="lead" data-t="pLead" style="margin-bottom:16px"></p>
+<ol class="plist" id="plist"></ol>
+<div class="rot" id="rot" style="margin-top:12px"></div>
+</section>
+
+<section id="p-meta" role="tabpanel" aria-labelledby="tab-meta" hidden>
+<div class="hd"><div><h1 data-t="mTitle"></h1><p class="lead" data-t="mLead"></p></div><span class="count" id="mcount"></span></div>
+<div class="split" style="margin-top:16px">
+<div class="tbox"><table class="t" id="mtable"><thead><tr>
+<th scope="col" class="c0" style="width:32%" data-k="comp"><button type="button" data-t="comp"></button></th>
+<th scope="col" class="cl" data-k="cg"><button type="button" data-t="climberGames"></button></th>
+<th scope="col" class="cl" data-k="cp"><button type="button" data-t="players"></button></th>
+<th scope="col" class="cl" data-k="ctop4"><button type="button" data-t="top4"></button></th>
+<th scope="col" class="cl" data-k="cavg"><button type="button" data-t="avg"></button></th>
+<th scope="col" class="cl" data-k="cwin"><button type="button" data-t="win"></button></th>
+<th scope="col" class="me sep" data-k="sg"><button type="button" data-t="yourSetGames"></button></th>
+</tr></thead><tbody id="mrows"></tbody></table></div>
 <aside class="dr" id="drawer" aria-live="polite"></aside>
 </div>
+</section>
+
+<section id="p-review" role="tabpanel" aria-labelledby="tab-review" hidden>
+<div class="hd"><div><h1 data-t="rTitle"></h1><p class="lead" data-t="rLead"></p></div>
+<div class="fl"><span class="l" data-t="yourFrom"></span><div class="seg am" role="group" id="you"><button type="button" data-v="patch" data-t="thisPatch"></button><button type="button" data-v="set" data-t="wholeSet"></button></div></div></div>
+<div class="stats" id="rstats" style="margin-top:16px"></div>
+<div class="tbox" style="margin-top:16px"><table class="t" id="rtable"><thead><tr>
+<th scope="col" class="c0" style="width:30%" data-k="comp"><button type="button" data-t="yourComps"></button></th>
+<th scope="col" class="me" data-k="yg"><button type="button" data-t="yourGames"></button></th>
+<th scope="col" class="me" data-k="y4"><button type="button" data-t="yourTop4"></button></th>
+<th scope="col" class="cl" data-k="ctop4"><button type="button" data-t="climbTop4"></button></th>
+<th scope="col" data-k="gap"><button type="button" data-t="gapPts"></button></th>
+<th scope="col" class="me" data-k="ya"><button type="button" data-t="yourAvg"></button></th>
+<th scope="col" class="cl" data-k="cavg"><button type="button" data-t="climbAvg"></button></th>
+</tr></thead><tbody id="rrows"></tbody></table></div>
+<div class="empty-box" id="rfew" style="margin-top:12px"></div>
+<p class="note" data-t="rNote" style="margin-top:4px"></p>
+</section>
 
 <footer>__DISCLAIMER__</footer>
 </main></div>
@@ -167,64 +200,89 @@ footer{font-size:12px;color:var(--dim);border-top:1px solid var(--line);padding-
 var D=JSON.parse(document.getElementById('data').textContent);
 var T={
  en:{patch:'Patch',updated:'updated',howTo:'How to read this',
-  picksTitle:'Worth your games this patch',picksLead:'Comps the top climbers do well with that you have barely played, or not touched in the last 7 days. They follow the climber filters below.',
-  noPicks:'No picks right now: you already play the comps the climbers do best with in this selection.',seeBoard:'See the board →',climberTop4:'climber top 4 rate',
-  pickLearn0:function(g,a,w){return g+' climber games, avg '+a+', '+w+'% wins. You: never played it this set.'},
-  pickLearn:function(g,a,w,n){return g+' climber games, avg '+a+', '+w+'% wins. You: '+n+(n===1?' game':' games')+' this set.'},
-  pickRevisit:function(w,n){return 'You won '+w+' of '+n+' this set, but haven\u2019t played it in the last 7 days.'},
-  allComps:'All comps',climberFilters:'Top climbers',yourFilters:'Your games',window:'Window',wholePatch:'Patch',last5:'5 days',last3:'3 days',last24:'24 h',
-  servers:'Servers',rankBy:'Rank by',rankRec:'Recommended',rankTop4:'Top 4 %',rankAvg:'Avg place',rankWin:'Win %',yourGames:'From',thisPatch:'This patch',wholeSet:'Whole set',showBadged:'Badged comps only',
+  tPractice:'Practice',tPracticeSub:'· what to play more',tMeta:'Meta',tMetaSub:'· what climbers win with',tReview:'Review',tReviewSub:'· you vs the climbers',
+  climberData:'Climber data',window:'Window',wholePatch:'Patch',last5:'5 days',last3:'3 days',last24:'24 h',servers:'Servers',compType:'Comp type',showSit:'Show situational comps',
   smallSample:'24 h has few climber games: most comps fall under 20 games and are faded. Read it as a hint, not a trend.',
-  comp:'Comp',climberGames:'Climber games',winPct:'Win %',avgPlace:'Avg',top4:'Top 4 %',youGames:'You · games',players:'players',
-  learn:'Learn',revisit:'Revisit',rotation:'In rotation',emptyAny:'No climber games in this window yet.',
+  pTitle:'Play these more',pLead:'The comps the top climbers do best with that you’ve barely played, or haven’t touched in a week. At most two of the same kind (rerolls, Fast 8, Fast 9), so you practise more than one style. Situational comps are never picked.',
+  noPicks:'No picks right now: you already play the comps the climbers do best with in this selection. Try another window or comp type.',
+  boardGuides:'Board & guides →',top4Games:function(g){return 'climber top 4 · '+g+' games'},
+  whyLearn0:'Strong for the climbers, and you haven’t played it this set.',
+  whyLearn:function(n){return 'Strong for the climbers, and you’ve played it '+n+(n===1?' time':' times')+' this set.'},
+  whyRevisit:function(n){return 'You know it ('+n+' games this set) but haven’t played it in the last 7 days.'},
+  rotation:'Already in your rotation (played in the last 7 days):',seeMeta:'See every comp in Meta →',
+  mTitle:'What the climbers win with',mLead:'Every comp the fastest climbers in Master+ played in this window. Click a column to sort by it; click again to reverse. Comps under 20 games are faded and listed last.',
+  comps:function(n,s){return n+' comps'+(s?' · '+s+' situational hidden':'')},
+  comp:'Comp',climberGames:'Climber games',players:'Players',top4:'Top 4 %',avg:'Avg',win:'Win %',yourSetGames:'Your games · set',
+  rTitle:'You vs the climbers',rLead:'The comps you play, and how your top 4 rate compares with the climbers’ on the same comp. Worst gap first: that’s where practice pays most.',
+  yourFrom:'Your games from',thisPatch:'This patch',wholeSet:'Whole set',yourComps:'Your comps (3+ games)',yourGames:'Your games',yourTop4:'Your top 4 %',climbTop4:'Climbers’ top 4 %',gapPts:'Gap (points)',yourAvg:'Your avg',climbAvg:'Climbers’ avg',
+  sGames:'Your games',sGamesSub:function(n){return 'on '+n+(n===1?' comp':' comps')},sTop4:'Your top 4 %',sAvg:'Your average',climbOverall:function(v){return 'climbers overall: '+v},
+  few:'Too few games to compare (1–2):',noFew:'Every comp you played has 3+ games.',noneReview:'No comps with 3 or more of your games in this selection yet.',luck:function(n){return 'only '+n+' games: could be luck'},
+  rNote:'Gap = your top 4 % minus the climbers’ on the same comp, in the window and servers above. With under 10 games a gap can be luck: read the big ones first.',
+  learn:'Learn',revisit:'Revisit',inrot:'In rotation',situational:'Situational',emptyAny:'No climber games in this selection yet.',
   noBoard:'No board on file for this comp.',pickComp:'Click a comp in the table to see its board.',star:'★ = the units that hold the items. Ring colour = cost.',
-  traits:'Active traits',traitsEmblem:'Active traits (with the emblem)',emblem:function(t){return t+' emblem'},listed:'Listed by',guides:'Guides',
-  variations:'Variations',climbers:'Climbers',you:'You',games:'games',game:'game',avg:'avg',winShort:'win',fewGames:'Not enough games to judge',noneYet:'Not played yet',
-  helpPicks:'<b>Picks</b> are the comps most worth your games: strong for the top climbers in the window and servers you selected, and new to you or not played lately.',
-  helpBadges:'<b>Learn</b>: you\u2019ve played it 2 times or fewer this set. <b>Revisit</b>: you know it (3+ games this set) but haven\u2019t played it in the last 7 days. <b>In rotation</b>: you played it in the last 7 days. Badges go only on comps doing well for climbers, ranked mostly by top 4, with win rate and how much climbers play it.',
-  helpWindows:'Windows count climber games from the start of the patch or from the last 5 days, 3 days or 24 hours. Your columns follow \u201cFrom\u201d. Only finished games; nothing live.',
-  helpClick:'Click a comp to see its board, traits and guides.',lightMode:'Light mode',darkMode:'Dark mode'},
+  traits:'Active traits',traitsEmblem:'Active traits (with the emblem)',emblem:function(x){return x+' emblem'},listed:'Listed by',guides:'Guides',variations:'Variations',
+  drawerGames:function(g,p){return g+' climber games by '+p+' players.'},
+  helpTabs:'<b>Practice</b> lists the five comps most worth your games. <b>Meta</b> shows every comp the climbers play, sortable. <b>Review</b> compares your top 4 rate with the climbers’ on each comp you play. The climber bar on top applies to all three.',
+  helpBadges:'<b>Learn</b>: strong for climbers and you’ve played it 2 times or fewer this set. <b>Revisit</b>: you know it (3+ games) but haven’t played it in 7 days. <b>In rotation</b>: strong and you play it now. Picks lean mostly on climber top 4, then average, win rate and how much climbers play each comp.',
+  helpData:'Only finished games; nothing live. Climbers = the players on each server who gained the most LP in Master+ recently.',
+  lightMode:'Light mode',darkMode:'Dark mode'},
  pt:{patch:'Patch',updated:'atualizado em',howTo:'Como ler',
-  picksTitle:'Vale seus jogos neste patch',picksLead:'Comps que vão bem para os top climbers e que você quase não jogou, ou não joga há 7 dias. Seguem os filtros de climbers abaixo.',
-  noPicks:'Nenhuma sugestão agora: você já joga as comps que mais rendem para os climbers nesta seleção.',seeBoard:'Ver o tabuleiro →',climberTop4:'top 4 dos climbers',
-  pickLearn0:function(g,a,w){return g+' jogos de climbers, média '+a+', '+w+'% de vitórias. Você: nunca jogou neste set.'},
-  pickLearn:function(g,a,w,n){return g+' jogos de climbers, média '+a+', '+w+'% de vitórias. Você: '+n+(n===1?' jogo':' jogos')+' neste set.'},
-  pickRevisit:function(w,n){return 'Você venceu '+w+' de '+n+' neste set, mas não joga há 7 dias.'},
-  allComps:'Todas as comps',climberFilters:'Top climbers',yourFilters:'Seus jogos',window:'Janela',wholePatch:'Patch',last5:'5 dias',last3:'3 dias',last24:'24 h',
-  servers:'Servidores',rankBy:'Ordenar por',rankRec:'Recomendado',rankTop4:'Top 4 %',rankAvg:'Média',rankWin:'Win %',yourGames:'Jogos de',thisPatch:'Este patch',wholeSet:'Set inteiro',showBadged:'Só comps com selo',
+  tPractice:'Treino',tPracticeSub:'· o que jogar mais',tMeta:'Meta',tMetaSub:'· o que os climbers jogam',tReview:'Análise',tReviewSub:'· você vs os climbers',
+  climberData:'Dados dos climbers',window:'Janela',wholePatch:'Patch',last5:'5 dias',last3:'3 dias',last24:'24 h',servers:'Servidores',compType:'Tipo de comp',showSit:'Mostrar comps situacionais',
   smallSample:'24 h têm poucos jogos de climbers: a maioria das comps fica abaixo de 20 jogos e aparece apagada. Leia como um sinal, não como tendência.',
-  comp:'Comp',climberGames:'Jogos dos climbers',winPct:'Win %',avgPlace:'Média',top4:'Top 4 %',youGames:'Você · jogos',players:'jogadores',
-  learn:'Aprender',revisit:'Revisitar',rotation:'Na rotação',emptyAny:'Ainda não há jogos de climbers nesta janela.',
+  pTitle:'Jogue mais estas',pLead:'As comps que mais rendem para os top climbers e que você quase não jogou, ou não joga há uma semana. No máximo duas do mesmo tipo (reroll, Fast 8, Fast 9), para você treinar mais de um estilo. Comps situacionais nunca entram.',
+  noPicks:'Nenhuma sugestão agora: você já joga as comps que mais rendem para os climbers nesta seleção. Tente outra janela ou tipo de comp.',
+  boardGuides:'Tabuleiro e guias →',top4Games:function(g){return 'top 4 dos climbers · '+g+' jogos'},
+  whyLearn0:'Forte nos climbers, e você não jogou neste set.',
+  whyLearn:function(n){return 'Forte nos climbers, e você jogou '+n+(n===1?' vez':' vezes')+' neste set.'},
+  whyRevisit:function(n){return 'Você conhece ('+n+' jogos neste set), mas não joga há 7 dias.'},
+  rotation:'Já na sua rotação (jogadas nos últimos 7 dias):',seeMeta:'Ver todas as comps em Meta →',
+  mTitle:'O que os climbers estão jogando',mLead:'Todas as comps que os climbers mais rápidos do Mestre+ jogaram nesta janela. Clique numa coluna para ordenar; clique de novo para inverter. Comps com menos de 20 jogos aparecem apagadas e no fim.',
+  comps:function(n,s){return n+' comps'+(s?' · '+s+' situacionais ocultas':'')},
+  comp:'Comp',climberGames:'Jogos dos climbers',players:'Jogadores',top4:'Top 4 %',avg:'Média',win:'Win %',yourSetGames:'Seus jogos · set',
+  rTitle:'Você vs os climbers',rLead:'As comps que você joga e como sua taxa de top 4 se compara à dos climbers na mesma comp. Maior diferença primeiro: é onde o treino rende mais.',
+  yourFrom:'Seus jogos de',thisPatch:'Este patch',wholeSet:'Set inteiro',yourComps:'Suas comps (3+ jogos)',yourGames:'Seus jogos',yourTop4:'Seu top 4 %',climbTop4:'Top 4 % dos climbers',gapPts:'Diferença (pontos)',yourAvg:'Sua média',climbAvg:'Média dos climbers',
+  sGames:'Seus jogos',sGamesSub:function(n){return 'em '+n+(n===1?' comp':' comps')},sTop4:'Seu top 4 %',sAvg:'Sua média',climbOverall:function(v){return 'climbers no geral: '+v},
+  few:'Poucos jogos para comparar (1–2):',noFew:'Todas as comps que você jogou têm 3+ jogos.',noneReview:'Ainda não há comps com 3 ou mais jogos seus nesta seleção.',luck:function(n){return 'só '+n+' jogos: pode ser sorte'},
+  rNote:'Diferença = seu top 4 % menos o dos climbers na mesma comp, na janela e nos servidores acima. Com menos de 10 jogos a diferença pode ser sorte: leia primeiro as grandes.',
+  learn:'Aprender',revisit:'Revisitar',inrot:'Na rotação',situational:'Situacional',emptyAny:'Ainda não há jogos de climbers nesta seleção.',
   noBoard:'Sem tabuleiro cadastrado para esta comp.',pickComp:'Clique numa comp da tabela para ver o tabuleiro.',star:'★ = as unidades que carregam os itens. A cor do anel é o custo.',
-  traits:'Sinergias ativas',traitsEmblem:'Sinergias ativas (com o emblema)',emblem:function(t){return 'Emblema de '+t},listed:'Listada por',guides:'Guias',
-  variations:'Variações',climbers:'Climbers',you:'Você',games:'jogos',game:'jogo',avg:'média',winShort:'win',fewGames:'Poucos jogos para comparar',noneYet:'Ainda não jogou',
-  helpPicks:'<b>Sugestões</b> são as comps que mais valem seus jogos: fortes para os top climbers na janela e nos servidores escolhidos, e novas para você ou fora da sua rotação.',
-  helpBadges:'<b>Aprender</b>: você jogou 2 vezes ou menos neste set. <b>Revisitar</b>: você conhece (3+ jogos neste set), mas não joga há 7 dias. <b>Na rotação</b>: você jogou nos últimos 7 dias. Os selos só aparecem em comps que vão bem para os climbers, ordenadas principalmente por top 4, com taxa de vitória e o quanto os climbers jogam.',
-  helpWindows:'As janelas contam os jogos dos climbers desde o início do patch ou dos últimos 5 dias, 3 dias ou 24 horas. Suas colunas seguem \u201cJogos de\u201d. Só jogos terminados; nada ao vivo.',
-  helpClick:'Clique numa comp para ver tabuleiro, sinergias e guias.',lightMode:'Modo claro',darkMode:'Modo escuro'}};
+  traits:'Sinergias ativas',traitsEmblem:'Sinergias ativas (com o emblema)',emblem:function(x){return 'Emblema de '+x},listed:'Listada por',guides:'Guias',variations:'Variações',
+  drawerGames:function(g,p){return g+' jogos de climbers, de '+p+' jogadores.'},
+  helpTabs:'<b>Treino</b> lista as cinco comps que mais valem seus jogos. <b>Meta</b> mostra todas as comps dos climbers, com ordenação. <b>Análise</b> compara sua taxa de top 4 com a dos climbers em cada comp que você joga. A barra de climbers no topo vale para as três.',
+  helpBadges:'<b>Aprender</b>: forte nos climbers e você jogou 2 vezes ou menos neste set. <b>Revisitar</b>: você conhece (3+ jogos), mas não joga há 7 dias. <b>Na rotação</b>: forte e você joga agora. As sugestões seguem principalmente o top 4 dos climbers, depois a média, a taxa de vitória e o quanto os climbers jogam cada comp.',
+  helpData:'Só jogos terminados; nada ao vivo. Climbers = os jogadores de cada servidor que mais ganharam PDL no Mestre+ recentemente.',
+  lightMode:'Modo claro',darkMode:'Modo escuro'}};
 var PT_TRAITS={'Hyperpop':'Hiperpop','Beach Pop':'Pop Praiana','Swiftstriker':'Percussionista Veloz','Choreographer':'Coreógrafo','Classical':'Música Clássica','Manager':'Empresário','Slayer':'Dizimador','Juggernaut':'Colosso','Encore':'Bis','Arcanist':'Arcanista','Bodyguard':'Guarda-Costas','Frontman':'Líder de Banda','Mystical Instrument':'Instrumentos Místicos','Prodigy':'Prodígio','Renegade':'Renegado','Superstar':'Superestrela','Trickshot':'Disparador Elusivo'};
+var TYPE_ORDER=['Fast 8','Fast 9','1-cost reroll','2-cost reroll','3-cost reroll'];
+var TYPE_SHORT={'Fast 8':'Fast 8','Fast 9':'Fast 9','1-cost reroll':'Reroll 1','2-cost reroll':'Reroll 2','3-cost reroll':'Reroll 3'};
 var PT_TYPES={'1-cost reroll':'Reroll de custo 1','2-cost reroll':'Reroll de custo 2','3-cost reroll':'Reroll de custo 3'};
 var PT_LINES={'main':'principal','high cap':'força máxima','max cap':'força máxima'};
 var REG_NAMES={br1:'BR',na1:'NA',euw1:'EUW',eun1:'EUNE',kr:'KR',jp1:'JP',other:'?'};
-var L='en';
-try{var sv=localStorage.getItem('lab-lang');if(sv==='en'||sv==='pt')L=sv;else if((navigator.language||'').toLowerCase().indexOf('pt')===0)L='pt';}catch(e){if((navigator.language||'').toLowerCase().indexOf('pt')===0)L='pt';}
-var THEME=null;try{var th=localStorage.getItem('lab-theme');if(th==='light'||th==='dark')THEME=th;}catch(e){}
+var L='en',pref=(navigator.language||'').toLowerCase().indexOf('pt')===0?'pt':'en';
+try{var sv=localStorage.getItem('lab-lang');L=(sv==='en'||sv==='pt')?sv:pref}catch(e){L=pref}
+var THEME=null;try{var th=localStorage.getItem('lab-theme');if(th==='light'||th==='dark')THEME=th}catch(e){}
 var t=function(k){return T[L][k]};
 var tr8=function(x){return L==='pt'&&PT_TRAITS[x]||x};
 var typ=function(x){return L==='pt'&&PT_TYPES[x]||x};
 var num=function(s){return L==='pt'?s.replace('.',','):s};
 var f1=function(v){return v==null?'—':num(Number(v).toFixed(1))};
 var f2=function(v){return v==null?'—':num(Number(v).toFixed(2))};
+var fint=function(v){return Number(v).toLocaleString(L==='pt'?'pt-BR':'en-US')};
 var lines=function(s){if(L!=='pt'||!s)return s;Object.keys(PT_LINES).forEach(function(k){s=s.split(k+' ').join(PT_LINES[k]+' ')});return s};
 var el=function(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+var info=function(c){return D.info[c]||null};
+var fam=function(c){var I=info(c),x=I&&I.type||'';return x.indexOf('reroll')>=0?'reroll':(x||'other')};
 var REGS=(D.regs||[]).slice(),SEL={};REGS.forEach(function(k){SEL[k]=true});
-var S={win:'whole patch',rank:'rec',you:'patch',badged:false,open:null};
-var sysLight=function(){return window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches};
+var TYPES=TYPE_ORDER.filter(function(x){return Object.keys(D.info).some(function(c){return D.info[c].type===x})}),TSEL={};TYPES.forEach(function(x){TSEL[x]=true});
+var PATCH={};D.rows.forEach(function(r){if(r.window==='whole patch')PATCH[r.comp]=r});
+var S={tab:'practice',win:'whole patch',sit:false,you:'patch',msort:{k:'cg',d:-1},rsort:{k:'gap',d:1},open:null};
+var sysLight=function(){return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)};
 var isLight=function(){return THEME?THEME==='light':sysLight()};
 var SUN='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>';
 var MOON='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>';
 function applyTheme(){if(THEME)document.documentElement.setAttribute('data-theme',THEME);else document.documentElement.removeAttribute('data-theme');
-  var b=document.getElementById('theme');b.innerHTML=isLight()?MOON:SUN;b.setAttribute('aria-label',isLight()?t('darkMode'):t('lightMode'));b.title=b.getAttribute('aria-label');}
+  var b=document.getElementById('theme');b.innerHTML=isLight()?MOON:SUN;b.setAttribute('aria-label',isLight()?t('darkMode'):t('lightMode'));b.title=b.getAttribute('aria-label')}
 function texts(){
   document.documentElement.lang=L==='pt'?'pt-BR':'en';
   Array.prototype.forEach.call(document.querySelectorAll('[data-t]'),function(e){e.textContent=t(e.getAttribute('data-t'))});
@@ -232,113 +290,157 @@ function texts(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===L?'true':'false')});
   document.getElementById('who').textContent=D.player;document.getElementById('patch').textContent=D.patch;
   var up=new Date(D.updated);document.getElementById('updated').textContent=isNaN(up)?D.updated:up.toLocaleString(L==='pt'?'pt-BR':undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  [['win','window'],['rank','rankBy'],['you','yourGames']].forEach(function(p){document.getElementById(p[0]).setAttribute('aria-label',t(p[1]))});
+  document.getElementById('climberbar').setAttribute('aria-label',t('climberData'));document.getElementById('win').setAttribute('aria-label',t('window'));document.getElementById('you').setAttribute('aria-label',t('yourFrom'));
 }
-function segs(){['win','rank','you'].forEach(function(id){Array.prototype.forEach.call(document.getElementById(id).querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===S[id]?'true':'false')})})}
+function pills(boxId,wrapId,keys,state,label){
+  var box=document.getElementById(boxId);
+  keys.forEach(function(k){var lb=el('label','on'),cb=document.createElement('input');cb.type='checkbox';cb.checked=true;
+    cb.addEventListener('change',function(){if(!cb.checked&&keys.filter(function(x){return state[x]}).length===1){cb.checked=true;return}
+      state[k]=cb.checked;lb.className=cb.checked?'on':'';draw()});
+    lb.appendChild(cb);lb.appendChild(el('span',null,label(k)));box.appendChild(lb)});
+  if(keys.length<2)document.getElementById(wrapId).hidden=true;
+}
 function agg(r){
-  if(!r.reg)return r;
   var g=0,p=0,ps=0,t4=0,wn=0,v={};
-  REGS.forEach(function(k){var x=r.reg[k];if(!x||!SEL[k])return;g+=x[0];p+=x[1];ps+=x[2];t4+=x[3];wn+=x[4];
-    Object.keys(x[5]).forEach(function(l){v[l]=(v[l]||0)+x[5][l]})});
+  if(r.reg){REGS.forEach(function(k){var x=r.reg[k];if(!x||!SEL[k])return;g+=x[0];p+=x[1];ps+=x[2];t4+=x[3];wn+=x[4];
+    Object.keys(x[5]).forEach(function(l){v[l]=(v[l]||0)+x[5][l]})})}
   var o={};Object.keys(r).forEach(function(k){o[k]=r[k]});
-  o.cg=g;o.cp=p;o.cavg=g?Math.round(100*ps/g)/100:null;o.ctop4=g?Math.round(1000*t4/g)/10:null;o.cwin=g?Math.round(1000*wn/g)/10:null;
+  o.cg=g;o.cp=p;o.cps=ps;o.ct4=t4;o.cavg=g?Math.round(100*ps/g)/100:null;o.ctop4=g?Math.round(1000*t4/g)/10:null;o.cwin=g?Math.round(1000*wn/g)/10:null;
   o.lines=Object.keys(v).sort(function(a,b){return v[b]-v[a]||(a<b?-1:1)}).map(function(l){return l+' '+Math.round(100*v[l]/g)+'%'}).join(' · ');
   return o;
 }
 function mask(){var m=0;REGS.forEach(function(k,i){if(SEL[k])m|=1<<i});return String(m)}
-function serverBoxes(){
-  var box=document.getElementById('servers');
-  REGS.forEach(function(k){var lb=el('label','on'),cb=document.createElement('input');cb.type='checkbox';cb.checked=true;
-    cb.addEventListener('change',function(){if(!cb.checked&&REGS.filter(function(x){return SEL[x]}).length===1){cb.checked=true;return;}
-      SEL[k]=cb.checked;lb.className=cb.checked?'on':'';draw()});
-    lb.appendChild(cb);lb.appendChild(document.createTextNode(REG_NAMES[k]||k));box.appendChild(lb)});
-  if(REGS.length<2)document.getElementById('srvwrap').hidden=true;
-}
+function typeOk(c){var I=info(c),x=I&&I.type;return !x||TYPES.indexOf(x)<0||TSEL[x]}
+function isSit(c){var I=info(c);return !!(I&&I.sit)}
 function compute(){
-  var rows=D.rows.filter(function(r){return r.window===S.win}).map(agg).filter(function(r){return r.cg>0});
+  var all=D.rows.filter(function(r){return r.window===S.win}).map(agg);
   var order=((D.rk&&D.rk.order[S.win])||{})[mask()]||[],names=(D.rk&&D.rk.names)||[];
   var pos={};order.forEach(function(ix,i){pos[names[ix]]=i});
-  var well=Math.ceil(order.length/3);
-  rows.forEach(function(r){var m=D.mine[r.comp]||{sg:0,savg:null,stop4:null,swin:null,r7:0};r.m=m;
-    r.big=r.cg>=20;r.pos=r.comp in pos?pos[r.comp]:9999;
-    r.prio=(r.big&&r.pos<well)?(m.sg<=2?1:(m.r7===0?2:3)):0;});
-  return rows;
+  var ranked=order.map(function(ix){return names[ix]}).filter(function(c){return typeOk(c)&&!isSit(c)});
+  var well={};ranked.slice(0,Math.ceil(ranked.length/3)).forEach(function(c){well[c]=1});
+  all.forEach(function(r){var m=D.mine[r.comp]||{sg:0,savg:null,stop4:null,swin:null,r7:0};r.m=m;r.sg=m.sg;
+    r.sit=isSit(r.comp);r.big=r.cg>=20;r.pos=r.comp in pos?pos[r.comp]:9999;
+    r.prio=well[r.comp]?(m.sg<=2?1:(m.r7===0?2:3)):0});
+  return all;
 }
-function key(r){return S.rank==='avg'?-(r.cavg==null?9:r.cavg):S.rank==='top4'?(r.ctop4==null?-1:r.ctop4):(r.cwin==null?-1:r.cwin)}
-var BADGE=[null,['learn','b1'],['revisit','b2'],['rotation','b3']];
-function badge(p){return p?el('span','badge '+BADGE[p][1],t(BADGE[p][0])):null}
-function openComp(name){S.open=name;draw();var d=document.getElementById('drawer');if(window.innerWidth<1000&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'start'})}
-function picks(rows){
-  var box=document.getElementById('picks');box.textContent='';
-  var ps=rows.filter(function(r){return r.prio===1||r.prio===2}).sort(function(a,b){return a.prio-b.prio||a.pos-b.pos}).slice(0,3);
-  if(!ps.length){box.appendChild(el('div','empty-picks',t('noPicks')));return}
-  ps.forEach(function(r){
-    var c=el('article','pick'),top=el('div','rowtop');top.appendChild(badge(r.prio));
-    var info=D.info[r.comp];top.appendChild(el('span',null,info&&info.type?typ(info.type):''));c.appendChild(top);
-    c.appendChild(el('h3',null,r.comp));
-    var big=el('div');big.style.cssText='display:flex;align-items:baseline;gap:8px;flex-wrap:wrap';big.appendChild(el('span','big',f1(r.ctop4)+'%'));big.appendChild(el('span','note',t('climberTop4')));c.appendChild(big);
-    var m=r.m,txt;
-    if(r.prio===2){txt=t('pickRevisit')(Math.round((m.swin||0)*m.sg/100),m.sg)}
-    else if(!m.sg){txt=t('pickLearn0')(r.cg,f2(r.cavg),f1(r.cwin))}else{txt=t('pickLearn')(r.cg,f2(r.cavg),f1(r.cwin),m.sg)}
-    c.appendChild(el('p',null,txt));
-    var b=el('button','see',t('seeBoard'));b.type='button';b.addEventListener('click',function(){openComp(r.comp)});c.appendChild(b);
-    box.appendChild(c)});
+function badge(p){var B=[null,['learn','b1'],['revisit','b2'],['inrot','b3']];return el('span','badge '+B[p][1],t(B[p][0]))}
+function goMeta(name){S.tab='meta';S.open=name;draw();var d=document.getElementById('drawer');if(d.scrollIntoView)d.scrollIntoView({block:'nearest'})}
+function practice(rows){
+  var list=document.getElementById('plist');list.textContent='';
+  var cand=rows.filter(function(r){return (r.prio===1||r.prio===2)&&r.cg>0&&!r.sit&&typeOk(r.comp)}).sort(function(a,b){return a.prio-b.prio||a.pos-b.pos});
+  var picks=[],per={},left=[];
+  cand.forEach(function(r){var f=fam(r.comp);if(picks.length<5&&(per[f]||0)<2){picks.push(r);per[f]=(per[f]||0)+1}else left.push(r)});
+  left.forEach(function(r){if(picks.length<5)picks.push(r)});
+  if(!picks.length){var li0=el('li');li0.appendChild(el('p','pwhy',t('noPicks')));list.appendChild(li0)}
+  picks.forEach(function(r,i){
+    var li=el('li'),pn=el('div','pn',String(i+1));pn.setAttribute('aria-hidden','true');li.appendChild(pn);
+    var nm=el('div','pname'),tg=el('div','tag'),I=info(r.comp);tg.appendChild(badge(r.prio));tg.appendChild(el('span',null,I&&I.type?typ(I.type):''));nm.appendChild(tg);nm.appendChild(el('div','nm',r.comp));li.appendChild(nm);
+    var st=el('div','pstat');st.appendChild(el('div','num',f1(r.ctop4)+'%'));st.appendChild(el('div',null,t('top4Games')(fint(r.cg))));li.appendChild(st);
+    var m=r.m;li.appendChild(el('p','pwhy',r.prio===2?t('whyRevisit')(m.sg):(m.sg?t('whyLearn')(m.sg):t('whyLearn0'))));
+    var b=el('button','linkbtn',t('boardGuides'));b.type='button';b.addEventListener('click',function(){goMeta(r.comp)});li.appendChild(b);
+    list.appendChild(li)});
+  var rot=document.getElementById('rot');rot.textContent='';
+  var inrot=rows.filter(function(r){return r.prio===3&&!r.sit&&typeOk(r.comp)}).sort(function(a,b){return a.pos-b.pos}).map(function(r){return r.comp});
+  var sp=el('span');if(inrot.length){sp.appendChild(el('b',null,t('rotation')));sp.appendChild(document.createTextNode(' '+inrot.join(', ')))}rot.appendChild(sp);
+  var go=el('button','linkbtn',t('seeMeta'));go.type='button';go.addEventListener('click',function(){S.tab='meta';draw();window.scrollTo(0,0)});rot.appendChild(go);
 }
-function drawer(rows){
+function sortRows(rows,s){
+  return rows.sort(function(a,b){var d=(b.big?1:0)-(a.big?1:0);if(d)return d;
+    var x=s.k==='comp'?a.comp:a[s.k],y=s.k==='comp'?b.comp:b[s.k];
+    if(x==null&&y==null)return b.cg-a.cg;if(x==null)return 1;if(y==null)return -1;
+    if(typeof x==='string')return s.d*x.localeCompare(y);d=s.d*(x-y);return d||(b.cg-a.cg)});
+}
+function heads(tableId,s){Array.prototype.forEach.call(document.querySelectorAll('#'+tableId+' thead th'),function(th){
+  var k=th.getAttribute('data-k'),b=th.querySelector('button'),txt=t(b.getAttribute('data-t'));
+  if(k===s.k){th.setAttribute('aria-sort',s.d<0?'descending':'ascending');b.textContent=txt+(s.d<0?' ↓':' ↑')}else{th.removeAttribute('aria-sort');b.textContent=txt}})}
+function meta(rows){
+  var vis=rows.filter(function(r){return r.cg>0&&typeOk(r.comp)&&(S.sit||!r.sit)});
+  var hid=S.sit?0:rows.filter(function(r){return r.cg>0&&r.sit&&typeOk(r.comp)}).length;
+  document.getElementById('mcount').textContent=t('comps')(vis.length,hid);
+  sortRows(vis,S.msort);heads('mtable',S.msort);
+  if(!S.open||!vis.some(function(r){return r.comp===S.open})){var f=vis.slice().sort(function(a,b){return a.pos-b.pos})[0];S.open=f?f.comp:null}
+  var tb=document.getElementById('mrows');tb.textContent='';
+  if(!vis.length){var tr0=el('tr'),td0=el('td','empty',t('emptyAny'));td0.colSpan=7;tr0.appendChild(td0);tb.appendChild(tr0)}
+  vis.forEach(function(r){
+    var tr=el('tr',(r.big?'':'thin')+(r.comp===S.open?' sel':''));
+    var th=el('th');th.scope='row';var cn=el('div','cname'),bt=el('button',null,r.comp);bt.type='button';bt.setAttribute('aria-pressed',r.comp===S.open?'true':'false');
+    bt.addEventListener('click',function(){S.open=r.comp;draw()});cn.appendChild(bt);
+    if(r.sit)cn.appendChild(el('span','badge bs',t('situational')));var I=info(r.comp);if(I&&I.type)cn.appendChild(el('span','ty',typ(I.type)));th.appendChild(cn);tr.appendChild(th);
+    tr.appendChild(el('td',null,fint(r.cg)));tr.appendChild(el('td','cl2',String(r.cp)));
+    var t4=el('td'),bw=el('div','barw');bw.appendChild(el('span',null,f1(r.ctop4)));var bi=el('i'),bb=el('b');bb.style.width=Math.max(0,Math.min(100,r.ctop4||0))+'%';bi.appendChild(bb);bw.appendChild(bi);t4.appendChild(bw);tr.appendChild(t4);
+    tr.appendChild(el('td',null,f2(r.cavg)));tr.appendChild(el('td',null,f1(r.cwin)));
+    tr.appendChild(el('td','sep'+(r.sg?'':' dash'),String(r.sg||0)));
+    tb.appendChild(tr)});
+  drawer(vis);
+}
+function drawer(vis){
   var d=document.getElementById('drawer');d.textContent='';
-  var r=rows.filter(function(x){return x.comp===S.open})[0];
+  var r=vis.filter(function(x){return x.comp===S.open})[0];
   if(!r){d.appendChild(el('p','note',t('pickComp')));return}
-  var I=D.info[r.comp],hd=el('div');hd.appendChild(el('div','kick',I&&I.type?typ(I.type):''));hd.appendChild(el('h2',null,r.comp));d.appendChild(hd);
-  if(r.prio){var bw=el('div');bw.appendChild(badge(r.prio));d.appendChild(bw)}
+  var I=info(r.comp),hd=el('div');hd.appendChild(el('div','kick',I&&I.type?typ(I.type):''));hd.appendChild(el('h2',null,r.comp));d.appendChild(hd);
+  if(r.sit){var sw=el('div');sw.appendChild(el('span','badge bs',t('situational')));d.appendChild(sw)}
   if(I){
     var u=el('div','units');I.units.forEach(function(x){u.appendChild(el('span','u c'+x.c+(x.k?' k':''),(x.k?'★ ':'')+x.n))});
     I.emblems.forEach(function(e){u.appendChild(el('span','u ce',t('emblem')(tr8(e))))});d.appendChild(u);
     if(I.units.some(function(x){return x.k}))d.appendChild(el('p','note',t('star')));
     if(I.traits.length){var tb=el('div','box');tb.appendChild(el('div','lab',I.emblems.length?t('traitsEmblem'):t('traits')));tb.appendChild(document.createTextNode(I.traits.map(function(x){return x[0]+' '+tr8(x[1])}).join(' · ')));d.appendChild(tb)}
   }else d.appendChild(el('p','note',t('noBoard')));
-  var two=el('div','two'),a=el('div','box cl'),b=el('div','box me');
-  a.appendChild(el('div','lab',t('climbers')));a.appendChild(el('div','num',f1(r.cwin)+'% '+t('winShort')));a.appendChild(el('div','note',r.cg+' '+t('games')+' · '+t('avg')+' '+f2(r.cavg)));
-  var you=S.you==='set'?{g:r.m.sg,w:r.m.swin,a:r.m.savg}:{g:r.mg,w:r.mwin,a:r.mavg};
-  b.appendChild(el('div','lab',t('you')));
-  if(!you.g){b.appendChild(el('div','num','—'));b.appendChild(el('div','note',t('noneYet')))}
-  else{b.appendChild(el('div','num',you.g<3?(you.g+' '+(you.g===1?t('game'):t('games'))):(f1(you.w)+'% '+t('winShort'))));b.appendChild(el('div','note',you.g<3?t('fewGames'):(you.g+' '+t('games')+' · '+t('avg')+' '+f2(you.a))))}
-  two.appendChild(a);two.appendChild(b);d.appendChild(two);
-  if(r.lines&&r.lines!=='main 100%'){var vb=el('p','note');vb.textContent=t('variations')+': '+lines(r.lines);d.appendChild(vb)}
+  var three=el('div','three');[[t('top4'),f1(r.ctop4)+'%'],[t('avg'),f2(r.cavg)],[t('win'),f1(r.cwin)+'%']].forEach(function(x){var b=el('div','box');b.appendChild(el('div','lab',x[0]));b.appendChild(el('div','num',x[1]));three.appendChild(b)});d.appendChild(three);
+  d.appendChild(el('p','note',t('drawerGames')(fint(r.cg),r.cp)));
+  if(r.lines&&r.lines!=='main 100%')d.appendChild(el('p','note',t('variations')+': '+lines(r.lines)));
   if(I){if(I.sites.length)d.appendChild(el('p','note',t('listed')+' '+I.sites.join(', ')));
     var gs=I.guides.filter(function(g){return g.url.indexOf('https://')===0});
-    if(gs.length){var gw=el('div');gw.appendChild(el('div','lab',t('guides'))).style.cssText='font-size:12px;color:var(--dim);margin-bottom:6px';var gl=el('div','guides');
+    if(gs.length){var gw=el('div');gw.appendChild(el('div','glab',t('guides')));var gl=el('div','guides');
       gs.forEach(function(g){var l=el('a',null,g.site+' ↗');l.href=g.url;l.target='_blank';l.rel='noopener noreferrer';gl.appendChild(l)});gw.appendChild(gl);d.appendChild(gw)}}
 }
-function draw(){
-  segs();document.getElementById('small').hidden=S.win!=='last 24h';
-  var rows=compute();picks(rows);
-  if(S.open&&!rows.some(function(r){return r.comp===S.open}))S.open=null;
-  if(!S.open){var first=rows.filter(function(r){return r.prio===1||r.prio===2}).sort(function(a,b){return a.prio-b.prio||a.pos-b.pos})[0]||rows.slice().sort(function(a,b){return a.pos-b.pos})[0];S.open=first?first.comp:null}
-  var shown=S.badged?rows.filter(function(r){return r.prio>0}):rows.slice();
-  shown.sort(function(a,b){var d=(b.big?1:0)-(a.big?1:0);if(d)return d;
-    if(S.rank==='rec'){d=a.pos-b.pos;if(d)return d}else{d=key(b)-key(a);if(d)return d}
-    return b.cg-a.cg});
-  var tb=document.getElementById('rows');tb.textContent='';
-  if(!shown.length){var tr=el('tr'),td=el('td','empty',t('emptyAny'));td.colSpan=9;tr.appendChild(td);tb.appendChild(tr)}
-  shown.forEach(function(r){
-    var tr=el('tr',(r.big?'':'thin')+(r.comp===S.open?' sel':''));
-    var th=el('th');th.scope='row';var cn=el('div','cname'),bt=el('button',null,r.comp);bt.type='button';
-    bt.setAttribute('aria-expanded',r.comp===S.open?'true':'false');bt.addEventListener('click',function(){openComp(r.comp)});cn.appendChild(bt);
-    var bd=badge(r.prio);if(bd)cn.appendChild(bd);var I=D.info[r.comp];if(I&&I.type)cn.appendChild(el('span','ty',typ(I.type)));th.appendChild(cn);tr.appendChild(th);
-    var g=el('td',null,String(r.cg));g.appendChild(el('span','pl',r.cp+' '+t('players')));tr.appendChild(g);
-    tr.appendChild(el('td',null,f1(r.cwin)));tr.appendChild(el('td',null,f2(r.cavg)));
-    var t4=el('td'),bw=el('div','barw');bw.appendChild(el('span',null,f1(r.ctop4)));var bi=el('i'),bb=el('b');bb.style.width=Math.max(0,Math.min(100,r.ctop4||0))+'%';bi.appendChild(bb);bw.appendChild(bi);t4.appendChild(bw);tr.appendChild(t4);
-    var you=S.you==='set'?[r.m.sg,r.m.swin,r.m.savg,r.m.stop4]:[r.mg,r.mwin,r.mavg,r.mtop4];
-    var y0=el('td','sep',String(you[0]||0));tr.appendChild(y0);
-    [f1,f2,f1].forEach(function(fmt,i){tr.appendChild(you[0]?el('td',null,fmt(you[i+1])):el('td','dash','—'))});
+function review(rows){
+  var vis=rows.filter(function(r){return typeOk(r.comp)&&(S.sit||!r.sit)});
+  vis.forEach(function(r){var m=r.m,p=PATCH[r.comp]||{};
+    if(S.you==='set'){r.yg=m.sg||0;r.y4=m.stop4;r.ya=m.savg}else{r.yg=p.mg||0;r.y4=p.mtop4;r.ya=p.mavg}
+    r.gap=(r.yg>=3&&r.cg>0&&r.y4!=null&&r.ctop4!=null)?Math.round(10*(r.y4-r.ctop4))/10:null});
+  var mine=vis.filter(function(r){return r.yg>0});
+  var G=0,T4=0,PS=0,CG=0,CT4=0,CPS=0;
+  mine.forEach(function(r){G+=r.yg;T4+=(r.y4||0)*r.yg/100;PS+=(r.ya||0)*r.yg});
+  vis.forEach(function(r){CG+=r.cg;CT4+=r.ct4;CPS+=r.cps});
+  var st=document.getElementById('rstats');st.textContent='';
+  [[t('sGames'),fint(G),t('sGamesSub')(mine.length)],[t('sTop4'),G?f1(100*T4/G)+'%':'—',t('climbOverall')(CG?f1(100*CT4/CG)+'%':'—')],[t('sAvg'),G?f2(PS/G):'—',t('climbOverall')(CG?f2(CPS/CG):'—')]].forEach(function(x){
+    var s=el('div','stat');s.appendChild(el('div','lab',x[0]));s.appendChild(el('div','num',x[1]));s.appendChild(el('div','sub',x[2]));st.appendChild(s)});
+  var cmp=mine.filter(function(r){return r.gap!=null});cmp.forEach(function(r){r.big=true});
+  sortRows(cmp,S.rsort);heads('rtable',S.rsort);
+  var tb=document.getElementById('rrows');tb.textContent='';
+  if(!cmp.length){var tr0=el('tr'),td0=el('td','empty',t('noneReview'));td0.colSpan=7;tr0.appendChild(td0);tb.appendChild(tr0)}
+  cmp.forEach(function(r){
+    var tr=el('tr'),th=el('th');th.scope='row';var cn=el('div','cname'),bt=el('button',null,r.comp);bt.type='button';bt.addEventListener('click',function(){goMeta(r.comp)});cn.appendChild(bt);
+    var I=info(r.comp);if(I&&I.type)cn.appendChild(el('span','ty',typ(I.type)));th.appendChild(cn);if(r.yg<10)th.appendChild(el('span','small',t('luck')(r.yg)));tr.appendChild(th);
+    tr.appendChild(el('td',null,String(r.yg)));tr.appendChild(el('td',null,f1(r.y4)));tr.appendChild(el('td','cl2',f1(r.ctop4)));
+    var g=el('td'),gw=el('div','gap'),neg=r.gap<0,col=neg?'var(--neg)':'var(--pos)',v=el('span','v',(r.gap>0?'+':'')+f1(r.gap));v.style.color=col;gw.appendChild(v);
+    var bar=el('i'),fill=el('b'),w=Math.min(50,Math.abs(r.gap)*50/30);fill.style.cssText=(neg?'right:50%;':'left:50%;')+'width:'+w+'%;background:'+col;bar.appendChild(el('em'));bar.appendChild(fill);bar.setAttribute('aria-hidden','true');gw.appendChild(bar);g.appendChild(gw);tr.appendChild(g);
+    tr.appendChild(el('td',null,f2(r.ya)));tr.appendChild(el('td','cl2',f2(r.cavg)));
     tb.appendChild(tr)});
-  drawer(rows);
+  var few=mine.filter(function(r){return r.yg<3}).sort(function(a,b){return b.yg-a.yg||a.comp.localeCompare(b.comp)}).map(function(r){return r.comp});
+  var fb=document.getElementById('rfew');fb.textContent='';var sp=el('span');
+  if(few.length){sp.appendChild(el('b',null,t('few')));sp.appendChild(document.createTextNode(' '+few.join(' · ')))}else sp.textContent=t('noFew');fb.appendChild(sp);
 }
-['win','rank','you'].forEach(function(id){Array.prototype.forEach.call(document.getElementById(id).querySelectorAll('button'),function(b){b.addEventListener('click',function(){S[id]=b.getAttribute('data-v');draw()})})});
-document.getElementById('badged').addEventListener('change',function(e){S.badged=e.target.checked;draw()});
+function draw(){
+  ['practice','meta','review'].forEach(function(k){var on=S.tab===k,b=document.getElementById('tab-'+k);b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;document.getElementById('p-'+k).hidden=!on});
+  Array.prototype.forEach.call(document.querySelectorAll('#win button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===S.win?'true':'false')});
+  Array.prototype.forEach.call(document.querySelectorAll('#you button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-v')===S.you?'true':'false')});
+  document.getElementById('small').hidden=S.win!=='last 24h';
+  var rows=compute();
+  if(S.tab==='practice')practice(rows);else if(S.tab==='meta')meta(rows);else review(rows);
+}
+var KS=['practice','meta','review'];
+Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.addEventListener('click',function(){S.tab=b.getAttribute('data-tab');draw()});
+  b.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;S.tab=KS[(KS.indexOf(S.tab)+(e.key==='ArrowRight'?1:2))%3];draw();document.getElementById('tab-'+S.tab).focus()})});
+Array.prototype.forEach.call(document.querySelectorAll('#win button'),function(b){b.addEventListener('click',function(){S.win=b.getAttribute('data-v');draw()})});
+Array.prototype.forEach.call(document.querySelectorAll('#you button'),function(b){b.addEventListener('click',function(){S.you=b.getAttribute('data-v');draw()})});
+[['mtable','msort'],['rtable','rsort']].forEach(function(p){Array.prototype.forEach.call(document.querySelectorAll('#'+p[0]+' thead th'),function(th){th.querySelector('button').addEventListener('click',function(){
+  var k=th.getAttribute('data-k'),s=S[p[1]];if(s.k===k)s.d=-s.d;else{s.k=k;s.d=(k==='comp'||k==='cavg'||k==='ya'||k==='gap')?1:-1}draw()})})});
+document.getElementById('sit').addEventListener('change',function(e){S.sit=e.target.checked;draw()});
 Array.prototype.forEach.call(document.querySelectorAll('[data-lang]'),function(b){b.addEventListener('click',function(){L=b.getAttribute('data-lang');try{localStorage.setItem('lab-lang',L)}catch(e){}texts();applyTheme();draw()})});
 document.getElementById('theme').addEventListener('click',function(){THEME=isLight()?'dark':'light';try{localStorage.setItem('lab-theme',THEME)}catch(e){}applyTheme()});
-serverBoxes();texts();applyTheme();draw();
+pills('servers','srvwrap',REGS,SEL,function(k){return REG_NAMES[k]||k});pills('types','typewrap',TYPES,TSEL,function(k){return TYPE_SHORT[k]||k});
+texts();applyTheme();draw();
 })();
 </script>
 </body>

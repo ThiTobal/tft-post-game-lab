@@ -143,3 +143,11 @@ def test_comp_reads_guide_links_and_emblems():
     page["properties"]["Emblems"] = {"rich_text": [{"plain_text": "Swiftstriker, Rock"}]}
     [c] = catalog.comps_from_pages([page], KNOWN)
     assert c.guide_urls == ("https://a.example/1", "https://b.example/2") and c.emblems == ("Swiftstriker", "Rock")
+
+
+def test_comp_reads_the_situational_checkbox():
+    page = _page("s", "Collab Sona", "Jhin*, Thresh")
+    page["properties"]["Situational"] = {"checkbox": True}
+    [c] = catalog.comps_from_pages([page], KNOWN)
+    [plain] = catalog.comps_from_pages([_page("p", "Plain", "Jhin*")], KNOWN)
+    assert c.situational is True and plain.situational is False

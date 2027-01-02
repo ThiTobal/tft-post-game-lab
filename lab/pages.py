@@ -196,7 +196,7 @@ def comp_info(comps: dict, units_table: dict) -> dict:
             if g and g["url"] not in seen:
                 seen.add(g["url"]); guides.append(g)
         out[c.name] = {"type": c.type_label, "units": units, "emblems": emblems, "traits": traits,
-                       "sites": list(c.listed_by), "guides": guides}
+                       "sites": list(c.listed_by), "guides": guides, "sit": c.situational}
     return out
 
 

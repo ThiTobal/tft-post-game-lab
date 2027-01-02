@@ -142,7 +142,8 @@ def test_comp_info_shows_the_main_board_by_cost_traits_sites_and_guide():
                   {"n": "Jhin", "c": 4, "k": 1}],
         "emblems": [], "traits": [[3, "Classical"], [2, "Bodyguard"]],
         "sites": ["TFT Academy", "TFTLab"],
-        "guides": [{"site": "TFT Academy", "url": "https://tftacademy.com/tierlist/comps/set-19-classical"}]}}
+        "guides": [{"site": "TFT Academy", "url": "https://tftacademy.com/tierlist/comps/set-19-classical"}],
+        "sit": False}}
 
 
 def test_comp_info_never_shows_variants_and_drops_unknown_link_hosts():
@@ -173,8 +174,8 @@ def test_guide_links_replace_the_single_link_and_emblems_count_in_traits():
 
 def test_page_has_english_and_portuguese_text():
     html = pages.render_page(PLAYERS[0], [], "19.2", "x")
-    for s in ('data-lang="pt"', "Jogos de", "Aprender", "Revisitar", "Na rotação", "Percussionista Veloz", "Disparador Elusivo", "Guarda-Costas",
-              "as unidades que carregam os itens", "Recommended", "In rotation"):
+    for s in ('data-lang="pt"', "Jogos dos climbers", "Aprender", "Revisitar", "Na rotação", "Percussionista Veloz", "Disparador Elusivo", "Guarda-Costas",
+              "as unidades que carregam os itens", "Treino", "Análise", "In rotation"):
         assert s in html
 
 
@@ -186,12 +187,21 @@ def test_page_windows_are_entire_patch_5_days_3_days_and_24h():
     assert {r["window"] for r in rows} <= set(w)
 
 
-def test_page_has_grouped_filters_top4_ranking_help_and_theme_toggle():
+def test_page_has_three_tabs_one_climber_bar_help_and_theme_toggle():
     html = pages.render_page(PLAYERS[0], [], "19.2", "x")
-    for s in ('data-v="top4"', 'data-v="rec"', 'id="theme"', 'class="help"', "climberFilters", "yourFilters",
-              'data-v="last 24h"', "lab-theme", "Como ler", "Vale seus jogos neste patch", 'id="picks"', 'id="drawer"'):
+    for s in ('id="tab-practice"', 'id="tab-meta"', 'id="tab-review"', 'id="climberbar"', 'id="types"', 'id="sit"',
+              'id="theme"', 'class="help"', 'data-v="last 24h"', "lab-theme", "Como ler", 'id="plist"', 'id="drawer"',
+              'id="mtable"', 'id="rtable"', "Show situational comps", "Gap (points)"):
         assert s in html
-    assert 'first 72h' not in html
+    for gone in ('first 72h', 'data-v="rec"', "Rank by", "badged"):
+        assert gone not in html
+
+
+def test_practice_always_opens_first_and_the_tab_is_not_remembered():
+    html = pages.render_page(PLAYERS[0], [], "19.2", "x")
+    assert "S={tab:'practice'" in html and "lab-tab" not in html
+    assert 'id="p-practice" role="tabpanel" aria-labelledby="tab-practice">' in html
+    assert 'id="p-meta" role="tabpanel" aria-labelledby="tab-meta" hidden>' in html
 
 
 def test_rows_carry_a_per_server_breakdown_that_adds_up_to_the_totals():
@@ -207,9 +217,10 @@ def test_page_has_the_server_filter():
     assert 'id="servers"' in html and "Servidores" in html and "Servers" in html
 
 
-def test_server_boxes_are_built_once_at_start_up_not_on_language_clicks():
+def test_filter_pills_are_built_once_at_start_up_not_on_language_clicks():
     html = pages.render_page(PLAYERS[0], [], "19.2", "x")
-    assert html.count("serverBoxes();") == 1 and "serverBoxes();texts();applyTheme();draw();" in html
+    assert html.count("pills('servers'") == 1 and html.count("pills('types'") == 1
+    assert "TYPE_SHORT[k]||k});\ntexts();applyTheme();draw();" in html
 
 
 def test_page_carries_the_hidden_order_but_no_scores_or_weights():
